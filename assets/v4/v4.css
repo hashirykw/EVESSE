@@ -470,3 +470,5 @@ html { scrollbar-color: auto; scrollbar-width: auto; }
 .v4-h__big, .v4-h__script { text-shadow: 0 2px 26px rgba(20, 26, 24, .18); }
 .v4-sub { text-shadow: 0 1px 14px rgba(20, 26, 24, .3); }
 .v4-eyebrow { background: rgba(35, 41, 39, .36); border-color: rgba(241, 244, 242, .3); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14); }
+
+.v4-data b { font-variant-numeric: tabular-nums lining-nums; display: inline-block; text-align: center; }
