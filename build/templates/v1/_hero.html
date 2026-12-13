@@ -1,0 +1,13 @@
+{% macro hero(title, lede, crumb, image='', alt='') %}
+<section class="page-hero" data-satin="dark">
+  <div class="wrap page-hero__grid">
+    <div>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span>{% if crumb is string %}<span>{{ crumb }}</span>{% else %}<a href="{{ crumb[0] }}">{{ crumb[1] }}</a><span>/</span><span>{{ crumb[2] }}</span>{% endif %}</nav>
+      <h1>{{ title|safe }}</h1>
+      {% if lede %}<p class="lede">{{ lede }}</p>{% endif %}
+      {{ caller() if caller else '' }}
+    </div>
+    {% if image %}<figure class="page-hero__img" data-tilt><img src="{{ img(image) }}" alt="{{ alt }}" fetchpriority="high"></figure>{% endif %}
+  </div>
+</section>
+{% endmacro %}

@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% from 'pages/_m.html' import phero, cta %}
+{% block main %}
+{% call phero(v, 'Dr Faria Khan', 'Dermatology first. <i class="acc-word">Beauty follows.</i>', C.DOCTOR.title ~ ' — and the founder of Evessé.', 'img/dr-desk', 'Dr Faria Khan at Evessé', [(base, 'Home'), (None, 'Dr Faria')], base) %}
+  <p>“{{ C.DOCTOR.quote }}”</p>
+  <div class="row"><a class="ev-btn ev-btn--solid" href="{{ base }}book.html">Book with Dr Faria</a><a class="ev-btn" href="{{ base }}media.html">See her on TV</a></div>
+{% endcall %}
+<section class="sec">
+  <div class="wrap ev-split" style="align-items:start">
+    <div class="stack" data-rv>
+      <span class="eyebrow">Training</span>
+      <h2 class="h-lg">Trained in Pakistan. <i class="acc-word">Practising</i> for Pakistan.</h2>
+      <p class="lede">Every step of Dr Faria's training happened here — and so does her work: two Karachi clinics, a teaching role at KMDC and an MPH in public health.</p>
+      <ul class="stack-sm">{% for r in C.DOCTOR.roles %}<li class="ev-tick">{{ r }}</li>{% endfor %}</ul>
+    </div>
+    <ol class="ev-timeline" data-rv="120">
+      {% for a, b in C.DOCTOR.timeline %}<li><b>{{ a }}</b><span>{{ b }}</span></li>{% endfor %}
+    </ol>
+  </div>
+</section>
+<section class="sec sec--tight">
+  <div class="wrap stack-lg">
+    <h2 class="ev-hollow h-xl" data-rv>Natural results. Evidence over trends.</h2>
+    <div class="ev-marquee" aria-label="Dr Faria at work"><div class="ev-marquee__track">
+      {% for p, c in [('img/dr-desk','At her desk'),('img/dr-tv','On set'),('lib/green-sweater-portrait','In clinic'),('img/podcast','Podcast'),('lib/pink-scrubs-consultation','Bridal consultation'),('lib/ary-digital-pink-sofa','On ARY Digital'),('lib/green-kurta-moss-wall-dha','DHA Phase 6'),('lib/team-olive-uniforms','With her team')] * 2 %}
+      <figure class="ev-portrait"><img src="{{ img(p, True) }}" alt="Dr Faria Khan — {{ c }}" loading="lazy"><span><b>{{ c }}</b></span></figure>
+      {% endfor %}
+    </div></div>
+  </div>
+</section>
+{{ cta(v, base, 'Meet Dr Faria in person.') }}
+{% endblock %}

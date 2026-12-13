@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% from 'pages/_m.html' import phero, cta, fan %}
+{% block main %}
+{% call phero(v, 'Gallery', 'Inside <i class="acc-word">Evessé</i>.', 'Both clinics, our team, launch nights, TV studios and the people who visit us.', '', '', [(base, 'Home'), (None, 'Gallery')], base) %}{% endcall %}
+{{ fan('Browse by <i class="acc-word">set</i>', 'Deck', base, False) }}
+<section class="sec sec--tight"><div class="wrap">
+  <div class="ev-gfilter" role="group" aria-label="Filter photos">
+    <button type="button" data-gfilter="all" aria-pressed="true">All</button>
+    {% for lab, key, items in C.GALLERY %}<button type="button" data-gfilter="{{ key }}" aria-pressed="false">{{ lab }}</button>{% endfor %}
+  </div>
+  <div class="ev-masonry">
+    {% for lab, key, items in C.GALLERY %}{% for p, c in items %}<figure data-src="{{ img(p) }}" data-cap="{{ c }}" data-set="{{ key }}"><img src="{{ img(p, True) }}" alt="{{ c }}" loading="lazy"><figcaption>{{ c }}</figcaption></figure>{% endfor %}{% endfor %}
+  </div>
+</div></section>
+{{ cta(v, base) }}
+{% endblock %}

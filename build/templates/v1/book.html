@@ -1,0 +1,18 @@
+{% from 'v1/_hero.html' import hero %}
+{% from 'pages/_m.html' import branches %}
+{% from 'partials/icons.html' import i %}
+{{ hero('Begin with a <span class="script">consultation</span>', 'Choose a clinic and a treatment — your request opens in WhatsApp, ready to send. The team confirms your time.', 'Book') }}
+<section class="section"><div class="wrap ev-split" style="align-items:start">
+  <form class="ev-book stack" novalidate>
+    <div class="ev-book__grid">
+      <div class="ev-field"><label for="bk-n">Full name</label><input id="bk-n" name="name" required autocomplete="name"></div>
+      <div class="ev-field"><label for="bk-p">Phone / WhatsApp</label><input id="bk-p" name="phone" type="tel" required autocomplete="tel" placeholder="03XX XXXXXXX"></div>
+      <div class="ev-field"><label>Clinic</label><div class="ev-book__branch"></div></div>
+      <div class="ev-field"><label>Treatment</label><div class="ev-book__tx"></div></div>
+      <div class="ev-field full"><label for="bk-m">Anything we should know? (optional)</label><textarea id="bk-m" name="note"></textarea></div>
+    </div>
+    <button class="btn" type="submit">Send request on WhatsApp</button>
+    <p class="ev-book__ok" hidden>Your request is ready in WhatsApp — press send and the team will confirm your time.</p>
+  </form>
+  <div class="stack"><h2 class="h-md">Or reach a clinic directly</h2>{{ branches(C.BRANCHES) }}</div>
+</div></section>

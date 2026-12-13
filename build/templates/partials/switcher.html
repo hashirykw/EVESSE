@@ -1,0 +1,6 @@
+<div class="ev-switch">
+  <button class="ev-switch__tog" type="button" aria-expanded="false" aria-label="Switch design variant"><i>{% for k, n, s, sw in ALLV %}<b style="background:{{ sw }}"></b>{% endfor %}</i><span>Variant {{ v }}</span></button>
+  <div class="ev-switch__list">
+    {% for k, n, s, sw in ALLV %}<a data-v="{{ k }}" href="{{ '/' if k == '1' else '/v' ~ k ~ '/' }}"><b style="background:{{ sw }}"></b><span>{{ k }} · {{ n }}<small>{{ s }}</small></span></a>{% endfor %}
+  </div>
+</div>

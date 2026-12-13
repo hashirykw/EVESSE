@@ -1,0 +1,109 @@
+{% extends 'base.html' %}
+{% from 'pages/_m.html' import cta, fan, branches %}
+{% from 'partials/icons.html' import i %}
+{% block main %}
+{# the whole serum story: one pinned stage, scrubbed by scroll #}
+<section class="v4-story" aria-label="Skin, distilled">
+  <div class="v4-stage">
+    <div class="v4-window">
+      <div class="v4-window__l">
+        <div class="v4-hero__txt">
+          <span class="eyebrow">Evessé by Dr. Faria · Karachi</span>
+          <h1 class="v4-h">Skin, <em>distilled.</em></h1>
+          <p class="v4-sub">Dermatologist-led. Evidence over trends.</p>
+          <div class="row"><a class="ev-btn ev-btn--solid" href="{{ base }}book.html" data-cue="plip">Book a consultation</a><button class="ev-btn ev-btn--light" type="button" data-chat>Talk to us</button></div>
+          <dl class="v4-hero__meta"><div><dt>Doctor</dt><dd>Dr Faria Khan</dd></div><div><dt>Clinics</dt><dd>DHA · North Nazimabad</dd></div><div><dt>Experience</dt><dd>11+ years</dd></div></dl>
+        </div>
+      </div>
+      <div class="v4-window__r" aria-hidden="true"><span class="v4-scrollhint">Scroll</span></div>
+      <div class="v4-wipe" aria-hidden="true"></div>
+    </div>
+    <div class="v4-plinth v4-plinth--hero" aria-hidden="true"><i></i></div>
+    <div class="v4-bottle" aria-hidden="true"><img src="{{ img('gen/s1-serum-plinth') }}" alt="" fetchpriority="high"></div>
+    <div class="v4-splash" aria-hidden="true"><img src="{{ img('gen/s2-splash') }}" alt=""></div>
+    <ul class="v4-orbit" aria-hidden="true">{% for w in ['Deep hydration','Even tone','Firmer skin','Calmer skin','Natural results'] %}<li style="--k:{{ loop.index0 }}">{{ w }}</li>{% endfor %}</ul>
+    <div class="v4-dive">
+      <canvas class="v4-dive__gl" data-src="{{ img('gen/s3-drop-macro') }}"></canvas>
+      <img class="v4-dive__still" src="{{ img('gen/s3-drop-macro') }}" alt="">
+      <div class="v4-actives">
+        {% for name, line, links in [('Hyaluronic acid','Water-binding hydration from within.',[('profhilo','Profhilo'),('hydrafacial','HydraFacial')]),('Polynucleotides','Purified DNA fragments that switch on repair.',[('polynucleotides','Polynucleotides')]),('TCA + kojic acid','The glow of a peel, without the peeling.',[('prx-t33','PRX-T33')]),('Exosomes','Cell-to-cell messengers for skin and scalp.',[('exosomes','Exosome Therapy')]),('Platelet-rich plasma','Your own growth factors, concentrated.',[('dark-circles','Dark Circles'),('acne-scars','Acne Scars')])] %}
+        <article class="v4-active" style="--k:{{ loop.index0 }}">
+          <span>0{{ loop.index }} / 05 · Inside the drop</span>
+          <h2>{{ name }}</h2><p>{{ line }}</p>
+          <p class="v4-active__links">{% for s, n in links %}<a href="{{ base }}treatments/{{ s }}.html">{{ n }}</a>{% endfor %}</p>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="v4-return">
+      <p class="eyebrow">The last drop</p>
+      <h2>Begin with a consultation.</h2>
+      <div class="row"><a class="ev-btn ev-btn--solid" href="{{ base }}book.html">Book a consultation</a><button class="ev-btn ev-btn--light" type="button" data-find-branch>{{ i('pin') }} Nearest clinic</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec v4-distil">
+  <div class="wrap"><h2 class="ev-hollow v4-hollow">Skin, distilled.</h2><p class="lede">Fewer, better treatments — chosen by a dermatologist, explained honestly, delivered in two Karachi clinics.</p></div>
+</section>
+
+{# treatments as objects on the walnut plinth #}
+<section class="sec v4-objects">
+  <div class="wrap stack-lg">
+    <div class="ev-fan__bar"><div class="stack-sm" data-rv><span class="eyebrow">Treatments</span><h2 class="h-lg">One object, one <em>outcome.</em></h2></div><a class="ev-link" href="{{ base }}treatments.html">All {{ TX|length }} treatments</a></div>
+    <div class="v4-objgrid">
+      {% for s, im, label in [('hifu','gen/s4-hifu','Lifting'),('q-switch-laser','gen/s4-laser','Laser'),('profhilo','gen/s1-serum-scene','Skin quality')] %}{% set t = BY[s] %}
+      <a class="v4-obj" href="{{ base }}treatments/{{ s }}.html" data-rv="{{ loop.index0 * 100 }}">
+        <span class="v4-obj__img"><img src="{{ img(im, True) }}" alt="" loading="lazy"></span>
+        <span class="v4-obj__b"><small>{{ label }}</small><b>{{ t.name }}</b><span>{{ t.card }}</span></span>
+      </a>
+      {% endfor %}
+    </div>
+    <ul class="v4-catlist">
+      {% for k, n, dsc in C.CATEGORIES %}<li><a href="{{ base }}treatments.html#{{ k }}"><span>{{ '%02d'|format(loop.index) }}</span><b>{{ n }}</b><small>{{ dsc }}</small><i>{{ i('arrow') }}</i></a></li>{% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="sec v4-doc">
+  <div class="wrap ev-split">
+    <div class="goldframe" data-rv><img src="{{ img('img/dr-desk') }}" alt="Dr Faria Khan" loading="lazy"><img class="goldframe__f" src="{{ img('gen/s5-gold-frame') }}" alt="" aria-hidden="true"></div>
+    <div class="stack" data-rv="120">
+      <span class="eyebrow">The doctor</span>
+      <h2 class="h-lg">Dr Faria <em>Khan</em></h2>
+      <p class="lede">{{ C.DOCTOR.title }}. Assistant Professor and Head of Department at KMDC. Founder of Evessé.</p>
+      <ol class="v4-line">{% for a, b in C.DOCTOR.timeline %}<li><b>{{ a }}</b><span>{{ b }}</span></li>{% endfor %}</ol>
+      <a class="ev-link" href="{{ base }}about.html">Her story</a>
+    </div>
+  </div>
+</section>
+
+{# celebrities rise in a sticky stack #}
+<section class="sec v4-celebs">
+  <div class="wrap stack-lg">
+    <div class="ev-fan__bar"><div class="stack-sm" data-rv><span class="eyebrow">Celebrities</span><h2 class="h-lg">Faces who <em>trust</em> Evessé</h2></div><a class="ev-link" href="{{ base }}celebrities.html">Celebrity portfolio</a></div>
+    <div class="ev-stack">
+      {% for name, role, im, note in C.CELEBS if im %}
+      <div class="ev-stack__card"><div class="ev-stack__in v4-celeb">
+        <img src="{{ img(im) }}" alt="{{ name }} at Evessé" loading="lazy">
+        <div class="v4-celeb__b"><span class="eyebrow">{{ role }}</span><h3>{{ name }}</h3><p>{{ note }}</p></div>
+      </div></div>
+      {% endfor %}
+      <div class="ev-stack__card"><div class="ev-stack__in v4-celeb">
+        <img src="{{ img('lib/launch-backdrop-red-carpet') }}" alt="Evessé launch night" loading="lazy">
+        <div class="v4-celeb__b"><span class="eyebrow">Launch night</span><h3>North Nazimabad opening</h3><p>October 2026 — guests, press and friends of the clinic.</p></div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+{{ fan('Inside <em>Evessé</em>', 'Gallery', base) }}
+
+<section class="sec sec--tight">
+  <div class="wrap stack-lg">
+    <div class="ev-fan__bar"><div class="stack-sm" data-rv><span class="eyebrow">Two clinics</span><h2 class="h-lg">Lit for <em>you.</em></h2></div><button class="ev-btn ev-btn--light" type="button" data-find-branch>{{ i('pin') }} Find my nearest</button></div>
+    {{ branches(C.BRANCHES) }}
+  </div>
+</section>
+{{ cta(v, base) }}
+{% endblock %}

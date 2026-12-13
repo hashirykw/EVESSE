@@ -1,0 +1,16 @@
+{% from 'partials/icons.html' import i %}
+<button class="ev-chat__fab" type="button" aria-expanded="false" aria-controls="ev-chat" aria-label="Open the Evessé concierge" data-cue="chime">
+  {% if v == '3' %}<img src="{{ img('gen/a2-wax-seal', True) }}" alt="" width="60" height="60" class="ev-chat__seal">{% else %}{{ i('chat') }}{% endif %}
+  <span class="ev-chat__tip">Get a personalised quote</span>
+</button>
+<section class="ev-chat" id="ev-chat" aria-label="Evessé concierge">
+  <div class="ev-chat__panel" data-lenis-prevent>
+    <header class="ev-chat__head">
+      <span class="ev-chat__av"><b>E</b></span>
+      <div><strong>Evessé Concierge</strong><small>Dr Faria Khan's team · replies on WhatsApp</small></div>
+      <button class="ev-chat__close" type="button" aria-label="Close concierge">{{ i('close') }}</button>
+    </header>
+    <div class="ev-chat__log" role="log" aria-live="polite"></div>
+    <div class="ev-chat__foot"></div>
+  </div>
+</section>

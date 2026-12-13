@@ -1,0 +1,5 @@
+{% from 'v1/_hero.html' import hero %}
+{{ hero('On air, on <span class="script">record</span>', 'Dr. Faria Khan on national TV, podcasts and professional panels — explaining skin without the myths.', 'Media', 'img/dr-tv', 'Dr Faria Khan on a TV set') }}
+<section class="section"><div class="wrap">
+  <div class="ev-mediagrid">{% for outlet, kind, text, im in C.MEDIA %}<article class="ev-mitem"><div class="ev-mitem__img">{% if im %}<img src="{{ img(im, True) }}" alt="Dr Faria Khan — {{ outlet }}" loading="lazy">{% else %}<b>{{ outlet }}</b>{% endif %}</div><div class="ev-mitem__b"><small>{{ kind }}</small><h3>{{ outlet }}</h3><p>{{ text }}</p></div></article>{% endfor %}</div>
+</div></section>

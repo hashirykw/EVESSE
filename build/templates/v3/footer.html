@@ -1,0 +1,34 @@
+{% from 'partials/icons.html' import i %}
+<footer class="ev-foot v3-foot">
+  <div class="v3-foot__scene">
+    {% for b in C.BRANCHES %}<img class="v3-foot__img {{ 'is-on' if loop.first }}" data-br="{{ b.id }}" src="{{ img('gen/a6-footer-' ~ b.id) }}" alt="Evessé {{ b.name }} at night" loading="lazy">{% endfor %}
+    <div class="v3-foot__toggle" role="tablist" aria-label="Choose a clinic">{% for b in C.BRANCHES %}<button type="button" role="tab" data-br="{{ b.id }}" aria-selected="{{ 'true' if loop.first else 'false' }}">{{ b.name }}</button>{% endfor %}</div>
+    <div class="v3-foot__card">
+      {% for b in C.BRANCHES %}
+      <div class="v3-foot__br {{ 'is-on' if loop.first }}" data-br="{{ b.id }}">
+        <span class="eyebrow">{{ b.label }}</span>
+        <h3>Evessé <i>{{ b.name }}</i></h3>
+        <p>{{ b.addr }}</p>
+        <p>{{ b.phones|join(' · ') }}</p>
+        <div class="row"><a class="ev-btn ev-btn--solid ev-btn--sm" href="https://wa.me/{{ b.wa }}" target="_blank" rel="noopener">{{ i('wa') }} WhatsApp</a><a class="ev-btn ev-btn--sm" href="tel:{{ b.tel }}">Call</a><a class="ev-btn ev-btn--sm" href="{{ b.map }}" target="_blank" rel="noopener">Directions</a></div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="wrap v3-foot__low">
+    <a class="ev-mark" href="{{ base }}"><b>Evessé</b><small>by Dr. Faria</small></a>
+    <nav class="v3-foot__nav" aria-label="Footer">{% for h, l in [('treatments.html','Treatments'),('about.html','Dr Faria'),('clinics.html','Clinics'),('celebrities.html','Celebrities'),('gallery.html','Gallery'),('media.html','Media'),('book.html','Book'),('privacy.html','Privacy')] %}<a href="{{ base }}{{ h }}">{{ l }}</a>{% endfor %}</nav>
+    <div class="ev-social">{% for n, h, u in C.SOCIAL %}<a href="{{ u }}" target="_blank" rel="noopener" aria-label="{{ n }} {{ h }}">{{ i({'Instagram':'ig','TikTok':'tt','Facebook':'fb','YouTube':'yt'}[n]) }}</a>{% endfor %}</div>
+  </div>
+  <div class="wrap ev-foot__base"><span>© {{ year }} Evessé Skin & Aesthetic Clinic · Results vary; every treatment starts with a consultation.</span><span class="ev-nexlyr" style="margin:0"><a href="https://nexlyr.solutions" target="_blank" rel="noopener"><img src="/assets/img/nexlyr-logo.svg" alt="" width="16" height="16"><span>Website by <strong>Nexlyr Solutions</strong></span></a></span></div>
+</footer>
+<aside class="v3-plan" aria-label="Your plan" hidden>
+  <div class="v3-plan__box">
+    <header><h3>Your <i>plan</i></h3><button class="ev-ico" type="button" data-plan-close aria-label="Close">{{ i('close') }}</button></header>
+    <ul class="v3-plan__list"></ul>
+    <div class="v3-plan__stones" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <p class="v3-plan__note small muted">Add up to five treatments. Dr Faria confirms the final plan at your consultation.</p>
+    <div class="row"><button class="ev-btn ev-btn--solid" type="button" data-plan-send data-cue="seal">Send my plan</button><button class="ev-btn" type="button" data-plan-clear>Clear</button></div>
+  </div>
+</aside>
+<button class="v3-planbtn" type="button" data-plan-open hidden><img src="{{ img('gen/a5-silk-tied', True) }}" alt="" width="34" height="34"> Your plan <b>0</b></button>

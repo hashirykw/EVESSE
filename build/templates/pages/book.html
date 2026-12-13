@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% from 'pages/_m.html' import phero, branches %}
+{% from 'partials/icons.html' import i %}
+{% block main %}
+{% call phero(v, 'Book', 'Begin with a <i class="acc-word">consultation</i>.', 'Choose a clinic and a treatment — your request opens in WhatsApp, ready to send. The team confirms your time.', '', '', [(base, 'Home'), (None, 'Book')], base) %}{% endcall %}
+<section class="sec sec--tight">
+  <div class="wrap ev-split" style="align-items:start">
+    <form class="ev-book stack ev-book--v{{ v }}" novalidate data-rv>
+      {% if v == '3' %}<img class="ev-book__silk" src="{{ img('gen/a5-silk-flat', True) }}" alt="" aria-hidden="true"><img class="ev-book__tied" src="{{ img('gen/a5-silk-tied', True) }}" alt="" aria-hidden="true">{% endif %}
+      <div class="ev-book__grid">
+        <div class="ev-field"><label for="bk-n">Full name</label><input id="bk-n" name="name" required autocomplete="name"></div>
+        <div class="ev-field"><label for="bk-p">Phone / WhatsApp</label><input id="bk-p" name="phone" type="tel" required autocomplete="tel" placeholder="03XX XXXXXXX"></div>
+        <div class="ev-field"><label>Clinic</label><div class="ev-book__branch"></div></div>
+        <div class="ev-field"><label>Treatment</label><div class="ev-book__tx"></div></div>
+        <div class="ev-field full"><label for="bk-m">Anything we should know? (optional)</label><textarea id="bk-m" name="note"></textarea></div>
+      </div>
+      <button class="ev-btn ev-btn--solid" type="submit" data-cue="{{ 'seal' if v == '3' else 'chime' }}">{{ i('wa') }} Send request on WhatsApp</button>
+      <p class="ev-book__ok" hidden>Your request is ready in WhatsApp — press send and the team will confirm your time.</p>
+      <p class="small muted">We use your details only to arrange your visit.</p>
+    </form>
+    <div class="stack" data-rv="120">
+      <h2 class="h-md">Or reach a clinic directly</h2>
+      {{ branches(C.BRANCHES) }}
+    </div>
+  </div>
+</section>
+{% endblock %}

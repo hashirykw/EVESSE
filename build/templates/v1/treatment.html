@@ -1,0 +1,13 @@
+{% from 'v1/_hero.html' import hero %}
+{% from 'pages/_m.html' import tcard, faq %}
+{% call hero(t.name, t.tag, ('/treatments.html', 'Treatments', t.name), t.img, t.name ~ ' at Evessé') %}
+  <div class="row" style="margin-top:1.4rem"><a class="btn btn--gilt" href="/book.html?t={{ t.slug }}">Book a consultation</a><a class="btn btn--ghost" href="https://wa.me/{{ C.BRANCHES[0].wa }}?text={{ ('Hello Evessé, I would like to know more about ' ~ t.name ~ '.')|urlencode }}" target="_blank" rel="noopener">Ask on WhatsApp</a></div>
+{% endcall %}
+<section class="section"><div class="wrap stack-lg">
+  <p class="lede" style="max-width:70ch">{{ t.intro }}</p>
+  <div class="ev-chipsrow">{% for k, val in t.chips %}<div class="ev-fact"><small>{{ k }}</small><b>{{ val }}</b></div>{% endfor %}</div>
+  <div class="ev-rows">{% for k, val in t.facts %}<div><h4>{{ k }}</h4><p>{{ val }}</p></div>{% endfor %}</div>
+  {% if t.faqs %}<h2>Questions, <span class="script">answered</span></h2>{{ faq(t.faqs) }}{% endif %}
+  <h2>Often paired <span class="script">with</span></h2>
+  <div class="ev-tgrid">{% for r in related %}{{ tcard(r, '/', CAT) }}{% endfor %}</div>
+</div></section>

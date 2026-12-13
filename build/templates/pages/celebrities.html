@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% from 'pages/_m.html' import phero, cta, celebs %}
+{% block main %}
+{% call phero(v, 'Celebrity portfolio', 'Faces who <i class="acc-word">trust</i> Evessé.', 'Actresses and public figures who have visited Dr Faria Khan — shown only with their permission.', 'lib/with-bushra-ansari-procedure-arch', 'Dr Faria Khan with Bushra Ansari', [(base, 'Home'), (None, 'Celebrities')], base) %}{% endcall %}
+<section class="sec sec--tight"><div class="wrap stack-lg">
+  {{ celebs(C.CELEBS) }}
+  <p class="ev-consent">Names and photos appear with the consent of each guest. Treatment details are never shared.</p>
+</div></section>
+<section class="sec sec--tight"><div class="wrap stack-lg">
+  <div class="stack-sm" data-rv><span class="eyebrow">Moments</span><h2 class="h-lg">At Evessé</h2></div>
+  <div class="ev-masonry">
+    {% for p, c in C.GALLERY[3][2] + C.GALLERY[5][2] %}<figure data-src="{{ img(p) }}" data-cap="{{ c }}" data-set="all" data-rv><img src="{{ img(p, True) }}" alt="{{ c }}" loading="lazy"><figcaption>{{ c }}</figcaption></figure>{% endfor %}
+  </div>
+</div></section>
+{{ cta(v, base) }}
+{% endblock %}

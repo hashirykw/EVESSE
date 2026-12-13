@@ -1,0 +1,45 @@
+{% from 'partials/icons.html' import i %}
+<!DOCTYPE html>
+<html lang="en" data-variant="{{ v }}" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{ title }}</title>
+<meta name="description" content="{{ desc }}">
+<link rel="canonical" href="https://evesse.nexlyr.solutions{{ base }}{{ path|replace('index.html','') }}">
+<meta name="robots" content="{% if v != '1' %}noindex, follow{% else %}index, follow{% endif %}">
+<meta property="og:title" content="{{ title }}">
+<meta property="og:description" content="{{ desc }}">
+<meta property="og:image" content="https://evesse.nexlyr.solutions/assets/img/og-image.jpg">
+<meta name="theme-color" content="{% if v == '4' %}#1a0c07{% elif v == '3' %}#f1d8cf{% else %}#f6e1dc{% endif %}">
+<link rel="icon" href="/assets/img/monogram.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
+{% if v == '2' %}<link rel="preload" href="/assets/fonts/playfair.woff2" as="font" type="font/woff2" crossorigin>{% else %}<link rel="preload" href="/assets/fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>{% endif %}
+<link rel="stylesheet" href="{{ ver('/assets/shared/ev-base.css') }}">
+<link rel="stylesheet" href="{{ ver('/assets/v' ~ v ~ '/v' ~ v ~ '.css') }}">
+<script>document.documentElement.classList.replace('no-js','js')</script>
+{% block head %}{% endblock %}
+</head>
+<body class="pg-{{ page }}">
+<a class="skip" href="#main">Skip to content</a>
+{% include 'v' ~ v ~ '/preloader.html' ignore missing %}
+{% include 'partials/nav.html' %}
+<main id="main">
+{% block main %}{% endblock %}
+</main>
+{% include 'v' ~ v ~ '/footer.html' %}
+{% include 'partials/chat.html' %}
+{% include 'partials/finder.html' %}
+{% include 'partials/lightbox.html' %}
+{% include 'partials/switcher.html' %}
+{% include 'partials/dock.html' %}
+<script src="{{ ver('/assets/vendor/lenis.min.js') }}" defer></script>
+<script src="{{ ver('/assets/vendor/gsap.min.js') }}" defer></script>
+<script src="{{ ver('/assets/vendor/ScrollTrigger.min.js') }}" defer></script>
+<script>window.EV={{ EV|tojs|safe }};</script>
+<script src="{{ ver('/assets/shared/ev-core.js') }}" defer></script>
+<script src="{{ ver('/assets/v' ~ v ~ '/v' ~ v ~ '.js') }}" {% if v != '2' %}type="module"{% else %}type="module"{% endif %}></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

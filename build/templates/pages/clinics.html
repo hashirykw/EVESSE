@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% from 'pages/_m.html' import phero, cta, branches, fan %}
+{% from 'partials/icons.html' import i %}
+{% block main %}
+{% call phero(v, 'Our clinics', 'Two clinics. <i class="acc-word">One</i> standard.', 'DHA Phase 6 and North Nazimabad — the same doctor, the same protocols, closer to home.', 'lib/dha-reception-moss-wall-c', 'Evessé DHA Phase 6 reception', [(base, 'Home'), (None, 'Clinics')], base) %}
+  <div class="row"><button class="ev-btn ev-btn--solid" type="button" data-find-branch>{{ i('pin') }} Find my nearest clinic</button><a class="ev-btn" href="{{ base }}book.html">Book</a></div>
+{% endcall %}
+<section class="sec sec--tight"><div class="wrap">{{ branches(C.BRANCHES, True) }}</div></section>
+<section class="sec sec--tight">
+  <div class="wrap ev-branches">
+    {% for b in C.BRANCHES %}
+    <div class="stack-sm" data-rv>
+      <h3 class="h-md">{{ b.name }}</h3>
+      <iframe class="ev-map" title="Map — Evessé {{ b.name }}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q={{ ('Evesse Aesthetic Clinic ' ~ b.short ~ ' Karachi')|urlencode }}&z=15&output=embed"></iframe>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{{ fan('Inside both <i class="acc-word">clinics</i>', 'Interiors', base) }}
+{{ cta(v, base) }}
+{% endblock %}

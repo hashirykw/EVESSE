@@ -1,0 +1,24 @@
+{% from 'partials/icons.html' import i %}
+<footer class="ev-foot v2-foot">
+  <div class="v2-foot__word" aria-hidden="true">EVESSÉ</div>
+  <div class="wrap">
+    <div class="v2-foot__top">
+      <a class="ev-mark" href="{{ base }}"><b>Evessé</b><small>by Dr. Faria</small></a>
+      <form class="v2-foot__search" action="{{ base }}treatments.html" role="search"><label class="sr" for="fs">Search treatments</label>{{ i('search') }}<input id="fs" name="q" placeholder="Search a treatment or concern"><button class="ev-btn ev-btn--sm ev-btn--light" type="submit">Search</button></form>
+    </div>
+    <div class="ev-foot__grid">
+      <div><h4>Treatments</h4><ul>{% for k, n, d in C.CATEGORIES[:6] %}<li><a href="{{ base }}treatments.html#{{ k }}">{{ n }}</a></li>{% endfor %}</ul></div>
+      <div><h4>Explore</h4><ul><li><a href="{{ base }}about.html">Dr Faria Khan</a></li><li><a href="{{ base }}celebrities.html">Celebrities</a></li><li><a href="{{ base }}gallery.html">Gallery</a></li><li><a href="{{ base }}media.html">Media</a></li><li><a href="{{ base }}book.html">Book</a></li></ul></div>
+      {% for b in C.BRANCHES %}
+      <div class="ev-foot__br"><h4>{{ b.name }}</h4><p>{{ b.short }}</p><p>{{ b.phones|join(' · ') }}</p>
+        <div class="row"><a class="ev-btn ev-btn--sm ev-btn--light" href="https://wa.me/{{ b.wa }}" target="_blank" rel="noopener">{{ i('wa') }} WhatsApp</a><a class="ev-btn ev-btn--sm ev-btn--light" href="{{ b.map }}" target="_blank" rel="noopener">Map</a></div></div>
+      {% endfor %}
+    </div>
+    <div class="ev-foot__base">
+      <span>© {{ year }} Evessé Skin & Aesthetic Clinic · Results vary; every treatment starts with a consultation.</span>
+      <div class="ev-social">{% for n, h, u in C.SOCIAL %}<a href="{{ u }}" target="_blank" rel="noopener" aria-label="{{ n }} {{ h }}">{{ i({'Instagram':'ig','TikTok':'tt','Facebook':'fb','YouTube':'yt'}[n]) }}</a>{% endfor %}</div>
+      <nav aria-label="Legal"><a href="{{ base }}privacy.html">Privacy</a></nav>
+    </div>
+    <div class="ev-nexlyr"><span>Website by</span><a href="https://nexlyr.solutions" target="_blank" rel="noopener"><img src="/assets/img/nexlyr-logo.svg" alt="" width="16" height="16"><strong>Nexlyr Solutions</strong></a></div>
+  </div>
+</footer>

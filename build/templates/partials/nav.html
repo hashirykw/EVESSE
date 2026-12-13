@@ -1,0 +1,59 @@
+{% from 'partials/icons.html' import i %}
+<header class="ev-nav" role="banner">
+  <div class="ev-nav__bar">
+    <a class="ev-mark" href="{{ base }}" aria-label="Evessé by Dr. Faria — home"><b>Evessé</b><small>by Dr. Faria</small></a>
+    <nav aria-label="Primary">
+      <ul class="ev-nav__links">
+        <li class="ev-dd" data-dd>
+          <a class="ev-dd__btn" href="{{ base }}treatments.html" data-dd-btn aria-expanded="false" aria-haspopup="true" {% if page in ('treatments','treatment') %}aria-current="page"{% endif %}>Treatments {{ i('down') }}</a>
+          <div class="ev-dd__panel" data-dd-panel>
+            <div class="ev-dd__cats">
+              <h5>By concern</h5>
+              {% for k, n, d in C.CATEGORIES %}<a href="{{ base }}treatments.html#{{ k }}">{{ n }} <small>{{ TX|selectattr('cat','equalto',k)|list|length }}</small></a>{% endfor %}
+            </div>
+            <div>
+              <h5>Signature treatments</h5>
+              <div class="ev-dd__tx">
+                {% for s in C.SIGNATURE %}<a href="{{ base }}treatments/{{ s }}.html">{{ BY[s].name }}</a>{% endfor %}
+                <a href="{{ base }}treatments/acne-scars.html">Acne Scar Treatment</a>
+                <a href="{{ base }}treatments/pigmentation.html">Pigmentation & Melasma</a>
+                <a href="{{ base }}treatments/fillers.html">Dermal Fillers</a>
+                <a href="{{ base }}treatments/laser-hair-removal.html">Laser Hair Removal</a>
+              </div>
+              <p style="margin-top:.9rem"><a class="ev-link" href="{{ base }}treatments.html">All {{ TX|length }} treatments</a></p>
+            </div>
+            <a class="ev-dd__card" href="{{ base }}book.html">
+              <img src="{{ img('lib/pink-scrubs-consultation', True) }}" alt="Dr Faria Khan in consultation" loading="lazy">
+              <span><b>Start with a consultation</b>Every plan is set by Dr Faria</span>
+            </a>
+          </div>
+        </li>
+        <li><a href="{{ base }}about.html" {% if page == 'about' %}aria-current="page"{% endif %}>Dr Faria</a></li>
+        <li><a href="{{ base }}clinics.html" {% if page == 'clinics' %}aria-current="page"{% endif %}>Clinics</a></li>
+        <li><a href="{{ base }}celebrities.html" {% if page == 'celebrities' %}aria-current="page"{% endif %}>Celebrities</a></li>
+        <li><a href="{{ base }}gallery.html" {% if page == 'gallery' %}aria-current="page"{% endif %}>Gallery</a></li>
+        <li><a href="{{ base }}media.html" {% if page == 'media' %}aria-current="page"{% endif %}>Media</a></li>
+      </ul>
+    </nav>
+    <div class="ev-nav__act">
+      <button class="ev-ico" type="button" data-find-branch aria-label="Find my nearest clinic">{{ i('pin') }}</button>
+      <button class="ev-ico ev-snd" type="button" data-sound aria-label="Sound" title="Sound"><i><b></b><b></b><b></b><b></b></i></button>
+      <a class="ev-btn ev-btn--solid ev-btn--sm" href="{{ base }}book.html" data-cue="chime">Book a consultation</a>
+      <button class="ev-ico ev-burger" type="button" data-menu aria-expanded="false" aria-label="Menu"><span></span></button>
+    </div>
+    <span class="ev-nav__prog" aria-hidden="true"></span>
+  </div>
+</header>
+<div class="ev-menu" role="dialog" aria-label="Menu">
+  <a class="ev-menu__l" href="{{ base }}">Home <small>Evessé</small></a>
+  <a class="ev-menu__l" href="{{ base }}treatments.html">Treatments <small>{{ TX|length }}</small></a>
+  <a class="ev-menu__l" href="{{ base }}about.html">Dr Faria <small>About</small></a>
+  <a class="ev-menu__l" href="{{ base }}clinics.html">Clinics <small>DHA · North</small></a>
+  <a class="ev-menu__l" href="{{ base }}celebrities.html">Celebrities <small>Portfolio</small></a>
+  <a class="ev-menu__l" href="{{ base }}gallery.html">Gallery <small>Inside</small></a>
+  <a class="ev-menu__l" href="{{ base }}media.html">Media <small>TV</small></a>
+  <div class="ev-menu__foot">
+    <a class="ev-btn ev-btn--solid" href="{{ base }}book.html">Book</a>
+    <button class="ev-btn" type="button" data-find-branch>Nearest clinic</button>
+  </div>
+</div>

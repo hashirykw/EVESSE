@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% from 'pages/_m.html' import phero, cta, tcard %}
+{% from 'partials/icons.html' import i %}
+{% block main %}
+{% call phero(v, 'Treatments', 'Every treatment, <i class="acc-word">planned</i> by a dermatologist.', 'Skin, injectables, lifting, lasers, hair, body and wellness — ' ~ TX|length ~ ' treatments across both clinics. Choose a concern, or let Dr Faria decide at your consultation.', '', '', [(base, 'Home'), (None, 'Treatments')], base) %}{% endcall %}
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="ev-tfilter" role="group" aria-label="Filter treatments">
+      <button type="button" data-tcat="all" aria-pressed="true">All <small>{{ TX|length }}</small></button>
+      {% for k, n, d in C.CATEGORIES %}<button type="button" data-tcat="{{ k }}" aria-pressed="false">{{ n }}</button>{% endfor %}
+      <label><span class="sr">Search treatments</span>{{ i('search') }}<input type="search" placeholder="Search — e.g. melasma, lips, hair"></label>
+    </div>
+    <div class="ev-tgrid">
+      {% for t in TX %}{{ tcard(t, base, CAT) }}{% endfor %}
+    </div>
+    <p class="ev-tempty" hidden>No treatment matches that search. <button class="ev-link" type="button" data-chat>Ask the concierge</button></p>
+  </div>
+</section>
+{{ cta(v, base) }}
+{% endblock %}

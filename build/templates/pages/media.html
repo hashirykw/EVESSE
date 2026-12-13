@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% from 'pages/_m.html' import phero, cta %}
+{% block main %}
+{% call phero(v, 'In the media', 'On air, on <i class="acc-word">record</i>.', 'Dr Faria Khan on national TV, podcasts and professional panels — explaining skin without the myths.', 'lib/ary-digital-pink-sofa', 'Dr Faria Khan on ARY Digital', [(base, 'Home'), (None, 'Media')], base) %}{% endcall %}
+<section class="sec sec--tight"><div class="wrap">
+  <div class="ev-mediagrid">
+    {% for outlet, kind, text, im in C.MEDIA %}
+    <article class="ev-mitem" data-rv="{{ (loop.index0 % 3) * 80 }}">
+      <div class="ev-mitem__img">{% if im %}<img src="{{ img(im, True) }}" alt="Dr Faria Khan — {{ outlet }}" loading="lazy">{% else %}<b>{{ outlet }}</b>{% endif %}</div>
+      <div class="ev-mitem__b"><small>{{ kind }}</small><h3>{{ outlet }}</h3><p>{{ text }}</p></div>
+    </article>
+    {% endfor %}
+  </div>
+  <p class="small muted" style="margin-top:1.5rem">Full episodes are on <a class="ev-link" href="https://www.instagram.com/docfariakhan/" target="_blank" rel="noopener">Instagram</a> and <a class="ev-link" href="https://www.youtube.com/@Drfariakhan" target="_blank" rel="noopener">YouTube</a>.</p>
+</div></section>
+{{ cta(v, base) }}
+{% endblock %}

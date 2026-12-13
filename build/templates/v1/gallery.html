@@ -1,0 +1,8 @@
+{% from 'v1/_hero.html' import hero %}
+{% from 'pages/_m.html' import fan %}
+{{ hero('Inside <span class="script">Evessé</span>', 'Both clinics, our team, launch nights, TV studios and the people who visit us.', 'Gallery', 'lib/gold-sign-moss-wall', 'The gold Evessé sign on the moss wall in DHA') }}
+{{ fan('Browse by <span class="script">set</span>', 'The deck', base, False) }}
+<section class="section"><div class="wrap">
+  <div class="ev-gfilter" role="group" aria-label="Filter photos"><button type="button" data-gfilter="all" aria-pressed="true">All</button>{% for lab, key, items in C.GALLERY %}<button type="button" data-gfilter="{{ key }}" aria-pressed="false">{{ lab }}</button>{% endfor %}</div>
+  <div class="ev-masonry">{% for lab, key, items in C.GALLERY %}{% for p, c in items %}<figure data-src="{{ img(p) }}" data-cap="{{ c }}" data-set="{{ key }}"><img src="{{ img(p, True) }}" alt="{{ c }}" loading="lazy"><figcaption>{{ c }}</figcaption></figure>{% endfor %}{% endfor %}</div>
+</div></section>

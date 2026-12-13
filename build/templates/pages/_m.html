@@ -1,0 +1,122 @@
+{% from 'partials/icons.html' import i %}
+
+{# ── page hero, themed per variant ── #}
+{% macro phero(v, eyebrow, title, lede='', image='', alt='', crumbs=None, base='/') %}
+<section class="ev-phero ev-phero--v{{ v }}">
+  {% if v == '2' %}<img class="deco-br deco-br--l" src="{{ img('gen/b3-branch-left', True) }}" alt="" aria-hidden="true" data-par="-18"><img class="deco-br deco-br--r" src="{{ img('gen/b3-branch-right', True) }}" alt="" aria-hidden="true" data-par="-8">{% endif %}
+  {% if v == '4' %}<span class="amber-glow" aria-hidden="true"></span>{% endif %}
+  <div class="wrap ev-split">
+    <div class="stack" data-rv>
+      {% if crumbs %}<nav class="ev-crumbs" aria-label="Breadcrumb">{% for href, lab in crumbs %}{% if href %}<a href="{{ href }}">{{ lab }}</a> <span aria-hidden="true">/</span>{% else %}<span aria-current="page">{{ lab }}</span>{% endif %}{% endfor %}</nav>{% endif %}
+      <span class="eyebrow">{{ eyebrow }}</span>
+      <h1 class="h-xl">{{ title|safe }}</h1>
+      {% if lede %}<p class="lede">{{ lede }}</p>{% endif %}
+      {{ caller() if caller else '' }}
+    </div>
+    {% if image %}
+    <div class="ev-phero__media" data-rv="120">
+      {% if v == '3' %}
+        <div class="mirror"><img class="mirror__frame" src="{{ img('gen/a7-mirror', True) }}" alt="" aria-hidden="true"><span class="mirror__face"><img src="{{ img(image, True) }}" alt="{{ alt }}"></span></div>
+      {% elif v == '4' %}
+        <div class="goldframe"><img src="{{ img(image, True) }}" alt="{{ alt }}"><img class="goldframe__f" src="{{ img('gen/s5-gold-frame', True) }}" alt="" aria-hidden="true"></div>
+      {% else %}
+        <div class="bloomframe"><img src="{{ img(image, True) }}" alt="{{ alt }}"><img class="bloomframe__f" src="{{ img('gen/f1-floral-frame', True) }}" alt="" aria-hidden="true"></div>
+      {% endif %}
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endmacro %}
+
+{# ── closing CTA band ── #}
+{% macro cta(v, base, title='Your skin, planned by a dermatologist.', text='Tell us what you\'d like to change. Dr Faria\'s team will call you back with a personalised plan and quote.') %}
+<section class="sec sec--tight">
+  <div class="wrap">
+    <div class="ev-cta ev-cta--v{{ v }}" data-rv>
+      {% if v == '2' %}<img class="ev-cta__fl" src="{{ img('gen/b1-hero-flowers', True) }}" alt="" aria-hidden="true">{% endif %}
+      {% if v == '3' %}<img class="ev-cta__seal" src="{{ img('gen/a2-wax-seal', True) }}" alt="" aria-hidden="true">{% endif %}
+      {% if v == '4' %}<img class="ev-cta__bg" src="{{ img('gen/s3-drop-macro', True) }}" alt="" aria-hidden="true">{% endif %}
+      <div class="ev-cta__in stack">
+        <span class="eyebrow">Consultation</span>
+        <h2 class="h-lg">{{ title }}</h2>
+        <p class="lede">{{ text }}</p>
+        <div class="row">
+          <a class="ev-btn ev-btn--solid" href="{{ base }}book.html" data-cue="chime">Book a consultation</a>
+          <button class="ev-btn" type="button" data-chat>Get a personalised quote</button>
+          <button class="ev-btn" type="button" data-find-branch>{{ i('pin') }} Nearest clinic</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endmacro %}
+
+{# ── VERZISH fan gallery ── #}
+{% macro fan(title='Inside <i class="acc-word">Evessé</i>', eyebrow='Gallery', base='/', more=True) %}
+<section class="sec ev-fansec" aria-label="Gallery">
+  <div class="wrap">
+    <div class="ev-fan__bar">
+      <div class="stack-sm"><span class="eyebrow">{{ eyebrow }}</span><h2 class="h-lg">{{ title|safe }}</h2></div>
+      <p class="ev-fan__count"><b class="ev-fan__n">0</b> photos {% if more %}· <a class="ev-link" href="{{ base }}gallery.html">Full gallery</a>{% endif %}</p>
+    </div>
+    <div class="ev-fan__tabs" role="tablist" aria-label="Gallery sets"></div>
+    <div class="ev-fan" aria-live="polite"></div>
+  </div>
+</section>
+{% endmacro %}
+
+{# ── celebrity cards ── #}
+{% macro celebs(list) %}
+<div class="ev-celebs">
+  {% for name, role, im, note in list %}
+  <article class="ev-celeb" data-rv="{{ loop.index0 * 80 }}">
+    <div class="ev-celeb__img">{% if im %}<img src="{{ img(im, True) }}" alt="{{ name }} at Evessé" loading="lazy">{% else %}<div class="ev-celeb__ph">{{ name.split(' ')[0] }}<small>Photo on request</small></div>{% endif %}</div>
+    <div class="ev-celeb__b"><h3>{{ name }}</h3><p>{{ role }} · {{ note }}</p></div>
+  </article>
+  {% endfor %}
+</div>
+{% endmacro %}
+
+{# ── branch cards ── #}
+{% macro branches(list, full=False) %}
+<div class="ev-branches">
+  {% for b in list %}
+  <article class="ev-branch" id="{{ b.id }}" data-rv="{{ loop.index0 * 100 }}">
+    <div class="ev-branch__img"><img src="{{ img(b.img, True) }}" alt="Evessé {{ b.name }}" loading="lazy"><span>{{ b.label }}</span></div>
+    <div class="ev-branch__b">
+      <h3>Evessé {{ b.name }}</h3>
+      <p>{{ b.addr }}</p>
+      {% if full %}<p class="small muted">{{ b.note }}</p>{% endif %}
+      <p class="small">{% for p in b.phones %}<a href="tel:{{ p|tel }}">{{ p }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>
+      <div class="row">
+        <a class="ev-btn ev-btn--solid ev-btn--sm" href="https://wa.me/{{ b.wa }}?text={{ ('Hello Evessé, I would like to book a consultation at the ' ~ b.name ~ ' clinic.')|urlencode }}" target="_blank" rel="noopener">{{ i('wa') }} WhatsApp</a>
+        <a class="ev-btn ev-btn--sm" href="tel:{{ b.tel }}">{{ i('phone') }} Call</a>
+        <a class="ev-btn ev-btn--sm" href="{{ b.map }}" target="_blank" rel="noopener">{{ i('pin') }} Directions</a>
+      </div>
+    </div>
+  </article>
+  {% endfor %}
+</div>
+{% endmacro %}
+
+{# ── FAQ accordions ── #}
+{% macro faq(items) %}
+<div class="ev-faq">
+  {% for q, a in items %}
+  <div class="ev-acc"><button type="button" aria-expanded="false">{{ q }}<i aria-hidden="true"></i></button><div class="ev-acc__p"><div>{{ a }}</div></div></div>
+  {% endfor %}
+</div>
+{% endmacro %}
+
+{# ── treatment card ── #}
+{% macro tcard(t, base, CAT, idx=0) %}
+<a class="ev-tcard" href="{{ base }}treatments/{{ t.slug }}.html" data-cat="{{ t.cat }}">
+  <span class="ev-tcard__img"><img src="{{ img(t.img, True) }}" alt="" loading="lazy"></span>
+  <span class="ev-tcard__b">
+    <span class="ev-tcard__cat">{{ CAT[t.cat][0] }}</span>
+    <h3>{{ t.name }}</h3>
+    <p>{{ t.card }}</p>
+    <span class="ev-tcard__go">Explore {{ i('arrow') }}</span>
+  </span>
+</a>
+{% endmacro %}

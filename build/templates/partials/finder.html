@@ -1,0 +1,13 @@
+{% from 'partials/icons.html' import i %}
+<div class="ev-bf" hidden role="dialog" aria-modal="true" aria-labelledby="bf-t">
+  <div class="ev-bf__box">
+    <button class="ev-bf__close" type="button" aria-label="Close">{{ i('close') }}</button>
+    <span class="eyebrow">Two clinics · one standard</span>
+    <h3 id="bf-t">Find your nearest Evessé</h3>
+    <p class="ev-bf__pre">Share your location once and we'll point you to the closer clinic. Nothing is stored.</p>
+    <button class="ev-btn ev-btn--solid" type="button" data-locate style="width:100%">{{ i('pin') }} Use my location</button>
+    <div class="ev-bf__or">or</div>
+    <div class="ev-bf__area"></div>
+    <div class="ev-bf__out" aria-live="polite"></div>
+  </div>
+</div>
