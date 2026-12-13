@@ -23,55 +23,10 @@ const snd = n => window.EVSound && window.EVSound.play(n);
 /* footer wordmark flickers on like a lamp when it scrolls in */
 if (G) gsap.from('.v4-foot__word', { opacity: 0, filter: 'blur(8px)', duration: 1.6, ease: 'power2.out', scrollTrigger: { trigger: '.v4-foot', start: 'top 80%' } });
 
-/* hero footage: on first load only, opens as a soft pixel mosaic of the clip (Surface's square blocks) that clears block by block */
-(function mosaic() {
-  const box = $('.v4-box'), vid = $('.v4-box__vid'); if (!box || !vid) return;
+/* hero footage: the frame opens fully faded into the sage paper and the fade draws back to a thin edge */
+(function reveal() {
+  const box = $('.v4-box'); if (!box) return;
   requestAnimationFrame(() => requestAnimationFrame(() => box.classList.add('is-in')));
-  if (RM) return;
-  const cv = d.createElement('canvas'); cv.className = 'v4-mosaic'; cv.setAttribute('aria-hidden', 'true'); vid.after(cv);
-  const ctx = cv.getContext('2d'), sm = d.createElement('canvas'), sx = sm.getContext('2d', { willReadFrequently: true });
-  const poster = new Image(); poster.src = vid.getAttribute('poster');
-  let W = 0, H = 0, run = null;
-  const size = () => { W = cv.width = Math.round(box.clientWidth); H = cv.height = Math.round(box.clientHeight); };
-  size(); addEventListener('resize', size);
-  const src = () => (vid.readyState >= 2 ? vid : (poster.complete && poster.naturalWidth ? poster : null));
-  const ease = t => 1 - Math.pow(1 - t, 3);
-  /* re-tone the tiles into the site's sage greys: the clip's light and shade, none of its colour */
-  const DK = [58, 67, 64], LT = [226, 232, 229];
-  function tint(c, r) {
-    const im = sx.getImageData(0, 0, c, r), p = im.data;
-    for (let i = 0; i < p.length; i += 4) {
-      const l = Math.min(1, Math.max(0, ((.299 * p[i] + .587 * p[i + 1] + .114 * p[i + 2]) / 255 - .08) / .84));
-      p[i] = DK[0] + (LT[0] - DK[0]) * l; p[i + 1] = DK[1] + (LT[1] - DK[1]) * l; p[i + 2] = DK[2] + (LT[2] - DK[2]) * l;
-    }
-    sx.putImageData(im, 0, 0);
-  }
-  function play(o) {
-    const cols = o.cols, rows = Math.max(3, Math.round(cols * H / W)), n = cols * rows;
-    const order = Array.from({ length: n }, (_, k) => k).sort(() => Math.random() - .5);
-    const start = new Float32Array(n); order.forEach((k, j) => { start[k] = o.hold + (j / n) * o.spread + Math.random() * 90; });
-    run = { o, cols, rows, n, start, t0: performance.now() };
-    cv.style.opacity = 1;
-  }
-  function frame(now) {
-    requestAnimationFrame(frame);
-    if (!run) return;
-    const { o, cols, rows, n, start, t0 } = run, t = now - t0, S = src();
-    if (t > o.hold + o.spread + o.fade + 120) { ctx.clearRect(0, 0, W, H); run = null; return; }
-    if (sm.width !== cols || sm.height !== rows) { sm.width = cols; sm.height = rows; }
-    if (S) { try { sx.drawImage(S, 0, 0, cols, rows); tint(cols, rows); } catch (e) {} } else { sx.fillStyle = '#4b5552'; sx.fillRect(0, 0, cols, rows); }
-    ctx.clearRect(0, 0, W, H); ctx.imageSmoothingEnabled = false;
-    const tw = W / cols, th = H / rows, appear = o.in ? ease(Math.min(1, t / o.in)) : 1;
-    for (let k = 0; k < n; k++) {
-      const a = (t < start[k] ? 1 : 0) * appear; if (!a) continue;
-      const cx = k % cols, cy = (k / cols) | 0;
-      ctx.globalAlpha = a; ctx.drawImage(sm, cx, cy, 1, 1, Math.floor(cx * tw), Math.floor(cy * th), Math.ceil(tw) + 1, Math.ceil(th) + 1);
-    }
-    ctx.globalAlpha = 1;
-  }
-  requestAnimationFrame(frame);
-  /* opening: the frame starts as large soft tiles of the clinic, then clears */
-  play({ cols: 7, in: 0, hold: 420, spread: 1150, fade: 380 });
 })();
 
 /* clinic tour modal */
