@@ -31,8 +31,10 @@ const snd = n => window.EVSound && window.EVSound.play(n);
       const p = gsap.utils.clamp(0, .9999, (s.progress - .5) / .34); const i = s.progress > .5 && s.progress < .84 ? Math.floor(p * acts.length) : -1;
       if (i !== actIdx) { actIdx = i; acts.forEach((a, k) => gsap.to(a, { opacity: k === i ? 1 : 0, y: k === i ? 0 : (k < i ? -30 : 30), duration: .5, overwrite: true })); if (i >= 0) snd('chime'); }
       ret.classList.toggle('is-on', s.progress > .9);
+      const want = s.progress < .44 || s.progress > .86; if (want !== vidsOn) { vidsOn = want; heroVids.forEach(v => want ? v.play().catch(() => {}) : v.pause()); }
     } } });
-  tl.to(txt, { opacity: 0, y: -40, duration: .12 }, .12)
+  const heroVids = $$('.v4-window video'); let vidsOn = true;
+  tl.to([txt, '.v4-reel'], { opacity: 0, y: -40, duration: .12 }, .12)
     .to(bottle, { rotate: -24, y: -30, duration: .12 }, .14)
     .to(bottle, { opacity: 0, duration: .06 }, .24)
     .fromTo(splash, { opacity: 0, scale: .92 }, { opacity: 1, scale: 1, duration: .08, immediateRender: false }, .22)
@@ -81,3 +83,18 @@ const snd = n => window.EVSound && window.EVSound.play(n);
 
 /* footer wordmark flickers on like a lamp when it scrolls in */
 if (G) gsap.from('.v4-foot__word', { opacity: 0, filter: 'blur(8px)', duration: 1.6, ease: 'power2.out', scrollTrigger: { trigger: '.v4-foot', start: 'top 80%' } });
+
+/* clinic tour modal */
+(function vmodal() {
+  const m = $('.v4-vmodal'); if (!m) return; const vid = $('video', m), t = $('.v4-vmodal__t', m); let last = null;
+  const close = () => { vid.pause(); m.classList.remove('is-open'); setTimeout(() => { m.hidden = true; vid.removeAttribute('src'); vid.load(); }, 350); window.__lenis && __lenis.start(); last && last.focus({ preventScroll: true }); };
+  $$('[data-video]').forEach(b => b.addEventListener('click', () => {
+    last = b; vid.src = b.dataset.video; t.textContent = b.dataset.videoTitle || ''; m.hidden = false; requestAnimationFrame(() => m.classList.add('is-open'));
+    window.__lenis && __lenis.stop(); vid.play().catch(() => {}); $('.v4-vmodal__x', m).focus();
+  }));
+  $('.v4-vmodal__x', m).addEventListener('click', close);
+  m.addEventListener('click', e => { if (e.target === m) close(); });
+  d.addEventListener('keydown', e => { if (e.key === 'Escape' && !m.hidden) close(); });
+})();
+/* respect reduced motion: hold hero videos on their poster */
+if (RM) $$('.v4-window video').forEach(v => { v.removeAttribute('autoplay'); v.pause(); });

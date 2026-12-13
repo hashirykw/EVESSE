@@ -453,3 +453,9 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .ev-tgrid { grid-template-columns: 1fr 1fr; gap: 10px; }
   .ev-tcard__b { padding: .8rem .8rem .9rem; } .ev-tcard h3 { font-size: 1.12rem; } .ev-tcard p { display: none; } .ev-tcard__cat { font-size: .58rem; }
 }
+/* nav icons (shown per variant) + treatments shortcut */
+.nav-ic { display: none; }
+.ev-ico svg[fill="none"] { width: 19px; height: 19px; }
+.ev-menu a.ev-menu__l { justify-content: flex-start; align-items: center; gap: .75rem; }
+.ev-menu a.ev-menu__l > svg { width: 19px; height: 19px; flex: none; opacity: .65; }
+.ev-menu a.ev-menu__l small { margin-left: auto; }

@@ -6,6 +6,7 @@
 <section class="v4-story" aria-label="Skin, distilled">
   <div class="v4-stage">
     <div class="v4-window">
+      <video class="v4-window__vid" src="/assets/video/v4-hero-broll.mp4" poster="/assets/video/v4-hero-broll.jpg" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video>
       <div class="v4-window__l">
         <div class="v4-hero__txt">
           <span class="eyebrow">Evessé by Dr. Faria · Karachi</span>
@@ -15,7 +16,12 @@
           <dl class="v4-hero__meta"><div><dt>Doctor</dt><dd>Dr Faria Khan</dd></div><div><dt>Clinics</dt><dd>DHA · North Nazimabad</dd></div><div><dt>Experience</dt><dd>11+ years</dd></div></dl>
         </div>
       </div>
-      <div class="v4-window__r" aria-hidden="true"><span class="v4-scrollhint">Scroll</span></div>
+      <div class="v4-window__r"><span class="v4-scrollhint" aria-hidden="true">Scroll</span>
+        <button class="v4-reel" type="button" data-video="/assets/video/dha-tour.mp4" data-video-title="Inside Evessé DHA Phase 6" aria-label="Watch the DHA Phase 6 clinic tour">
+          <video src="/assets/video/v4-dha-card.mp4" poster="/assets/video/v4-dha-card.jpg" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video>
+          <span class="v4-reel__lab"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 7.5v9l7.5-4.5z" fill="currentColor"/></svg></i><b>Inside DHA</b><small>Clinic tour · 47s</small></span>
+        </button>
+      </div>
       <div class="v4-wipe" aria-hidden="true"></div>
     </div>
     <div class="v4-plinth v4-plinth--hero" aria-hidden="true"><i></i></div>
@@ -106,4 +112,11 @@
   </div>
 </section>
 {{ cta(v, base) }}
+<div class="v4-vmodal" hidden role="dialog" aria-modal="true" aria-label="Clinic tour">
+  <div class="v4-vmodal__box">
+    <button class="ev-ico v4-vmodal__x" type="button" aria-label="Close">{{ i('close') }}</button>
+    <video controls playsinline preload="none"></video>
+    <p class="v4-vmodal__t"></p>
+  </div>
+</div>
 {% endblock %}

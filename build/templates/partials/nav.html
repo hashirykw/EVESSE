@@ -5,7 +5,7 @@
     <nav aria-label="Primary">
       <ul class="ev-nav__links">
         <li class="ev-dd" data-dd>
-          <a class="ev-dd__btn" href="{{ base }}treatments.html" data-dd-btn aria-expanded="false" aria-haspopup="true" {% if page in ('treatments','treatment') %}aria-current="page"{% endif %}>Treatments {{ i('down') }}</a>
+          <a class="ev-dd__btn" href="{{ base }}treatments.html" data-dd-btn aria-expanded="false" aria-haspopup="true" {% if page in ('treatments','treatment') %}aria-current="page"{% endif %}><i class="nav-ic">{{ i('dropper') }}</i>Treatments {{ i('down') }}</a>
           <div class="ev-dd__panel" data-dd-panel>
             <div class="ev-dd__cats">
               <h5>By concern</h5>
@@ -28,15 +28,16 @@
             </a>
           </div>
         </li>
-        <li><a href="{{ base }}about.html" {% if page == 'about' %}aria-current="page"{% endif %}>Dr Faria</a></li>
-        <li><a href="{{ base }}clinics.html" {% if page == 'clinics' %}aria-current="page"{% endif %}>Clinics</a></li>
-        <li><a href="{{ base }}celebrities.html" {% if page == 'celebrities' %}aria-current="page"{% endif %}>Celebrities</a></li>
-        <li><a href="{{ base }}gallery.html" {% if page == 'gallery' %}aria-current="page"{% endif %}>Gallery</a></li>
-        <li><a href="{{ base }}media.html" {% if page == 'media' %}aria-current="page"{% endif %}>Media</a></li>
+        <li><a href="{{ base }}about.html" {% if page == 'about' %}aria-current="page"{% endif %}><i class="nav-ic">{{ i('doctor') }}</i>Dr Faria</a></li>
+        <li><a href="{{ base }}clinics.html" {% if page == 'clinics' %}aria-current="page"{% endif %}><i class="nav-ic">{{ i('clinic') }}</i>Clinics</a></li>
+        <li><a href="{{ base }}celebrities.html" {% if page == 'celebrities' %}aria-current="page"{% endif %}><i class="nav-ic">{{ i('star') }}</i>Celebrities</a></li>
+        <li><a href="{{ base }}gallery.html" {% if page == 'gallery' %}aria-current="page"{% endif %}><i class="nav-ic">{{ i('camera') }}</i>Gallery</a></li>
+        <li><a href="{{ base }}media.html" {% if page == 'media' %}aria-current="page"{% endif %}><i class="nav-ic">{{ i('tv') }}</i>Media</a></li>
       </ul>
     </nav>
     <div class="ev-nav__act">
-      <button class="ev-ico" type="button" data-find-branch aria-label="Find my nearest clinic">{{ i('pin') }}</button>
+      <a class="ev-ico ev-ico--tx" href="{{ base }}treatments.html" aria-label="All treatments and procedures" title="All treatments">{{ i('steth') }}</a>
+      <button class="ev-ico" type="button" data-find-branch aria-label="Find my nearest clinic" title="Nearest clinic">{{ i('pin') }}</button>
       <button class="ev-ico ev-snd" type="button" data-sound aria-label="Sound" title="Sound"><i><b></b><b></b><b></b><b></b></i></button>
       <a class="ev-btn ev-btn--solid ev-btn--sm" href="{{ base }}book.html" data-cue="chime">Book a consultation</a>
       <button class="ev-ico ev-burger" type="button" data-menu aria-expanded="false" aria-label="Menu"><span></span></button>
@@ -45,13 +46,13 @@
   </div>
 </header>
 <div class="ev-menu" role="dialog" aria-label="Menu">
-  <a class="ev-menu__l" href="{{ base }}">Home <small>Evessé</small></a>
-  <a class="ev-menu__l" href="{{ base }}treatments.html">Treatments <small>{{ TX|length }}</small></a>
-  <a class="ev-menu__l" href="{{ base }}about.html">Dr Faria <small>About</small></a>
-  <a class="ev-menu__l" href="{{ base }}clinics.html">Clinics <small>DHA · North</small></a>
-  <a class="ev-menu__l" href="{{ base }}celebrities.html">Celebrities <small>Portfolio</small></a>
-  <a class="ev-menu__l" href="{{ base }}gallery.html">Gallery <small>Inside</small></a>
-  <a class="ev-menu__l" href="{{ base }}media.html">Media <small>TV</small></a>
+  <a class="ev-menu__l" href="{{ base }}">{{ i('home') }}Home <small>Evessé</small></a>
+  <a class="ev-menu__l" href="{{ base }}treatments.html">{{ i('dropper') }}Treatments <small>{{ TX|length }}</small></a>
+  <a class="ev-menu__l" href="{{ base }}about.html">{{ i('doctor') }}Dr Faria <small>About</small></a>
+  <a class="ev-menu__l" href="{{ base }}clinics.html">{{ i('clinic') }}Clinics <small>DHA · North</small></a>
+  <a class="ev-menu__l" href="{{ base }}celebrities.html">{{ i('star') }}Celebrities <small>Portfolio</small></a>
+  <a class="ev-menu__l" href="{{ base }}gallery.html">{{ i('camera') }}Gallery <small>Inside</small></a>
+  <a class="ev-menu__l" href="{{ base }}media.html">{{ i('tv') }}Media <small>TV</small></a>
   <div class="ev-menu__foot">
     <a class="ev-btn ev-btn--solid" href="{{ base }}book.html">Book</a>
     <button class="ev-btn" type="button" data-find-branch>Nearest clinic</button>
