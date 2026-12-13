@@ -217,7 +217,7 @@ h1 em, h2 em, h3 em, .acc-word { font-style: normal; font-weight: 200; color: va
 @media (max-width: 1080px) { .ev-nav__bar { grid-template-columns: auto 1fr auto; } .v4-logo { order: 0; width: 58px; height: 58px; } .ev-nav__act { gap: .35rem; } .ev-nav__act .v4-book, .ev-nav__act .ev-snd3 { display: none; } .b3d { width: 34px; height: 38px; } .b3d svg { width: 28px; height: 28px; } }
 
 /* hero: the clinic footage full screen, the words over it bottom-left */
-.v4-hero { position: relative; padding: calc(var(--nav-h) + var(--band-pad, 10px) * 2) clamp(5px, .55vw, 9px) 7px; background: linear-gradient(180deg, rgba(20, 10, 7, 0) 72%, var(--scene) 100%), #4b5552 url("/assets/gen/v4-sage-paper.webp") center top / max(1600px, 100vw) auto fixed; }
+.v4-hero { position: relative; padding: calc(var(--nav-h) + 20px) clamp(5px, .55vw, 9px) 7px; background: linear-gradient(180deg, rgba(20, 10, 7, 0) 72%, var(--scene) 100%), #4b5552 url("/assets/gen/v4-sage-paper.webp") center top / max(1600px, 100vw) auto fixed; }
 .v4-box { position: relative; min-height: calc(100svh - var(--nav-h) - 27px); border-radius: 26px; display: grid; align-items: end; overflow: hidden; isolation: isolate; background: #2f3634; box-shadow: 0 60px 120px -40px rgba(0,0,0,.8), 0 0 0 1px rgba(201, 211, 205, .2); }
 .v4-box__vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
 .v4-box::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(90deg, rgba(47, 54, 52, .62) 0%, rgba(47, 54, 52, .38) 36%, rgba(47, 54, 52, .04) 66%), linear-gradient(0deg, rgba(47, 54, 52, .5) 0%, rgba(47, 54, 52, 0) 42%), rgba(228, 233, 230, .2); }
@@ -366,13 +366,12 @@ html { scrollbar-color: auto; scrollbar-width: auto; }
 ::-webkit-scrollbar-thumb { background: rgba(214, 223, 218, .42); background-clip: padding-box; border: 3px solid transparent; border-radius: 12px; }
 ::-webkit-scrollbar-thumb:hover { background: rgba(233, 238, 235, .7); background-clip: padding-box; }
 
-/* larger Evessé badge on laptops: 105px, centred in a taller band; it settles back to 60px once you scroll */
+/* larger Evessé badge on laptops: 105px, hanging from the band over the top edge of the video; the band and the frame keep their size */
 @media (min-width: 1081px) {
-  :root { --nav-h: 105px; --band-pad: 8px; }
-  .ev-nav { padding-block: var(--band-pad); }
-  .v4-logo { width: 105px; height: 105px; }
-  .ev-nav.is-scrolled { padding-block: 4px; }
-  .ev-nav.is-scrolled .ev-nav__bar { height: 64px; }
-  .ev-nav.is-scrolled .v4-logo { width: 60px; height: 60px; }
-  .v4-logo { transition: transform .6s var(--ease), box-shadow .6s var(--ease), width .45s var(--ease), height .45s var(--ease); }
+  .v4-logo { --s: 105px; width: var(--s); height: var(--s); position: absolute; left: calc(50% - var(--s) / 2); top: -1px; z-index: 2; box-shadow: 0 0 0 2px rgba(201, 211, 205, .6), 0 14px 30px -10px rgba(0, 0, 0, .75);
+    transition: transform .6s var(--ease), box-shadow .6s var(--ease), width .45s var(--ease), height .45s var(--ease), left .45s var(--ease), top .45s var(--ease); }
+  .ev-nav__bar { overflow: visible; }
+  .ev-nav__bar > nav { grid-column: 1; } .ev-nav__act { grid-column: 3; }
+  .ev-nav.is-scrolled .v4-logo { --s: 52px; top: 6px; }
+  .ev-nav__bar { position: relative; }
 }
