@@ -647,8 +647,8 @@ html { scrollbar-color: auto; scrollbar-width: auto; }
       The scan lens lives only on her skin (clip-path traced from the photo), and the card at the side reads out the zone under the lens, joined to it by a live wire. ── */
 .v4-vision { --hd: "Bodoni Moda", "Playfair Display", Georgia, serif; --hx: "Saint Delafield", "Allura", cursive; --skin: polygon(30.60% 9.53%, 29.69% 9.14%, 28.71% 10.22%, 28.71% 11.39%, 28.32% 11.69%, 28.32% 12.67%, 27.99% 12.77%, 27.99% 14.54%, 27.60% 15.03%, 26.63% 19.74%, 26.30% 22.89%, 25.13% 24.56%, 25.07% 26.33%, 23.44% 30.26%, 23.89% 34.87%, 24.41% 34.97%, 24.48% 38.41%, 23.50% 41.55%, 22.01% 41.65%, 21.94% 40.96%, 21.48% 40.77%, 21.48% 40.08%, 21.03% 39.78%, 18.36% 39.59%, 18.03% 39.00%, 15.76% 39.00%, 15.10% 38.51%, 13.61% 39.98%, 13.41% 41.06%, 14.06% 42.73%, 16.08% 45.97%, 17.97% 47.84%, 18.23% 50.39%, 18.75% 50.79%, 19.47% 54.52%, 19.14% 59.04%, 18.75% 59.14%, 18.23% 61.59%, 17.77% 61.79%, 16.99% 63.75%, 16.28% 70.24%, 14.91% 72.99%, 9.31% 80.65%, 6.51% 86.25%, 6.45% 87.23%, 6.12% 87.33%, 5.99% 88.41%, 5.60% 88.80%, 4.43% 92.53%, 3.78% 95.58%, 3.78% 98.92%, 3.45% 99.02%, 3.45% 99.90%, 47.20% 99.90%, 45.12% 92.34%, 43.68% 88.80%, 42.38% 86.84%, 40.30% 84.97%, 37.83% 83.50%, 31.71% 81.83%, 30.99% 81.04%, 30.53% 79.17%, 30.66% 69.94%, 31.32% 66.21%, 33.14% 59.53%, 34.24% 57.56%, 35.29% 56.68%, 41.28% 55.11%, 42.32% 54.13%, 42.90% 52.65%, 42.97% 51.47%, 42.12% 48.72%, 42.12% 46.37%, 42.51% 44.50%, 42.12% 43.61%, 42.06% 40.47%, 41.41% 39.19%, 41.41% 36.74%, 42.58% 35.17%, 43.03% 33.69%, 42.32% 31.93%, 40.69% 30.45%, 38.61% 27.70%, 38.09% 26.23%, 38.02% 24.26%, 37.43% 23.97%, 37.43% 20.92%, 35.09% 14.93%, 32.75% 11.49%);
   padding: 0; background: #7d8a82; color: #f6f4ee; }
-.v4-vis { --mx: 0px; --my: 0px; --lr: 90px; position: relative; height: max(100svh, 600px); overflow: hidden; isolation: isolate; }
-.v4-vis__media { --f: 1.25; position: absolute; inset: 0; overflow: hidden; container-type: size; touch-action: pan-y; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; } /* --f: the portrait is 25% taller than the panel (12% on phones), so she reads large and a little of the shoulders crops at the bottom */
+.v4-vis { --lr: 90px; position: relative; height: max(130svh, 780px); overflow: hidden; isolation: isolate; }
+.v4-vis__media { --f: 1; position: absolute; inset: 0; overflow: hidden; container-type: size; touch-action: pan-y; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; } /* --f: on laptops the panel is 130% of the screen and the portrait fits it exactly (head room to full shoulders); phones use 1.12 */
 .v4-vis__stage { position: absolute; top: 0; left: calc(-100cqh * var(--f) * .114007); width: max(calc(100cqw + 100cqh * var(--f) * .114007), calc(100cqh * var(--f) * 2.56352)); aspect-ratio: 3148 / 1228; }
 /* fit to height: head to shoulders always on screen, with clear air above her head. The photo's backdrop is extended 210 px above, 140 px on the left and mirrored out on the right;
    laptops (3:2 and wider) show the left strip, which moves her to the right; tablets and phones hide it */
@@ -685,7 +685,7 @@ html { scrollbar-color: auto; scrollbar-width: auto; }
 .v4-vis__bar span i::before { content: ""; display: inline-block; width: 5px; height: 5px; margin: 0 .55rem .12em 0; border-radius: 50%; background: currentColor; vertical-align: middle; }
 
 /* the right column: heading, live card, buttons — and the wordmark at its foot, in the flow so nothing overlaps it */
-.v4-vis__txt { position: absolute; z-index: 3; left: max(54%, calc(max(100svh, 600px) * 1.25 * .66 + 3rem)); right: clamp(16px, 3.6vw, 64px); top: max(calc(var(--nav-h) + 3.4rem), calc(var(--drs) * .42 + 4rem)); bottom: clamp(16px, 3vh, 34px); display: flex; flex-direction: column; }
+.v4-vis__txt { position: absolute; z-index: 3; left: max(54%, calc(max(130svh, 780px) * .66 + 3rem)); right: clamp(16px, 3.6vw, 64px); top: max(calc(var(--nav-h) + 3.4rem), calc(var(--drs) * .42 + 4rem)); bottom: calc(100% - 97svh); display: flex; flex-direction: column; }
 .v4-vis__main { margin-block: auto; display: grid; gap: clamp(1rem, 2.4vh, 1.6rem); max-width: 34rem; }
 .v4-vis__h { justify-items: start; line-height: .86; }
 .v4-vis__h .v4-h__script { font-family: var(--hx); font-weight: 400; font-size: clamp(1.7rem, 2.6vw, 2.6rem); line-height: .9; margin: 0 0 -.1em .1em; color: #eef2ef; letter-spacing: 0; text-shadow: 0 2px 16px rgba(30, 36, 34, .35); }
@@ -750,4 +750,48 @@ html { scrollbar-color: auto; scrollbar-width: auto; }
   .v4-vis__h .v4-h__big { font-size: clamp(2rem, 10.5vw, 3.2rem); }
   .v4-vis__mark { font-size: 21vw; margin-top: 1.6rem; }
   .v4-mbook--glass, .v4-vis__cta .v4-mbook { flex: 1 1 15rem; }
+}
+
+/* ── Meet Dr Faria, redesigned in the skin study's language: a big, clean portrait (no faded edges) in a framed plate with glass
+      credential chips and a glass caption; the site's own type (Jost labels, Bodoni names, script accent); the counters in a glass
+      "at a glance" card; her own words; and the same light-key + glass-key pair as the consultation panel ── */
+.v4-meet__in { max-width: 1180px; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: clamp(2.4rem, 6vw, 6rem); align-items: center; }
+.v4-meet__media { position: relative; z-index: 1; width: min(100%, 500px); justify-self: end; }
+.v4-meet__img { position: relative; margin: 0; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 22px; -webkit-mask-image: none; mask-image: none;
+  border: 1px solid rgba(241, 244, 242, .24); box-shadow: 0 50px 90px -46px rgba(10, 14, 13, .85), 0 0 0 8px rgba(241, 244, 242, .04); }
+.v4-meet__img img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; display: block; }
+.v4-meet__img::after { content: ""; position: absolute; inset: 10px; border-radius: 15px; border: 1px solid rgba(255, 255, 255, .28); pointer-events: none; }
+.v4-meet .v4-tag { z-index: 2; font: 600 .6rem/1 var(--f-sans); letter-spacing: .16em; padding: .55rem .85rem; border-radius: 999px; color: #f1f4f2;
+  background: rgba(38, 45, 43, .55); border: 1px solid rgba(241, 244, 242, .26); box-shadow: 0 14px 30px -18px rgba(10, 14, 13, .8); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+.v4-meet .v4-tag::before { background: #bfe6d6; }
+.v4-meet__cap { position: absolute; z-index: 2; left: 18px; right: 18px; bottom: 18px; display: grid; gap: .35rem; padding: .85rem 1rem .95rem; border-radius: 14px; color: #f1f4f2;
+  background: rgba(38, 45, 43, .5); border: 1px solid rgba(241, 244, 242, .22); -webkit-backdrop-filter: blur(12px) saturate(1.1); backdrop-filter: blur(12px) saturate(1.1); }
+.v4-meet__cap b { font: 500 clamp(1.3rem, 1.9vw, 1.7rem)/1 var(--hd); text-transform: uppercase; letter-spacing: -.01em; color: #fff; }
+.v4-meet__cap small { font: 600 .58rem/1.3 var(--f-sans); letter-spacing: .18em; text-transform: uppercase; color: rgba(241, 244, 242, .72); }
+.v4-meet__txt { gap: 1.4rem; font-family: var(--f-sans); max-width: 36rem; }
+.v4-meet .v4-h__big { font-variation-settings: "opsz" 28; text-shadow: 0 2px 26px rgba(30, 36, 34, .35); }
+.v4-meet__ol { gap: .7rem; font: 600 .66rem/1.4 var(--f-sans); letter-spacing: .18em; color: rgba(246, 244, 238, .88); }
+.v4-meet__ol li { grid-template-columns: 2.4rem 1fr; padding-bottom: .7rem; border-bottom: 1px solid rgba(241, 244, 242, .14); }
+.v4-meet__ol i { color: #bfe6d6; font-variant-numeric: tabular-nums; }
+.v4-meet__glance { width: 100%; display: grid; gap: .9rem; padding: 1rem 1.15rem 1.15rem; border-radius: 16px; color: #f1f4f2;
+  background: rgba(38, 45, 43, .5); border: 1px solid rgba(241, 244, 242, .2); box-shadow: 0 24px 50px -30px rgba(14, 18, 17, .8), inset 0 1px 0 rgba(255, 255, 255, .08); -webkit-backdrop-filter: blur(12px) saturate(1.1); backdrop-filter: blur(12px) saturate(1.1); }
+.v4-meet__since { font: 600 .58rem/1 var(--f-sans); letter-spacing: .16em; text-transform: uppercase; color: rgba(241, 244, 242, .6); }
+.v4-meet .v4-data { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin: 0; padding: 0; border: 0; width: 100%; justify-content: stretch; }
+.v4-meet .v4-data li { display: grid; gap: .45rem; justify-items: start; padding: .1rem 1rem; }
+.v4-meet .v4-data li:first-child { padding-left: 0; }
+.v4-meet .v4-data li + li { border-left: 1px solid rgba(241, 244, 242, .16); }
+.v4-meet .v4-data b { font: 500 clamp(2rem, 3.1vw, 2.9rem)/1 var(--hd); font-variation-settings: "opsz" 28; color: #fff; font-variant-numeric: lining-nums tabular-nums; }
+.v4-meet .v4-data span { font: 600 .58rem/1.35 var(--f-sans); letter-spacing: .16em; text-transform: uppercase; color: rgba(241, 244, 242, .7); }
+.v4-meet__q { margin: 0; padding: .1rem 0 .1rem 1.1rem; border-left: 2px solid #bfe6d6; }
+.v4-meet__q p { margin: 0; font: 400 clamp(1rem, 1.25vw, 1.15rem)/1.55 var(--f-sans); color: rgba(246, 244, 238, .9); }
+.v4-meet__q p::before { content: "“"; } .v4-meet__q p::after { content: "”"; }
+@media (max-width: 860px) {
+  .v4-meet__in { grid-template-columns: 1fr; }
+  .v4-meet__media { justify-self: center; width: min(100%, 420px); }
+  .v4-meet .v4-tag { font-size: .52rem; } .v4-meet .v4-tag:not(.v4-tag--r) { left: 10px !important; } .v4-meet .v4-tag--r { left: auto !important; right: 10px; }
+  .v4-meet__txt { justify-items: stretch; max-width: none; }
+  .v4-meet .v4-h { justify-items: center; }
+  .v4-meet__ol { justify-items: stretch; text-align: left; font-size: .6rem; }
+  .v4-meet .v4-data li { padding: .1rem .6rem; } .v4-meet .v4-data li:first-child { padding-left: 0; }
+  .v4-meet .v4-data span { font-size: .5rem; letter-spacing: .12em; }
 }
