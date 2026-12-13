@@ -11,7 +11,7 @@
           <div class="ev-dd__panel v4-dd" data-dd-panel>
             <div class="v4-dd__list">
               <h5>Treatments by concern</h5>
-              {% for k, n, d in C.CATEGORIES %}<a href="{{ base }}treatments.html#{{ k }}"><span>{{ n }}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>{% endfor %}
+              {% for k, n, d in C.CATEGORIES %}<a href="{{ base }}treatments.html#{{ k }}"><i class="v4-menu__ic">{{ i3('c-' ~ k) }}</i><span>{{ n }}</span><small>{{ TX|selectattr('cat','equalto',k)|list|length }}</small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>{% endfor %}
               <a class="v4-dd__all" href="{{ base }}treatments.html">All {{ TX|length }} treatments</a>
             </div>
             <a class="v4-dd__card" href="{{ base }}book.html">

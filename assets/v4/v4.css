@@ -337,3 +337,22 @@ h1 em, h2 em, h3 em, .acc-word { font-style: normal; font-weight: 200; color: va
 .v4-mbook__go { transition: background .35s, color .35s, border-color .35s; }
 @media (max-width: 1440px) and (min-width: 1081px) { .v4-mbook--nav .v4-mbook__t b { letter-spacing: .12em; } .v4-mbook--nav { gap: .5rem; } }
 @media (max-width: 1080px) { .ev-nav__act .v4-mbook--nav { display: none; } }
+
+/* desktop Treatments dropdown, in the same sage paper as the phone menu: icon tiles, light type, two columns of concerns */
+.ev-dd__panel.v4-dd { width: min(740px, 92vw); grid-template-columns: 1fr 210px; gap: .9rem; padding: .7rem; border-radius: 20px; color: #f1f4f2;
+  background: linear-gradient(rgba(34, 41, 39, .26), rgba(34, 41, 39, .26)), #46504d url("/assets/gen/v4-sage-paper-sm.webp") center / 560px;
+  border: 1px solid rgba(255, 255, 255, .14); box-shadow: 0 30px 70px -24px rgba(10, 14, 13, .75), inset 0 1px 0 rgba(255, 255, 255, .08); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.v4-dd__list { grid-template-columns: 1fr 1fr; column-gap: .3rem; padding: .25rem; }
+.v4-dd__list h5 { grid-column: 1 / -1; margin: .35rem 0 .45rem .5rem; color: rgba(241, 244, 242, .55); }
+.v4-dd__list a { gap: .65rem; padding: .4rem .45rem; font-size: .92rem; font-weight: 300; color: #f1f4f2; justify-content: flex-start; }
+.v4-dd__list a:hover { background: rgba(255, 255, 255, .07); padding-left: .45rem; }
+.v4-dd__list a .v4-menu__ic { width: 32px; height: 32px; }
+.v4-dd__list a .v4-menu__ic svg { width: 23px; height: 23px; opacity: 1; transform: none; }
+.v4-dd__list a small { margin-left: auto; font-size: .58rem; font-weight: 500; letter-spacing: .14em; color: rgba(241, 244, 242, .5); }
+.v4-dd__list a > svg { margin-left: .2rem; width: 13px; height: 13px; }
+.v4-dd__list a:hover > svg { opacity: 1; transform: none; }
+.v4-dd__list a:hover .v4-menu__ic svg .hd-draw { animation: hd-draw .9s cubic-bezier(.16, 1, .3, 1) both; }
+.v4-dd__list .v4-dd__all { grid-column: 1 / -1; margin-top: .45rem; border-top: 1px solid rgba(255, 255, 255, .1); border-radius: 0 0 10px 10px; padding: .8rem .5rem .4rem; color: #f1f4f2; justify-content: space-between; }
+.v4-dd__list .v4-dd__all:hover { background: transparent; color: #fff; }
+.v4-dd__card { border-radius: 14px; box-shadow: 0 0 0 1px rgba(255, 255, 255, .14); }
+.v4-dd__list a span { white-space: nowrap; }
