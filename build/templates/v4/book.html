@@ -10,10 +10,32 @@
       <nav class="v4g-crumb" aria-label="Breadcrumb"><a href="{{ base }}">Home</a><i aria-hidden="true"></i><span aria-current="page">Book</span></nav>
       <h1 id="b-h" class="v4-h v4s__h"><span class="v4-h__script">begin with a</span><span class="v4-h__big">Consultation</span></h1>
       <p class="v4s__lede">Choose a clinic and a treatment. Your request opens in WhatsApp, ready to send, and Dr Faria's team confirms your time.</p>
-      <ol class="v4b-steps">
-        <li><i>{{ i3('steth') }}</i><span><small>01</small><b>Choose</b>a clinic and a treatment — or "not sure"</span></li>
-        <li><i>{{ i3('wa') }}</i><span><small>02</small><b>Send</b>your request, already written, on WhatsApp</span></li>
-        <li><i>{{ i3('calendar') }}</i><span><small>03</small><b>Confirm</b>the team replies with your time and plan</span></li>
+      <ol class="v4b-flow" data-flow aria-label="How booking works">
+        <span class="v4b-flow__track" aria-hidden="true"><i></i></span>
+        <li class="is-on" data-step="0">
+          <button type="button" class="v4b-flow__row" aria-label="Step 1: choose a clinic and a treatment">
+            <i class="v4b-flow__ic">{{ i3('steth') }}</i>
+            <span class="v4b-flow__b"><small>Step 01</small><b>Choose</b><span>a clinic and a treatment — or “not sure”</span></span>
+            <span class="v4b-flow__no" aria-hidden="true">01</span>
+          </button>
+          <div class="v4b-flow__demo v4b-flow__demo--chips" aria-hidden="true"><em><i></i>DHA Phase 6</em><em><i></i>HydraFacial</em><em><i></i>Not sure? Fine</em></div>
+        </li>
+        <li data-step="1">
+          <button type="button" class="v4b-flow__row" aria-label="Step 2: send your request on WhatsApp">
+            <i class="v4b-flow__ic">{{ i3('wa') }}</i>
+            <span class="v4b-flow__b"><small>Step 02</small><b>Send</b><span>your request, already written, on WhatsApp</span></span>
+            <span class="v4b-flow__no" aria-hidden="true">02</span>
+          </button>
+          <div class="v4b-flow__demo v4b-flow__demo--msg" aria-hidden="true"><span class="v4b-flow__out"><span class="v4b-flow__dots"><b></b><b></b><b></b></span><q>Hello Evessé, I’d like to book a consultation.</q><small>✓✓</small></span></div>
+        </li>
+        <li data-step="2">
+          <button type="button" class="v4b-flow__row" aria-label="Step 3: the team confirms your time">
+            <i class="v4b-flow__ic">{{ i3('calendar') }}</i>
+            <span class="v4b-flow__b"><small>Step 03</small><b>Confirm</b><span>the team replies with your time and plan</span></span>
+            <span class="v4b-flow__no" aria-hidden="true">03</span>
+          </button>
+          <div class="v4b-flow__demo v4b-flow__demo--ok" aria-hidden="true"><span class="v4b-flow__in"><i>✓</i>Your consultation time is confirmed</span></div>
+        </li>
       </ol>
       <a class="v4b-proof" href="#reviews">
         <b>{{ C.GOOGLE.rating }}</b>

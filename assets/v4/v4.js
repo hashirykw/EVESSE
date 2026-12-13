@@ -498,3 +498,27 @@ $$('[data-campus-open]').forEach(f => f.addEventListener('click', () => { const 
   new IntersectionObserver(es => { vis = es[0].isIntersecting; if (vis && first) { first = false; write(cards[at]); } run(); }, { threshold: .3 }).observe(dk);
   d.addEventListener('visibilitychange', () => { if (d.hidden) clearTimeout(timer); else run(); });
 })();
+
+/* book page: the three steps play through on their own (line fills, active step previews what happens); tap a step to jump */
+(function flow() {
+  const f = $('[data-flow]'); if (!f) return;
+  const steps = $$('li', f), n = steps.length; let at = 0, timer = 0, vis = false;
+  const set = i => { at = (i + n) % n; steps.forEach((s, k) => s.classList.toggle('is-on', k === at)); f.style.setProperty('--fp', n > 1 ? at / (n - 1) : 0); };
+  const run = () => { clearTimeout(timer); if (RM || !vis) return; timer = setTimeout(() => { set(at + 1); run(); }, at === n - 1 ? 3600 : 3000); };
+  steps.forEach((s, k) => $('.v4b-flow__row', s).addEventListener('click', () => { set(k); run(); }));
+  new IntersectionObserver(es => { vis = es[0].isIntersecting; run(); }, { threshold: .3 }).observe(f);
+  set(0);
+})();
+
+/* big one-word headings never spill past the screen (a phone's larger text setting can push them wider) */
+(function fitHeads() {
+  const fit = () => $$('.v4-h__big').forEach(h => {
+    h.style.fontSize = ''; const c = (h.parentElement && h.parentElement.parentElement) || d.body; const cr = c.getBoundingClientRect();
+    const limit = Math.min(cr.right - parseFloat(getComputedStyle(c).paddingRight || 0), innerWidth - 8);
+    let fs = parseFloat(getComputedStyle(h).fontSize), k = 0;
+    const right = () => { const r = d.createRange(); r.selectNodeContents(h); return r.getBoundingClientRect().right; };
+    while (right() > limit + 1 && k++ < 14) { fs *= .94; h.style.fontSize = fs + 'px'; }
+  });
+  fit(); addEventListener('resize', () => { clearTimeout(fit.t); fit.t = setTimeout(fit, 150); }, { passive: true });
+  d.fonts && d.fonts.ready.then(fit);
+})();
