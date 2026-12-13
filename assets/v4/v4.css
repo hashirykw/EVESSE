@@ -604,3 +604,74 @@ html { scrollbar-color: auto; scrollbar-width: auto; }
 .v4-box__txt > .v4-scroll.v4-scroll--m { position: absolute; left: 50%; bottom: 1.4rem; width: 220px; margin: 0 0 0 -110px; }
 @media (max-width: 700px) { .v4-box__txt > .v4-scroll.v4-scroll--m { bottom: 5.5rem; } }
 @media (min-width: 701px) { .v4-box__txt { padding-bottom: clamp(9.5rem, 17vh, 12rem); } }
+
+/* Dr Faria section, blueprint touches (after the clinic reference): hairline guides with plus marks, small mono annotations
+   pinned to the portrait, a numbered two-line credit, and a huge faded name behind it all */
+.v4-meet { position: relative; overflow: hidden; isolation: isolate; --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+.v4-meet__in { position: relative; }
+.v4-bp { position: absolute; inset: -2.2rem -3rem; pointer-events: none; z-index: 0;
+  background: linear-gradient(rgba(241, 244, 242, .16), rgba(241, 244, 242, .16)) 0 0 / 100% 1px no-repeat, linear-gradient(rgba(241, 244, 242, .16), rgba(241, 244, 242, .16)) 0 100% / 100% 1px no-repeat,
+    linear-gradient(90deg, rgba(241, 244, 242, .12), rgba(241, 244, 242, .12)) 41% 0 / 1px 100% no-repeat; }
+.v4-bp i { position: absolute; width: 11px; height: 11px; }
+.v4-bp i::before, .v4-bp i::after { content: ""; position: absolute; background: rgba(241, 244, 242, .55); }
+.v4-bp i::before { left: 5px; top: 0; width: 1px; height: 11px; } .v4-bp i::after { top: 5px; left: 0; width: 11px; height: 1px; }
+.v4-bp i:nth-child(1) { left: -5px; top: -5px; } .v4-bp i:nth-child(2) { right: -5px; top: -5px; } .v4-bp i:nth-child(3) { left: calc(41% - 5px); top: -5px; } .v4-bp i:nth-child(4) { left: calc(41% - 5px); bottom: -5px; }
+.v4-meet__media { position: relative; z-index: 1; }
+.v4-meet__txt { position: relative; z-index: 1; }
+.v4-tag { position: absolute; left: var(--x); top: var(--y); display: inline-flex; align-items: center; gap: .45rem; padding: .32rem .55rem; font: 500 .6rem/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: #f1f4f2;
+  background: rgba(35, 41, 39, .42); border: 1px solid rgba(241, 244, 242, .22); border-radius: 4px; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); white-space: nowrap; }
+.v4-tag::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: #c9d3cd; }
+.v4-meet__ol { display: grid; gap: .55rem; margin: .1rem 0 .3rem; padding: 0; list-style: none; font: 400 .74rem/1.5 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: rgba(246, 244, 238, .82); }
+.v4-meet__ol li { display: grid; grid-template-columns: 2.2rem 1fr; align-items: baseline; }
+.v4-meet__ol i { font-style: normal; color: #c9d3cd; }
+.v4-meet__mark { position: absolute; left: 50%; bottom: -.18em; transform: translateX(-50%); z-index: 0; pointer-events: none; white-space: nowrap;
+  font: 500 clamp(6rem, 19vw, 18rem)/1 var(--hd); letter-spacing: -.02em; text-transform: uppercase; color: transparent; -webkit-text-stroke: 1px rgba(241, 244, 242, .12); }
+@media (max-width: 860px) {
+  .v4-bp { inset: -1.2rem -.6rem; background-size: 100% 1px, 100% 1px, 0 0; } .v4-bp i:nth-child(3), .v4-bp i:nth-child(4) { display: none; }
+  .v4-tag { font-size: .52rem; padding: .28rem .45rem; } .v4-tag--r { left: auto !important; right: -2%; }
+  .v4-meet__ol { justify-items: center; text-align: left; font-size: .64rem; }
+  .v4-meet__mark { font-size: 26vw; }
+}
+
+/* "every plan begins with a consultation" — a blueprint-style panel after the clinic reference: misty sage portrait,
+   hairline guides with plus marks, mono annotations, numbered services, a huge faded wordmark along the foot */
+.v4-vision { --hd: "Bodoni Moda", Georgia, serif; --hs: "Raleway", "Jost", sans-serif; --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  padding: clamp(1rem, 3vw, 2.5rem) clamp(8px, 1.1vw, 18px) clamp(3rem, 6vw, 5rem); background: #4b5552 url("/assets/gen/v4-sage-paper.webp") center top / max(1600px, 100vw) auto fixed; color: #f6f4ee; }
+.v4-vis { position: relative; overflow: hidden; isolation: isolate; aspect-ratio: 1536 / 1018; max-height: 92svh; width: 100%; margin-inline: auto;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 22px, #000 calc(100% - 22px), transparent 100%), linear-gradient(180deg, transparent 0, #000 24px, #000 calc(100% - 60px), transparent 100%); -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent 0, #000 22px, #000 calc(100% - 22px), transparent 100%), linear-gradient(180deg, transparent 0, #000 24px, #000 calc(100% - 60px), transparent 100%); mask-composite: intersect; }
+.v4-vis__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 0 30%; z-index: -2; filter: saturate(.92); }
+.v4-vis::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(47, 54, 52, 0) 38%, rgba(47, 54, 52, .38) 70%, rgba(47, 54, 52, .5)); }
+.v4-vis__grid { position: absolute; inset: 7% 4% 12%; pointer-events: none; border-top: 1px solid rgba(246, 244, 238, .2); border-bottom: 1px solid rgba(246, 244, 238, .2); }
+.v4-vis__grid::before, .v4-vis__grid::after { content: ""; position: absolute; top: -6%; bottom: -8%; width: 1px; background: rgba(246, 244, 238, .16); }
+.v4-vis__grid::before { left: 52%; } .v4-vis__grid::after { right: 0; }
+.v4-vis__grid i { position: absolute; width: 11px; height: 11px; }
+.v4-vis__grid i::before, .v4-vis__grid i::after { content: ""; position: absolute; background: rgba(246, 244, 238, .7); }
+.v4-vis__grid i::before { left: 5px; top: 0; width: 1px; height: 11px; } .v4-vis__grid i::after { top: 5px; left: 0; width: 11px; height: 1px; }
+.v4-vis__grid i:nth-child(1) { left: -5px; top: -6px; } .v4-vis__grid i:nth-child(2) { left: calc(52% - 5px); top: -6px; } .v4-vis__grid i:nth-child(3) { right: -5px; top: -6px; }
+.v4-vis__grid i:nth-child(4) { left: -5px; bottom: -6px; } .v4-vis__grid i:nth-child(5) { left: calc(52% - 5px); bottom: -6px; } .v4-vis__grid i:nth-child(6) { right: -5px; bottom: -6px; }
+.v4-tag--vis { font-size: .58rem; background: rgba(47, 54, 52, .34); }
+.v4-vis__txt { position: absolute; left: 55%; right: 6%; top: 50%; transform: translateY(-50%); display: grid; gap: 1.5rem; }
+.v4-vis__h { margin: 0; font: 500 clamp(1.1rem, 2.1vw, 1.9rem)/1.25 var(--mono); letter-spacing: .02em; text-transform: uppercase; color: #f6f4ee; }
+.v4-vis__ol { display: grid; gap: 1rem; margin: 0; padding: 0; list-style: none; }
+.v4-vis__ol li { display: grid; grid-template-columns: 2.4rem 1fr; gap: .3rem; padding-top: 1rem; border-top: 1px solid rgba(246, 244, 238, .18); }
+.v4-vis__ol i { font: 400 .7rem/1.4 var(--mono); color: #c9d3cd; font-style: normal; }
+.v4-vis__ol span { display: grid; gap: .25rem; font: 400 .78rem/1.5 var(--mono); letter-spacing: .03em; color: rgba(246, 244, 238, .78); }
+.v4-vis__ol b { font: 600 .74rem/1.3 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: #f6f4ee; }
+.v4-vis__cta { display: flex; flex-wrap: wrap; align-items: center; gap: 1.2rem; }
+.v4-vis__link { font: 500 .66rem/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: #f6f4ee; border-bottom: 1px solid rgba(246, 244, 238, .4); padding-bottom: .3rem; }
+.v4-vis__link:hover { border-color: #fff; }
+.v4-vis__mark { position: absolute; left: 0; right: 0; bottom: -.16em; z-index: -1; text-align: center; pointer-events: none; font: 500 clamp(5rem, 17vw, 17rem)/1 var(--hd); letter-spacing: .02em; text-transform: uppercase; color: rgba(246, 244, 238, .07); -webkit-text-stroke: 1px rgba(246, 244, 238, .22); }
+@media (max-width: 900px) {
+  .v4-vis { aspect-ratio: auto; max-height: none; display: grid; }
+  .v4-vis__img { position: relative; height: 62vw; min-height: 300px; object-position: 8% 30%; }
+  .v4-vis::before { background: linear-gradient(180deg, rgba(47, 54, 52, 0) 30%, rgba(47, 54, 52, .55) 62%, rgba(47, 54, 52, .2)); }
+  .v4-vis__grid { inset: 4% 4% auto; height: calc(62vw - 8%); }
+  .v4-vis__txt { position: relative; left: auto; right: auto; top: auto; transform: none; padding: 1.6rem 1.3rem 5rem; }
+  .v4-tag--vis { font-size: .5rem; }
+  .v4-vis__mark { font-size: 24vw; }
+}
+/* sage runs unbroken from hero through Dr Faria into the consultation panel, then settles into the page */
+.v4-meet { background: #4b5552 url("/assets/gen/v4-sage-paper.webp") center top / max(1600px, 100vw) auto fixed; }
+.v4-vision { background: linear-gradient(180deg, rgba(20, 10, 7, 0) 80%, var(--scene) 100%), #4b5552 url("/assets/gen/v4-sage-paper.webp") center top / max(1600px, 100vw) auto fixed; }
+@media (max-width: 900px) { .v4-tag--vis:nth-of-type(n+2) { display: none; } .v4-tag--vis { top: calc(62vw * .16); } }

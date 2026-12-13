@@ -22,11 +22,18 @@
 </section>
 
 <section class="v4-meet" aria-labelledby="meet-h">
+  <span class="v4-meet__mark" aria-hidden="true">Dr Faria</span>
   <div class="v4-meet__in">
-    <figure class="v4-meet__img" data-rv><img src="{{ img('lib/dr-faria-pink-suit') }}" alt="Dr Faria Khan" loading="lazy"></figure>
+    <span class="v4-bp" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    <div class="v4-meet__media" data-rv>
+      <figure class="v4-meet__img"><img src="{{ img('lib/dr-faria-pink-suit') }}" alt="Dr Faria Khan" loading="lazy"></figure>
+      <span class="v4-tag" style="--x:-6%;--y:14%">MBBS · Dow</span>
+      <span class="v4-tag v4-tag--r" style="--x:62%;--y:42%">MCPS · Dermatology</span>
+      <span class="v4-tag" style="--x:-4%;--y:76%">MHPE · AKUH</span>
+    </div>
     <div class="v4-meet__txt" data-rv="120">
       <h2 id="meet-h" class="v4-h"><span class="v4-h__script">meet</span><span class="v4-h__big">Dr Faria Khan</span></h2>
-      <p class="v4-meet__p">Consultant Dermatologist &amp; American Board Certified Aesthetic Physician.</p>
+      <ol class="v4-meet__ol"><li><i>01</i>Consultant Dermatologist</li><li><i>02</i>American Board Certified Aesthetic Physician</li></ol>
       <ul class="v4-data">
         <li><b>11+</b><span>Years of excellence</span></li>
         <li><b>2</b><span>Clinics in Karachi</span></li>
@@ -34,6 +41,28 @@
       </ul>
       <a class="v4-mbook v4-mbook--hero" href="{{ base }}about.html"><i class="v4-mbook__cal">{{ i3('doctor') }}</i><span class="v4-mbook__t"><b>Meet Dr Faria</b></span><i class="v4-mbook__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
     </div>
+  </div>
+</section>
+<section class="v4-vision" aria-labelledby="vis-h">
+  <div class="v4-vis">
+    <img class="v4-vis__img" src="{{ img('lib/v4-profile') }}" alt="" aria-hidden="true" loading="lazy">
+    <span class="v4-vis__grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+    <span class="v4-tag v4-tag--vis" style="--x:6%;--y:16%">Dermatologist-led</span>
+    <span class="v4-tag v4-tag--vis" style="--x:31%;--y:47%">Skin · Hair · Weight-loss</span>
+    <span class="v4-tag v4-tag--vis" style="--x:9%;--y:78%">2 clinics · Karachi</span>
+    <div class="v4-vis__txt">
+      <h2 id="vis-h" class="v4-vis__h">Every plan begins<br>with a consultation</h2>
+      <ol class="v4-vis__ol">
+        <li><i>01</i><span><b>Skin</b>Peels, lasers and injectables, planned for your skin.</span></li>
+        <li><i>02</i><span><b>Hair</b>Transplant and regenerative hair restoration.</span></li>
+        <li><i>03</i><span><b>Body &amp; weight</b>Fat reduction and medical weight management.</span></li>
+      </ol>
+      <div class="v4-vis__cta">
+        <a class="v4-mbook v4-mbook--nav v4-mbook--hero" href="{{ base }}book.html" data-cue="plip"><i class="v4-mbook__cal">{{ i3('calendar') }}</i><span class="v4-mbook__t"><b>Book a consultation</b></span><i class="v4-mbook__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
+        <a class="v4-vis__link" href="{{ base }}treatments.html">All {{ TX|length }} treatments →</a>
+      </div>
+    </div>
+    <span class="v4-vis__mark" aria-hidden="true">Evessé</span>
   </div>
 </section>
 
