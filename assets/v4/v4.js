@@ -438,7 +438,7 @@ $$('[data-campus-open]').forEach(f => f.addEventListener('click', () => { const 
 (function reviews() {
   const st = $('[data-rv-stage]'); if (!st) return;
   const sec = st.closest('.v4rv'), slides = $$('.v4rv-slide', st), pics = $$('.v4rv-pic', st), faces = $$('.v4rv-face', sec), n = slides.length;
-  const bar = $('.v4rv-bar', st), DUR = 7000, glow = $('.v4rv-glow', st); let gt = 0;
+  const bar = $('.v4rv-bar', st), DUR = 7000;
   let at = 0, timer = 0, vis = false, hover = false;
   bar.style.setProperty('--dur', DUR + 'ms');
   slides.forEach(s => {
@@ -452,7 +452,6 @@ $$('[data-campus-open]').forEach(f => f.addEventListener('click', () => { const 
     at = (i + n) % n;
     slides.forEach((s, k) => { const on = k === at; s.classList.toggle('is-on', on); s.setAttribute('aria-hidden', on ? 'false' : 'true'); if (on && write) { s.classList.remove('is-w'); void s.offsetWidth; s.classList.add('is-w'); } });
     pics.forEach((p, k) => p.classList.toggle('is-on', k === at));
-    if (glow) { glow.classList.add('is-sw'); clearTimeout(gt); gt = setTimeout(() => { glow.firstElementChild.src = $('img', pics[at]).currentSrc || $('img', pics[at]).src; glow.classList.remove('is-sw'); }, 380); }
     faces.forEach((f, k) => { f.classList.toggle('is-on', k === at); f.setAttribute('aria-selected', k === at); });
     const fa = faces[at]; if (fa && fa.parentNode.scrollWidth > fa.parentNode.clientWidth) fa.parentNode.scrollTo({ left: fa.offsetLeft - fa.parentNode.clientWidth / 2 + fa.offsetWidth / 2, behavior: 'smooth' });
     if (nxt) nxt.textContent = names[(at + 1) % n];
