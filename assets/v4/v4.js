@@ -15,7 +15,7 @@ const snd = n => window.EVSound && window.EVSound.play(n);
   gsap.timeline({ defaults: { ease: 'expo.out' }, delay: .1 })
     .from('.v4-h__big', { yPercent: 35, opacity: 0, duration: 1.3 }, .6)
     .from('.v4-h__script', { y: 16, opacity: 0, duration: 1.1 }, .95)
-    .from('.v4-hero .v4-cta > *', { y: 18, opacity: 0, duration: .9, stagger: .08 }, 1.05)
+    .from(['.v4-hero .v4-cta > *', '.v4-scroll'], { y: 18, opacity: 0, duration: .9, stagger: .08 }, 1.05)
     .from('.v4-reel', { y: 40, opacity: 0, duration: 1.1 }, 1.2);
 })();
 
@@ -44,6 +44,9 @@ function count() {
   if (!vid || vid.readyState >= 3) go();
   else { vid.addEventListener('canplay', go, { once: true }); vid.addEventListener('playing', go, { once: true }); setTimeout(go, 1800); }
 })();
+
+/* scroll cue: glide down to Dr Faria */
+$$('[data-scroll-to]').forEach(a => a.addEventListener('click', e => { const t = $(a.dataset.scrollTo); if (!t) return; e.preventDefault(); window.__lenis ? __lenis.scrollTo(t, { duration: 1.4 }) : t.scrollIntoView({ behavior: RM ? 'auto' : 'smooth' }); }));
 
 /* clinic tour modal */
 (function vmodal() {

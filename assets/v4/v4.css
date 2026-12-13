@@ -531,3 +531,12 @@ html { scrollbar-color: auto; scrollbar-width: auto; }
 .v4-meet .v4-data { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; }
 .v4-meet .v4-data li { padding: 0 clamp(1rem, 2.4vw, 2.2rem); }
 @media (max-width: 860px) { .v4-meet .v4-data { grid-template-columns: repeat(3, 1fr); justify-content: stretch; } .v4-meet .v4-data li { padding: 0 .4rem; } }
+
+/* scroll cue under the hero buttons: a drawn mouse whose wheel rolls, and a quiet label */
+.v4-scroll { display: grid; justify-items: center; gap: .45rem; margin-top: clamp(.8rem, 2.2vw, 1.8rem); color: rgba(246, 244, 238, .82); font: 600 .58rem/1 var(--hs); letter-spacing: .3em; text-transform: uppercase; text-shadow: none; transition: color .3s, transform .4s cubic-bezier(.16, 1, .3, 1); }
+.v4-scroll svg { width: 22px; height: 33px; }
+.v4-scroll__dot { animation: v4-wheel 1.8s cubic-bezier(.45, 0, .2, 1) infinite; }
+@keyframes v4-wheel { 0% { transform: translateY(0); opacity: 1; } 70% { transform: translateY(10px); opacity: 0; } 71% { transform: translateY(0); opacity: 0; } 100% { opacity: 1; } }
+.v4-scroll:hover { color: #fff; transform: translateY(3px); }
+@media (prefers-reduced-motion: reduce) { .v4-scroll__dot { animation: none; } }
+@media (max-width: 700px) { .v4-scroll { margin-top: .4rem; } .v4-scroll svg { width: 18px; height: 27px; } .v4-scroll span { font-size: .52rem; } }
