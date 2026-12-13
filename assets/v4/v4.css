@@ -624,8 +624,11 @@ html { scrollbar-color: auto; scrollbar-width: auto; }
 .v4-meet__ol { display: grid; gap: .55rem; margin: .1rem 0 .3rem; padding: 0; list-style: none; font: 400 .74rem/1.5 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: rgba(246, 244, 238, .82); }
 .v4-meet__ol li { display: grid; grid-template-columns: 2.2rem 1fr; align-items: baseline; }
 .v4-meet__ol i { font-style: normal; color: #c9d3cd; }
-.v4-meet__mark { position: relative; z-index: 1; display: block; width: max-content; margin: clamp(2.2rem, 6vw, 4.5rem) auto 0; padding-bottom: clamp(1.2rem, 3vw, 2.4rem); pointer-events: none; white-space: nowrap;
-  font: 500 clamp(3.4rem, 12.5vw, 13rem)/.8 var(--hd); letter-spacing: .04em; text-transform: uppercase; color: rgba(246, 244, 238, .1); -webkit-text-stroke: 1px rgba(246, 244, 238, .42); }
+.v4-meet__mark, .v4-vis__dr { pointer-events: none; white-space: nowrap; font: 500 clamp(3.4rem, 12.5vw, 13rem)/.8 var(--hd); letter-spacing: .04em; text-transform: uppercase;
+  color: rgba(246, 244, 238, .1); -webkit-text-stroke: 1px rgba(246, 244, 238, .42); }
+/* DR FARIA straddles the two sections: the Dr Faria section shows its top half, the skin study an identical copy's bottom half, so it reads as one word */
+.v4-meet__mark { position: relative; z-index: 1; display: block; width: max-content; margin: clamp(2.2rem, 6vw, 4.5rem) auto -.42em; }
+.v4-vis__dr { position: absolute; z-index: 3; left: 50%; top: -.42em; transform: translateX(-50%); }
 @media (max-width: 860px) {
   .v4-bp { inset: -1.2rem -.6rem; background-size: 100% 1px, 100% 1px, 0 0; } .v4-bp i:nth-child(3), .v4-bp i:nth-child(4) { display: none; }
   .v4-tag { font-size: .52rem; padding: .28rem .45rem; } .v4-tag--r { left: auto !important; right: -2%; }
@@ -732,7 +735,7 @@ html { scrollbar-color: auto; scrollbar-width: auto; }
 
 /* phones and small tablets: the face in a tall frame on top (full face, backdrop cropped away), the study card beneath */
 @media (max-width: 900px) {
-  .v4-vis { height: auto; overflow: visible; }
+  .v4-vis { height: auto; }
   .v4-vis__media { position: relative; inset: auto; aspect-ratio: 760 / 1096; max-height: 82svh; width: 100%; }
   .v4-vis__media { --f: 1.12; }
   .v4-vis__stage { width: calc(100cqh * var(--f) * 2.56352); }
