@@ -24,6 +24,55 @@ const snd = n => window.EVSound && window.EVSound.play(n);
 /* footer wordmark flickers on like a lamp when it scrolls in */
 if (G) gsap.from('.v4-foot__word', { opacity: 0, filter: 'blur(8px)', duration: 1.6, ease: 'power2.out', scrollTrigger: { trigger: '.v4-foot', start: 'top 80%' } });
 
+/* hero footage: opens as a soft mosaic of the clip that resolves tile by tile, and the same mosaic
+   carries each cut between clips (Surface Dermatology's family of transition, in our own tiles) */
+(function mosaic() {
+  const box = $('.v4-box'), vid = $('.v4-box__vid'); if (!box || !vid || RM) return;
+  const cv = d.createElement('canvas'); cv.className = 'v4-mosaic'; cv.setAttribute('aria-hidden', 'true'); vid.after(cv);
+  const ctx = cv.getContext('2d'), sm = d.createElement('canvas'), sx = sm.getContext('2d', { willReadFrequently: false });
+  const poster = new Image(); poster.src = vid.getAttribute('poster');
+  let W = 0, H = 0, run = null;
+  const size = () => { W = cv.width = Math.round(box.clientWidth); H = cv.height = Math.round(box.clientHeight); };
+  size(); addEventListener('resize', size);
+  const src = () => (vid.readyState >= 2 ? vid : (poster.complete && poster.naturalWidth ? poster : null));
+  const ease = t => 1 - Math.pow(1 - t, 3);
+  function play(o) {
+    const cols = o.cols, rows = Math.max(3, Math.round(cols * H / W)), n = cols * rows;
+    const order = Array.from({ length: n }, (_, k) => k).sort(() => Math.random() - .5);
+    const start = new Float32Array(n); order.forEach((k, j) => { start[k] = o.hold + (j / n) * o.spread + Math.random() * 90; });
+    run = { o, cols, rows, n, start, t0: performance.now() };
+    cv.style.opacity = 1;
+  }
+  function frame(now) {
+    requestAnimationFrame(frame);
+    if (!run) return;
+    const { o, cols, rows, n, start, t0 } = run, t = now - t0, S = src();
+    if (t > o.hold + o.spread + o.fade + 120) { ctx.clearRect(0, 0, W, H); run = null; return; }
+    if (sm.width !== cols || sm.height !== rows) { sm.width = cols; sm.height = rows; }
+    if (S) { try { sx.drawImage(S, 0, 0, cols, rows); } catch (e) {} } else { sx.fillStyle = '#4b5552'; sx.fillRect(0, 0, cols, rows); }
+    ctx.clearRect(0, 0, W, H); ctx.imageSmoothingEnabled = false;
+    const tw = W / cols, th = H / rows, appear = o.in ? ease(Math.min(1, t / o.in)) : 1;
+    for (let k = 0; k < n; k++) {
+      let a = 1 - Math.min(1, Math.max(0, (t - start[k]) / o.fade)); a *= appear; if (a <= .01) continue;
+      const cx = k % cols, cy = (k / cols) | 0;
+      ctx.globalAlpha = a; ctx.drawImage(sm, cx, cy, 1, 1, Math.floor(cx * tw), Math.floor(cy * th), Math.ceil(tw) + 1, Math.ceil(th) + 1);
+    }
+    ctx.globalAlpha = 1;
+  }
+  requestAnimationFrame(frame);
+  /* opening: the frame starts as large soft tiles of the clinic, then clears */
+  play({ cols: 12, in: 0, hold: 380, spread: 1100, fade: 320 });
+  /* the cuts inside the b-roll: a quicker, finer mosaic over each join */
+  const CUTS = [5.5, 11.5, 21, 24.5, 28], seen = new Set();
+  vid.addEventListener('timeupdate', () => { if (vid.currentTime < .5) seen.clear(); });
+  (function watch() {
+    requestAnimationFrame(watch);
+    if (vid.paused || run) return;
+    const ct = vid.currentTime, dur = vid.duration || 28;
+    for (const c of CUTS) { const at = Math.min(c, dur); if (!seen.has(c) && at - ct < .22 && at - ct > 0) { seen.add(c); play({ cols: 16, in: 160, hold: 380, spread: 520, fade: 240 }); } }
+  })();
+})();
+
 /* clinic tour modal */
 (function vmodal() {
   const m = $('.v4-vmodal'); if (!m) return; const vid = $('video', m), t = $('.v4-vmodal__t', m); let last = null;
