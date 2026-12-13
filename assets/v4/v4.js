@@ -4,7 +4,7 @@ const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const G = window.gsap && window.ScrollTrigger && !RM;
 const snd = n => window.EVSound && window.EVSound.play(n);
 
-/* hero: words rise in beside the clinic footage; videos play only while on screen */
+/* hero: words rise in over the full-screen clinic footage; videos play only while on screen */
 (function hero() {
   const h = $('.v4-hero'); if (!h) return;
   const vids = $$('.v4-hero video');
@@ -13,8 +13,7 @@ const snd = n => window.EVSound && window.EVSound.play(n);
   io.observe(h);
   if (!G) return;
   gsap.timeline({ defaults: { ease: 'expo.out' }, delay: .1 })
-    .from('.v4-box', { clipPath: 'inset(6% 6% 6% 6% round 26px)', duration: 1.6, ease: 'power3.inOut' })
-    .from('.v4-box__vid', { scale: 1.12, duration: 2.2, ease: 'power2.out' }, 0)
+    .from('.v4-box__vid', { scale: 1.1, duration: 2.4, ease: 'power2.out' }, 0)
     .from('.v4-eyebrow', { y: 18, opacity: 0, duration: 1 }, .5)
     .from('.v4-h__big', { yPercent: 35, opacity: 0, duration: 1.3 }, .6)
     .from('.v4-h__script', { y: 16, opacity: 0, duration: 1.1 }, .95)
