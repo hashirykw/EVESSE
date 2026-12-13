@@ -2605,3 +2605,4 @@ body.pg-book::before { content: none; }
   .v4s-jr__ph2 { bottom: auto; top: 8%; }
   .v4s-jr__today { background: linear-gradient(180deg, rgba(74, 85, 81, .94), rgba(44, 52, 50, .96)) !important; -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
+.v4k-info__h { text-wrap: balance; }
