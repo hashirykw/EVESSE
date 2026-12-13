@@ -18,9 +18,9 @@
     <div class="v4-ft__base">
       <span>© {{ year }} Evessé Skin &amp; Aesthetic Clinic · Results vary; every treatment starts with a consultation. · <a href="{{ base }}privacy.html">Privacy</a></span>
       <div class="v4-ft__social">{% for n, h, u in C.SOCIAL %}
-        <a class="v4-ft__so v4-ft__so--{{ {'Instagram':'ig','TikTok':'tt','Facebook':'fb','YouTube':'yt'}[n] }}" href="{{ u }}" target="_blank" rel="noopener" aria-label="{{ n }} {{ h }}">{% if n == 'YouTube' %}<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="#FF0000"/><path d="M10 9v6l5.2-3z" fill="#fff"/></svg>{% else %}{{ i({'Instagram':'ig','TikTok':'tt','Facebook':'fb'}[n]) }}{% endif %}</a>{% endfor %}
+        <a class="v4-ft__so v4-ft__so--{{ {'Instagram':'ig','TikTok':'tt','Facebook':'fb','YouTube':'yt'}[n] }}" href="{{ u }}" target="_blank" rel="noopener" aria-label="{{ n }} {{ h }}">{% if n == 'YouTube' %}<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="#FF0000"/><path d="M10 9v6l5.2-3z" fill="#fff"/></svg>{% elif n == 'Instagram' %}<svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="ft-ig{{ loop.index }}" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset=".35" stop-color="#FA7E1E"/><stop offset=".6" stop-color="#D62976"/><stop offset=".85" stop-color="#962FBF"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="url(#ft-ig{{ loop.index }})" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="url(#ft-ig{{ loop.index }})" stroke-width="1.8"/><circle cx="17.2" cy="6.8" r="1.2" fill="#D62976"/></svg>{% else %}{{ i({'TikTok':'tt','Facebook':'fb'}[n]) }}{% endif %}</a>{% endfor %}
       </div>
-      <div class="ev-nexlyr v4-ft__credit"><span>Website by</span><a href="https://nexlyr.solutions" target="_blank" rel="noopener"><img src="/assets/img/nexlyr-logo.svg" alt="" width="16" height="16"><strong>Nexlyr Solutions</strong></a></div>
     </div>
+    <div class="ev-nexlyr"><span>Website by</span><a href="https://nexlyr.solutions" target="_blank" rel="noopener"><img src="/assets/img/nexlyr-logo.svg" alt="" width="16" height="16"><strong>Nexlyr Solutions</strong></a></div>
   </div>
 </footer>
