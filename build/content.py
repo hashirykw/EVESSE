@@ -449,7 +449,7 @@ GALLERY = [
 ]
 
 FAQS = [
-    ("Who will treat me?", "Every plan is made by Dr Faria Khan, Consultant Dermatologist. Procedures are carried out by her or her trained team under her supervision."),
+    ("Who will treat me?", "Every plan is made by Dr Faria Khan, Consultant Dermatologist with 11+ years in dermatology. Procedures are carried out by her or her trained team under her supervision."),
     ("Do I need a consultation first?", "Yes. Every treatment starts with a consultation so the plan fits your skin, history and goals."),
     ("Which branch should I visit?", "Both clinics offer the same doctor and standard. Use \"Find my nearest Evessé\" or WhatsApp either branch."),
     ("Are treatments safe for brown skin?", "Yes, when settings are chosen by a dermatologist. Pakistani skin tones are planned for from the start."),
