@@ -217,7 +217,7 @@ h1 em, h2 em, h3 em, .acc-word { font-style: normal; font-weight: 200; color: va
 @media (max-width: 1080px) { .ev-nav__bar { grid-template-columns: auto 1fr auto; } .v4-logo { order: 0; width: 58px; height: 58px; } .ev-nav__act { gap: .35rem; } .ev-nav__act .v4-book, .ev-nav__act .ev-snd3 { display: none; } .b3d { width: 34px; height: 38px; } .b3d svg { width: 28px; height: 28px; } }
 
 /* hero: the clinic footage full screen, the words over it bottom-left */
-.v4-hero { position: relative; padding: calc(var(--nav-h) + 20px) clamp(5px, .55vw, 9px) 7px; background: linear-gradient(180deg, rgba(20, 10, 7, 0) 72%, var(--scene) 100%), #4b5552 url("/assets/gen/v4-sage-paper.webp") center top / max(1600px, 100vw) auto fixed; }
+.v4-hero { position: relative; padding: calc(var(--nav-h) + 20px) clamp(5px, .55vw, 9px) 7px; background: #4b5552 url("/assets/gen/v4-sage-paper.webp") center top / max(1600px, 100vw) auto fixed; }
 .v4-box { position: relative; min-height: calc(100svh - var(--nav-h) - 27px); border-radius: 26px; display: grid; align-items: end; overflow: hidden; isolation: isolate; background: #2f3634; box-shadow: 0 60px 120px -40px rgba(0,0,0,.8), 0 0 0 1px rgba(201, 211, 205, .2); }
 .v4-box__vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
 .v4-box::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(90deg, rgba(47, 54, 52, .62) 0%, rgba(47, 54, 52, .38) 36%, rgba(47, 54, 52, .04) 66%), linear-gradient(0deg, rgba(47, 54, 52, .5) 0%, rgba(47, 54, 52, 0) 42%), rgba(228, 233, 230, .2); }
@@ -496,3 +496,38 @@ html { scrollbar-color: auto; scrollbar-width: auto; }
   .v4-reel__lab i { width: 20px; height: 20px; left: .35rem; top: .4rem; }
   .v4-reel__lab i svg { width: 10px; height: 10px; }
 }
+
+/* hero, pared back: only the headline and two buttons over the footage */
+.v4-box__txt { gap: 1.4rem; padding-bottom: clamp(3rem, 7vw, 5.5rem); }
+.v4-cta { margin-top: .4rem; }
+@media (max-width: 700px) { .v4-box__txt { padding: 6rem .9rem 6.8rem; gap: 1.1rem; } }
+
+/* second section: Dr Faria — portrait, one line, three numbers, one button. Same sage paper as the hero, then it settles into the page */
+.v4-meet { --hd: "Bodoni Moda", "Playfair Display", Georgia, serif; --hs: "Raleway", "Jost", system-ui, sans-serif; --hx: "Saint Delafield", "Allura", cursive;
+  padding: clamp(3.5rem, 8vw, 7rem) var(--gut) clamp(4rem, 9vw, 8rem); color: #f6f4ee;
+  background: linear-gradient(180deg, rgba(20, 10, 7, 0) 70%, var(--scene) 100%), #4b5552 url("/assets/gen/v4-sage-paper.webp") center top / max(1600px, 100vw) auto fixed; }
+.v4-meet__in { max-width: 1120px; margin-inline: auto; display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(2rem, 6vw, 5.5rem); align-items: center; }
+.v4-meet__img { margin: 0; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 4px;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 18px, #000 calc(100% - 18px), transparent 100%), linear-gradient(180deg, transparent 0, #000 18px, #000 calc(100% - 60px), transparent 100%); -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent 0, #000 18px, #000 calc(100% - 18px), transparent 100%), linear-gradient(180deg, transparent 0, #000 18px, #000 calc(100% - 60px), transparent 100%); mask-composite: intersect; }
+.v4-meet__img img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; }
+.v4-meet__txt { display: grid; justify-items: start; gap: 1.2rem; font-family: var(--hs); }
+.v4-meet__k { font: 600 .66rem/1 var(--hs); letter-spacing: .3em; text-transform: uppercase; color: #c9d3cd; }
+.v4-meet .v4-h { justify-items: start; }
+.v4-meet .v4-h__script { font-size: clamp(2.4rem, 4vw, 3.6rem); margin: 0 0 -.25em .1em; }
+.v4-meet .v4-h__big { font-size: clamp(2.6rem, 5.6vw, 5rem); white-space: normal; line-height: .95; }
+.v4-meet__p { font-size: clamp(.98rem, 1.2vw, 1.1rem); line-height: 1.6; color: rgba(246, 244, 238, .82); max-width: 40ch; }
+.v4-meet .v4-data { justify-content: flex-start; margin: .2rem 0 .6rem; padding-top: 1.1rem; width: 100%; }
+.v4-meet .v4-data li:first-child { padding-left: 0; justify-items: start; }
+@media (max-width: 860px) {
+  .v4-meet__in { grid-template-columns: 1fr; }
+  .v4-meet__img { aspect-ratio: 4 / 4.4; max-width: 460px; width: 100%; justify-self: center; }
+  .v4-meet__txt { justify-items: center; text-align: center; }
+  .v4-meet .v4-h { justify-items: center; }
+  .v4-meet .v4-data { justify-content: center; }
+  .v4-meet .v4-data li:first-child { padding-left: .3rem; justify-items: center; }
+  .v4-meet .v4-mbook--hero { width: min(100%, 330px); }
+}
+.v4-meet .v4-data { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; }
+.v4-meet .v4-data li { padding: 0 clamp(1rem, 2.4vw, 2.2rem); }
+@media (max-width: 860px) { .v4-meet .v4-data { grid-template-columns: repeat(3, 1fr); justify-content: stretch; } .v4-meet .v4-data li { padding: 0 .4rem; } }

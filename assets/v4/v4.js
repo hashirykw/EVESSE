@@ -13,31 +13,34 @@ const snd = n => window.EVSound && window.EVSound.play(n);
   io.observe(h);
   if (!G) return;
   gsap.timeline({ defaults: { ease: 'expo.out' }, delay: .1 })
-    .from('.v4-eyebrow', { y: 18, opacity: 0, duration: 1 }, .5)
     .from('.v4-h__big', { yPercent: 35, opacity: 0, duration: 1.3 }, .6)
     .from('.v4-h__script', { y: 16, opacity: 0, duration: 1.1 }, .95)
-    .from(['.v4-sub', '.v4-cta', '.v4-data li'], { y: 18, opacity: 0, duration: .9, stagger: .08 }, 1.05)
+    .from('.v4-hero .v4-cta > *', { y: 18, opacity: 0, duration: .9, stagger: .08 }, 1.05)
     .from('.v4-reel', { y: 40, opacity: 0, duration: 1.1 }, 1.2);
 })();
 
 /* footer wordmark flickers on like a lamp when it scrolls in */
 if (G) gsap.from('.v4-foot__word', { opacity: 0, filter: 'blur(8px)', duration: 1.6, ease: 'power2.out', scrollTrigger: { trigger: '.v4-foot', start: 'top 80%' } });
 
-/* hero stats count up from zero once the hero has revealed */
+/* stats count up from zero */
 const STATS = $$('.v4-data b').map(b => { const m = b.textContent.trim().match(/^(\d+)(.*)$/); if (!m) return null; b.style.minWidth = (b.textContent.trim().length * .62) + 'em'; if (!RM) b.textContent = '0' + m[2]; return { b, end: +m[1], tail: m[2] }; }).filter(Boolean);
 function count() {
   if (RM) return;
+  if (count.ran) return; count.ran = true;
   STATS.forEach(({ b, end, tail }, i) => {
     const dur = 1500 + i * 200, t0 = performance.now();
     (function step(now) { const p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 4); b.textContent = Math.round(end * e) + tail; if (p < 1) requestAnimationFrame(step); })(t0);
   });
 }
+/* the stats sit with Dr Faria now: count when they come into view */
+(function () { const u = $('.v4-data'); if (!u) return; const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); count(); } }, { threshold: .4 }); io.observe(u); })();
+
 /* hero footage: waits until the clip can actually play, then the frame opens from fully faded into the sage paper
    and the fade draws back to a thin edge while the footage itself fades up — no poster pop, no stall mid-reveal */
 (function reveal() {
   const box = $('.v4-box'), vid = $('.v4-box__vid'); if (!box) return;
   let done = false;
-  const go = () => { if (done) return; done = true; requestAnimationFrame(() => requestAnimationFrame(() => box.classList.add('is-in'))); setTimeout(count, 700); };
+  const go = () => { if (done) return; done = true; requestAnimationFrame(() => requestAnimationFrame(() => box.classList.add('is-in'))); };
   if (!vid || vid.readyState >= 3) go();
   else { vid.addEventListener('canplay', go, { once: true }); vid.addEventListener('playing', go, { once: true }); setTimeout(go, 1800); }
 })();

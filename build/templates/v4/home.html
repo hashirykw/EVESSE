@@ -6,20 +6,13 @@
 {# hero: the clinic footage full screen, words and buttons over it #}
 <section class="v4-hero" aria-label="Evessé by Dr. Faria">
   <div class="v4-box">
-    <video class="v4-box__vid" src="/assets/video/v4-hero-broll.mp4" poster="/assets/video/v4-hero-broll.jpg" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video>
+    <video class="v4-box__vid" src="/assets/video/v4-hero-broll.mp4?v=3" poster="/assets/video/v4-hero-broll.jpg?v=3" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video>
     <div class="v4-box__txt">
-      <span class="v4-eyebrow"><span>Dermatologist-led</span><i aria-hidden="true">·</i><span>Skin, Hair &amp; Weight-loss</span></span>
       <h1 class="v4-h"><span class="v4-h__script">the art of</span><span class="v4-h__big">Good Skin</span></h1>
-      <p class="v4-sub">By Dr Faria Khan — Consultant Dermatologist &amp; American Board Certified Aesthetic Physician.</p>
       <div class="v4-cta">
         <a class="v4-mbook v4-mbook--hero" href="{{ base }}book.html" data-cue="plip"><i class="v4-mbook__cal">{{ i3('calendar') }}</i><span class="v4-mbook__t"><b>Book a consultation</b></span><i class="v4-mbook__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
         <button class="v4-ghost" type="button" data-chat><span class="v4-btn__l"><span>Talk to us</span><span aria-hidden="true">Talk to us</span></span></button>
       </div>
-      <ul class="v4-data">
-        <li><b>11+</b><span>Years of excellence</span></li>
-        <li><b>2</b><span>Clinics in Karachi</span></li>
-        <li><b>94K+</b><span>Follow Dr Faria</span></li>
-      </ul>
     </div>
     <button class="v4-reel" type="button" data-video="/assets/video/dha-tour.mp4" data-video-title="Inside Evessé DHA Phase 6" aria-label="Watch the DHA Phase 6 clinic tour">
       <video src="/assets/video/v4-dha-card.mp4" poster="/assets/video/v4-dha-card.jpg" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video>
@@ -28,8 +21,20 @@
   </div>
 </section>
 
-<section class="sec v4-distil">
-  <div class="wrap"><h2 class="ev-hollow v4-hollow">Skin, distilled.</h2><p class="lede">Fewer, better treatments — chosen by a dermatologist, explained honestly, delivered in two Karachi clinics.</p></div>
+<section class="v4-meet" aria-labelledby="meet-h">
+  <div class="v4-meet__in">
+    <figure class="v4-meet__img" data-rv><img src="{{ img('lib/dr-faria-pink-suit') }}" alt="Dr Faria Khan" loading="lazy"></figure>
+    <div class="v4-meet__txt" data-rv="120">
+      <h2 id="meet-h" class="v4-h"><span class="v4-h__script">meet</span><span class="v4-h__big">Dr Faria Khan</span></h2>
+      <p class="v4-meet__p">Consultant Dermatologist &amp; American Board Certified Aesthetic Physician.</p>
+      <ul class="v4-data">
+        <li><b>11+</b><span>Years of excellence</span></li>
+        <li><b>2</b><span>Clinics in Karachi</span></li>
+        <li><b>94K+</b><span>Follow Dr Faria</span></li>
+      </ul>
+      <a class="v4-mbook v4-mbook--hero" href="{{ base }}about.html"><i class="v4-mbook__cal">{{ i3('doctor') }}</i><span class="v4-mbook__t"><b>Meet Dr Faria</b></span><i class="v4-mbook__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
+    </div>
+  </div>
 </section>
 
 {# treatments as objects on the walnut plinth #}
@@ -50,18 +55,6 @@
   </div>
 </section>
 
-<section class="sec v4-doc">
-  <div class="wrap ev-split">
-    <div class="goldframe" data-rv><img src="{{ img('img/dr-desk') }}" alt="Dr Faria Khan" loading="lazy"><img class="goldframe__f" src="{{ img('gen/s5-gold-frame') }}" alt="" aria-hidden="true"></div>
-    <div class="stack" data-rv="120">
-      <span class="eyebrow">The doctor</span>
-      <h2 class="h-lg">Dr Faria <em>Khan</em></h2>
-      <p class="lede">{{ C.DOCTOR.title }}. Assistant Professor and Head of Department at KMDC. Founder of Evessé.</p>
-      <ol class="v4-line">{% for a, b in C.DOCTOR.timeline %}<li><b>{{ a }}</b><span>{{ b }}</span></li>{% endfor %}</ol>
-      <a class="ev-link" href="{{ base }}about.html">Her story</a>
-    </div>
-  </div>
-</section>
 
 {# celebrities rise in a sticky stack #}
 <section class="sec v4-celebs">
