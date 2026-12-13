@@ -23,10 +23,14 @@ const snd = n => window.EVSound && window.EVSound.play(n);
 /* footer wordmark flickers on like a lamp when it scrolls in */
 if (G) gsap.from('.v4-foot__word', { opacity: 0, filter: 'blur(8px)', duration: 1.6, ease: 'power2.out', scrollTrigger: { trigger: '.v4-foot', start: 'top 80%' } });
 
-/* hero footage: the frame opens fully faded into the sage paper and the fade draws back to a thin edge */
+/* hero footage: waits until the clip can actually play, then the frame opens from fully faded into the sage paper
+   and the fade draws back to a thin edge while the footage itself fades up — no poster pop, no stall mid-reveal */
 (function reveal() {
-  const box = $('.v4-box'); if (!box) return;
-  requestAnimationFrame(() => requestAnimationFrame(() => box.classList.add('is-in')));
+  const box = $('.v4-box'), vid = $('.v4-box__vid'); if (!box) return;
+  let done = false;
+  const go = () => { if (done) return; done = true; requestAnimationFrame(() => requestAnimationFrame(() => box.classList.add('is-in'))); };
+  if (!vid || vid.readyState >= 3) go();
+  else { vid.addEventListener('canplay', go, { once: true }); vid.addEventListener('playing', go, { once: true }); setTimeout(go, 1800); }
 })();
 
 /* clinic tour modal */

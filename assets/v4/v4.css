@@ -379,7 +379,9 @@ html { scrollbar-color: auto; scrollbar-width: auto; }
 @property --fx { syntax: "<length-percentage>"; inherits: true; initial-value: 22px; }
 @property --ft { syntax: "<length-percentage>"; inherits: true; initial-value: 24px; }
 @property --fb { syntax: "<length-percentage>"; inherits: true; initial-value: 100px; }
-.v4-box { background: transparent; box-shadow: none; border-radius: 0; --fx: 49%; --ft: 46%; --fb: 52%; transition: --fx 1.9s cubic-bezier(.33, 0, .2, 1), --ft 1.9s cubic-bezier(.33, 0, .2, 1), --fb 1.9s cubic-bezier(.33, 0, .2, 1); }
+.v4-box { background: transparent; box-shadow: none; border-radius: 0; --fx: 49%; --ft: 46%; --fb: 52%; transition: --fx 2.4s cubic-bezier(.22, 1, .36, 1), --ft 2.4s cubic-bezier(.22, 1, .36, 1), --fb 2.4s cubic-bezier(.22, 1, .36, 1); }
+.v4-box__vid { opacity: 0; transition: opacity 1.4s cubic-bezier(.22, 1, .36, 1); will-change: opacity; }
+.v4-box.is-in .v4-box__vid { opacity: 1; }
 .v4-box.is-in { --fx: 22px; --ft: 24px; --fb: 100px; }
 .v4-box__vid, .v4-box::before {
   -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 var(--fx), #000 calc(100% - var(--fx)), transparent 100%), linear-gradient(180deg, transparent 0, #000 var(--ft), #000 calc(100% - var(--fb)), transparent 100%);
