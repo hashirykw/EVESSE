@@ -15,7 +15,7 @@ const snd = n => window.EVSound && window.EVSound.play(n);
   gsap.timeline({ defaults: { ease: 'expo.out' }, delay: .1 })
     .from('.v4-h__big', { yPercent: 35, opacity: 0, duration: 1.3 }, .6)
     .from('.v4-h__script', { y: 16, opacity: 0, duration: 1.1 }, .95)
-    .from(['.v4-hero .v4-cta > *', '.v4-scroll'], { y: 18, opacity: 0, duration: .9, stagger: .08 }, 1.05)
+    .from(['.v4-line1', '.v4-hero .v4-cta > *', '.v4-scroll'], { y: 18, opacity: 0, duration: .9, stagger: .08 }, 1.05)
     .from('.v4-reel', { y: 40, opacity: 0, duration: 1.1 }, 1.2);
 })();
 
