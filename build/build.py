@@ -44,7 +44,10 @@ def ev_data(v, base):
         'base': base, 'assets': '/assets/',
         'branches': C.BRANCHES, 'areas': C.AREAS,
         'cats': {k: n for k, n, _ in C.CATEGORIES},
-        'treatments': [{'slug': t['slug'], 'name': t['name'], 'cat': t['cat']} for t in TX],
+        'treatments': [{'slug': t['slug'], 'name': t['name'], 'cat': t['cat'], 'tag': t.get('tag', ''), 'card': t.get('card', ''),
+                        'chips': [list(c) for c in t.get('chips', [])], 'facts': [[k, (v if len(v) < 260 else v[:257].rsplit(' ', 1)[0] + '…')] for k, v in t.get('facts', [])]} for t in TX],
+        'faqs': [list(f) for f in C.FAQS],
+        'doctor': {'name': C.DOCTOR['name'], 'title': C.DOCTOR['title'], 'years': C.DOCTOR['years'], 'timeline': [list(x) for x in C.DOCTOR['timeline']], 'roles': C.DOCTOR['roles']},
         'gallery': [{'label': lab, 'key': key, 'items': [[p, cap] for p, cap in items]} for lab, key, items in C.GALLERY],
         'chat': {
             '2': {'hello': 'Hello, lovely. I’m the Evessé concierge — I’ll help you find the right treatment with Dr Faria Khan and arrange a personalised quote.'},

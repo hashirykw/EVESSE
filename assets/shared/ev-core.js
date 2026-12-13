@@ -273,7 +273,60 @@
       } else { const m = d.createElement('div'); m.className = 'ev-msg ev-msg--me'; m.textContent = html; log.appendChild(m); scroll(); r(); }
     });
     const scroll = () => { log.scrollTop = log.scrollHeight; };
-    const chips = (opts, cb, multi) => { foot.innerHTML = ''; const w = d.createElement('div'); w.className = 'ev-chips'; opts.forEach(o => { const b = d.createElement('button'); b.type = 'button'; b.className = 'ev-chip'; b.textContent = o; b.addEventListener('click', () => { foot.innerHTML = ''; say(o, 'me'); cb(o); }); w.appendChild(b); }); foot.appendChild(w); };
+    let step = null;
+    const chips = (opts, cb, multi) => { step = { opts, cb }; foot.innerHTML = ''; const w = d.createElement('div'); w.className = 'ev-chips'; opts.forEach(o => { const b = d.createElement('button'); b.type = 'button'; b.className = 'ev-chip'; b.textContent = o; b.addEventListener('click', () => { foot.innerHTML = ''; step = null; say(o, 'me'); cb(o); }); w.appendChild(b); }); foot.appendChild(w); askBox(); };
+    /* ask anything: typed questions are answered from what the site knows, then the flow carries on */
+    const askBox = () => { const f = d.createElement('form'); f.className = 'ev-chat__ask'; f.noValidate = true;
+      f.innerHTML = '<input class="ev-chat__in" type="text" placeholder="Or type a question — prices, downtime, clinics…" aria-label="Type a question" autocomplete="off"><button class="ev-chat__send" type="submit" aria-label="Ask"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>';
+      foot.appendChild(f); const i = $('input', f);
+      f.addEventListener('submit', async e => { e.preventDefault(); const q = i.value.trim(); if (!q) return; const keep = step; foot.innerHTML = ''; await say(q, 'me'); await say(answer(q), 'bot', 300); if (keep) chips(keep.opts, keep.cb); else askBox(); }); };
+    const N = x => (x || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/₂/g, '2').replace(/[^a-z0-9+ ]+/g, ' ').replace(/\s+/g, ' ').trim();
+    const has = (q, words) => words.some(w => (' ' + q + ' ').includes(' ' + w + ' ') || (w.length > 4 && q.includes(w)));
+    const tLink = t => '<a href="' + (EV.base || '') + 'treatments/' + t.slug + '.html">' + t.name + '</a>';
+    const STOP = new Set('a an the is are do does i my me you your for of to in on at and or it this that what which how can will be with by from about any have has should'.split(' '));
+    function findTreatment(q) { const F = window.EVFuzzy, T = EV.treatments || []; if (!F) return null; let best = null;
+      const words = q.split(' ').filter(w => w.length > 2 && !STOP.has(w)); const tries = [q].concat(words, words.slice(0, -1).map((w, k) => w + ' ' + words[k + 1]));
+      T.forEach(t => { const n = F.norm(t.name), m = { n, w: n.split(' '), g: '', k: F.norm(t.slug.replace(/-/g, ' ')) };
+        tries.forEach(x => { let r = F.fscore(x, m); const sy = F.SYN[x]; if (sy) { const r2 = F.fscore(F.norm(sy), m); if (r2.s > r.s) r = r2; } if (r.s >= 600 && (!best || r.s > best.s)) best = { s: r.s, t }; }); });
+      return best && best.t; }
+    function answer(raw) {
+      const q = N(raw), T = EV.treatments || [], D = EV.doctor || {}, B = BR;
+      const fact = (t, keys) => (t.facts || []).find(f => keys.some(k => N(f[0]).includes(k)));
+      const t = findTreatment(q);
+      if (has(q, ['price', 'prices', 'cost', 'costs', 'fee', 'fees', 'charges', 'rate', 'rates', 'kitna', 'kitne', 'kitni', 'paisa', 'paise', 'rupees', 'pkr', 'expensive', 'cheap', 'package', 'packages', 'discount']))
+        return (t ? 'For <b>' + t.name + '</b>, the' : 'The') + ' price depends on your skin, the area and the number of sessions, so Dr Faria\'s team sends a personalised quote after a short chat or consultation — no surprises.<br>Tap a concern below and leave your number, or message ' + B[0].name + ' on WhatsApp: <a href="https://wa.me/' + B[0].wa + '" target="_blank" rel="noopener">' + B[0].phones[0] + '</a>.';
+      if (t) {
+        const c = (t.chips || []).map(x => '<li><b>' + x[0] + ':</b> ' + x[1] + '</li>').join('');
+        let extra = '';
+        if (has(q, ['pain', 'painful', 'hurt', 'hurts', 'dard', 'numbing'])) { const f = fact(t, ['visit', 'feel', 'session']); extra = f ? '<br>' + f[1] : ''; }
+        else if (has(q, ['downtime', 'recovery', 'recover', 'heal', 'healing', 'after', 'aftercare', 'side', 'effects', 'swelling', 'redness'])) { const f = fact(t, ['recovery', 'after', 'downtime']); extra = f ? '<br>' + f[1] : ''; }
+        else if (has(q, ['result', 'results', 'last', 'lasts', 'long', 'permanent', 'sessions', 'how many'])) { const f = fact(t, ['result', 'last', 'course', 'sessions']); extra = f ? '<br>' + f[1] : ''; }
+        else if (has(q, ['safe', 'safety', 'pregnant', 'pregnancy', 'suitable', 'who', 'not for', 'risk', 'risks'])) { const f = fact(t, ['not for', 'suitab', 'safety', 'who']); extra = f ? '<br>' + f[1] : ''; }
+        else { const f = fact(t, ['treat', 'what']); extra = f ? '<br><b>' + f[0] + ':</b> ' + f[1] : ''; }
+        return '<b>' + t.name + '</b> — ' + (t.tag || t.card) + (c ? '<ul class="ev-recs">' + c + '</ul>' : '') + extra + '<br>Full details: ' + tLink(t) + '. Dr Faria confirms the plan at your consultation.';
+      }
+      if (has(q, ['where', 'address', 'location', 'located', 'kahan', 'kidhar', 'branch', 'branches', 'clinic', 'clinics', 'map', 'directions', 'dha', 'north', 'nazimabad', 'bukhari', 'near', 'nearest']))
+        return 'Evessé has two clinics in Karachi:<ul class="ev-recs">' + B.map(b => '<li><b>' + b.name + '</b> — ' + (b.addr || b.short) + ' · <a href="' + b.map + '" target="_blank" rel="noopener">Directions</a> · ' + b.phones[0] + '</li>').join('') + '</ul>Same doctor, same standard at both.';
+      if (has(q, ['time', 'timing', 'timings', 'hours', 'open', 'opening', 'close', 'closing', 'sunday', 'saturday', 'today', 'kab', 'appointment', 'appointments', 'available', 'availability', 'slot', 'slots']))
+        return 'Appointments are confirmed by the team on WhatsApp so you get a time that suits you. Message <b>DHA Phase 6</b> on <a href="https://wa.me/' + B[0].wa + '" target="_blank" rel="noopener">' + B[0].phones[0] + '</a>' + (B[1] ? ' or <b>North Nazimabad</b> on <a href="https://wa.me/' + B[1].wa + '" target="_blank" rel="noopener">' + B[1].phones[0] + '</a>' : '') + ', or leave your number here and they\'ll call you.';
+      if (has(q, ['doctor', 'dr', 'faria', 'khan', 'qualified', 'qualification', 'qualifications', 'degree', 'experience', 'experienced', 'dermatologist', 'certified', 'who']))
+        return '<b>' + (D.name || 'Dr Faria Khan') + '</b> — ' + (D.title || '') + ', ' + (D.years || '11+') + ' years in dermatology.<ul class="ev-recs">' + (D.timeline || []).slice(0, 4).map(x => '<li><b>' + x[0] + '</b> — ' + x[1] + '</li>').join('') + '</ul>Every plan at Evessé is set by her. <a href="' + (EV.base || '') + 'about.html">Meet Dr Faria</a>.';
+      if (has(q, ['book', 'booking', 'consult', 'consultation', 'visit', 'come', 'meet', 'start']))
+        return 'Booking is simple: pick a concern below and leave your name and number — or use the <a href="' + (EV.base || '') + 'book.html">booking form</a>. Every treatment starts with a consultation with Dr Faria.';
+      if (has(q, ['whatsapp', 'phone', 'number', 'contact', 'call', 'email', 'reach']))
+        return B.map(b => '<b>' + b.name + '</b>: <a href="tel:' + b.tel + '">' + b.phones.join(' / ') + '</a> · <a href="https://wa.me/' + b.wa + '" target="_blank" rel="noopener">WhatsApp</a>').join('<br>');
+      if (has(q, ['celebrity', 'celebrities', 'bushra', 'saba', 'neha', 'famous', 'actress']))
+        return 'Familiar faces like Bushra Ansari, Saba Hamid and Neha Yousuf have trusted Dr Faria with their skin — see the <a href="' + (EV.base || '') + 'celebrities.html">celebrity portfolio</a>.';
+      if (has(q, ['tv', 'show', 'podcast', 'interview', 'media', 'ary', 'samaa', 'aaj']))
+        return 'Dr Faria has appeared on ARY Digital, AAJ News, Samaa TV and several podcasts — see <a href="' + (EV.base || '') + 'media.html">TV & Talks</a>.';
+      /* FAQs: best word overlap */
+      let bf = null; const qw = q.split(' ').filter(w => w.length > 2 && !STOP.has(w));
+      (EV.faqs || []).forEach(f => { const fw = N(f[0] + ' ' + f[1]).split(' '); const sc = qw.filter(w => fw.some(x => x === w || (w.length > 4 && x.startsWith(w.slice(0, 5))))).length; if (sc >= 2 && (!bf || sc > bf.sc)) bf = { sc, f }; });
+      if (bf) return '<b>' + bf.f[0] + '</b><br>' + bf.f[1];
+      if (has(q, ['hi', 'hello', 'salam', 'assalam', 'aoa', 'hey'])) return 'Hello! Ask me about any treatment, prices, downtime or our clinics — or tap a concern below.';
+      if (has(q, ['thanks', 'thank', 'shukriya', 'ok', 'okay'])) return 'My pleasure. Tap a concern below whenever you\'re ready, and the team will take it from there.';
+      return 'Good question — that one is best answered by Dr Faria\'s team personally. Message <a href="https://wa.me/' + B[0].wa + '?text=' + encodeURIComponent(raw) + '" target="_blank" rel="noopener">WhatsApp</a> with it, or tap a concern below and they\'ll call you.';
+    }
     const field = (ph, type, cb, validate) => {
       foot.innerHTML = ''; const f = d.createElement('form'); f.className = 'ev-chat__form'; f.noValidate = true; f.innerHTML = '<input class="ev-chat__in" type="' + (type === 'email' ? 'text' : type) + '" inputmode="' + (type === 'tel' ? 'tel' : type === 'email' ? 'email' : 'text') + '" placeholder="' + ph + '" aria-label="' + ph + '" autocomplete="' + (type === 'tel' ? 'tel' : type === 'email' ? 'email' : 'name') + '">' + (type === 'email' ? '<button class="ev-chip ev-chat__skip" type="button">Skip</button>' : '') + '<button class="ev-chat__send" type="submit" aria-label="Send" data-cue="' + (V === '3' ? 'seal' : 'tap') + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>';
       foot.appendChild(f); const i = $('input', f); setTimeout(() => i.focus({ preventScroll: true }), 50);

@@ -1,0 +1,110 @@
+{% extends 'base.html' %}
+{% from 'partials/icons.html' import i %}
+{% from 'partials/icons3d.html' import i3 %}
+{% from 'v4/_tx.html' import arrow %}
+{% from 'v4/_switch.html' import promo %}
+{% block main %}
+{# hero: her portrait framed, credentials, quote #}
+<section class="v4s v4g-hero v4a-hero" aria-labelledby="a-h">
+  <div class="v4s__in v4g-hero__in">
+    <div class="v4g-hero__txt">
+      <nav class="v4g-crumb" aria-label="Breadcrumb"><a href="{{ base }}">Home</a><i aria-hidden="true"></i><span aria-current="page">Dr Faria</span></nav>
+      <h1 id="a-h" class="v4-h v4s__h"><span class="v4-h__script">meet</span><span class="v4-h__big">Dr Faria Khan</span></h1>
+      <p class="v4a-title">{{ C.DOCTOR.title }} <i aria-hidden="true"></i> Founder of Evessé</p>
+      <p class="v4a-cred"><span>MBBS · Dow</span><i aria-hidden="true"></i><span>MCPS · Dermatology</span><i aria-hidden="true"></i><span>MHPE · AKUH</span></p>
+      <blockquote class="v4a-q"><p>“{{ C.DOCTOR.quote }}”</p></blockquote>
+      <div class="v4-vis__cta v4g-hero__cta">
+        <a class="v4-mbook v4-mbook--nav v4-mbook--hero" href="{{ base }}book.html" data-cue="plip"><i class="v4-mbook__cal">{{ i3('calendar') }}</i><span class="v4-mbook__t"><b>Book with Dr Faria</b></span>{{ arrow() }}</a>
+        <a class="v4-mbook v4-mbook--nav v4-mbook--hero v4-mbook--glass" href="{{ base }}media.html"><i class="v4-mbook__cal">{{ i3('tv') }}</i><span class="v4-mbook__t"><b>See her on TV</b></span>{{ arrow() }}</a>
+      </div>
+    </div>
+    <div class="v4a-art">
+      <figure class="v4g-pr v4a-pr--a"><img src="{{ img('lib/dr-faria-pink-suit') }}" alt="Dr Faria Khan, founder of Evessé"></figure>
+      <figure class="v4g-pr v4a-pr--b"><img src="{{ img('lib/certificates-wall', True) }}" alt="Dr Faria Khan’s certificates"></figure>
+      <div class="v4-meet__glance v4a-glance">
+        <div class="v4-zone__top"><span class="v4-zone__live"><i aria-hidden="true"></i>At a glance</span><span class="v4-meet__since">{{ C.DOCTOR.years }} years in dermatology</span></div>
+        <ul class="v4-data">
+          <li><b>11<sup>+</sup></b><span>Years of excellence</span></li>
+          <li><b>2</b><span>Clinics in Karachi</span></li>
+          <li><b>94K<sup>+</sup></b><span>On Instagram</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+{# her journey — same as the home page #}
+<section class="v4s v4s-path v4a-path" aria-labelledby="path-h">
+  <span class="v4s-clinics__dr v4a-dr" aria-hidden="true">Dr Faria</span>
+  <div class="v4s__in v4s-jr">
+    <div class="v4s-jr__media">
+      <figure class="v4s-jr__ph"><img src="{{ img('lib/green-sweater-portrait') }}" alt="Dr Faria Khan at Evessé" loading="lazy"></figure>
+      <figure class="v4s-jr__ph2"><img src="{{ img('lib/green-kurta-moss-wall-dha', True) }}" alt="Dr Faria Khan at Evessé DHA Phase 6" loading="lazy"></figure>
+      <div class="v4s-jr__today">
+        <div class="v4-zone__top"><span class="v4-zone__live"><i aria-hidden="true"></i>Today</span><span class="v4-meet__since">Karachi · Pakistan</span></div>
+        <ul>{% for r in C.DOCTOR.roles %}<li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.4l2.8 2.8 6.2-6.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>{{ r }}</li>{% endfor %}</ul>
+      </div>
+    </div>
+    <div class="v4s-jr__txt">
+      <header class="v4s__head">
+        <h2 id="path-h" class="v4-h v4s__h"><span class="v4-h__script">her</span><span class="v4-h__big">Journey</span></h2>
+        <p class="v4s__lede">Trained in Pakistan, practising for Pakistan — from Dow Medical College to two clinics of her own, and still teaching the next generation at KMDC.</p>
+      </header>
+      <ol class="v4s-jr__line" style="--n:{{ C.DOCTOR.timeline|length }}">
+        {% for place, what in C.DOCTOR.timeline %}<li{% if loop.last %} class="is-now"{% endif %}><i aria-hidden="true">{{ '%02d'|format(loop.index) }}</i><div><b>{{ place }}</b><span>{{ what }}</span></div></li>{% endfor %}
+      </ol>
+    </div>
+  </div>
+</section>
+
+{# how she works #}
+<section class="v4s v4a-how" aria-labelledby="how-h">
+  <div class="v4s__in">
+    <header class="v4s__head"><h2 id="how-h" class="v4-h v4s__h"><span class="v4-h__script">how she</span><span class="v4-h__big">Practises</span></h2>
+      <p class="v4s__lede">Natural results. Evidence over trends.</p></header>
+    <ul class="v4m-topics__grid">
+      {% for ic, t, s in [('steth', 'Dermatology first', 'A diagnosis before any treatment — skin, hair and nails'), ('c-skin', 'Natural results', 'Rested and refreshed, still unmistakably you'), ('c-concerns', 'Evidence over trends', 'Treatments chosen on what the research supports'), ('doctor', 'Made for Pakistani skin', 'Plans that respect brown skin and our climate'), ('chat', 'Honest advice', 'Including when the answer is “you don’t need it”'), ('star', 'Teacher at heart', 'Assistant Professor and Head of Department, KMDC')] %}
+      <li><i class="v4t-area__ic">{{ i3(ic) }}</i><b>{{ t }}</b><span>{{ s }}</span></li>{% endfor %}
+    </ul>
+  </div>
+</section>
+
+{# at work, in the 3D walk-through #}
+{% set AT = [('lib/dr-faria-pink-suit','Founder','Opening day'),('img/dr-desk','Clinic','At her desk'),('lib/green-sweater-portrait','Clinic','In clinic'),('img/dr-reception','Clinic','At reception'),('lib/green-kurta-moss-wall-dha','DHA Phase 6','At the moss wall'),('lib/pink-scrubs-consultation','Consultation','Bridal consultation'),('img/dr-injector','Treatment','Treatment prep'),('lib/hifu-with-patient-c','Treatment','HIFU session'),('lib/ary-digital-pink-sofa','On TV','ARY Digital'),('lib/aaj-news-studio','On TV','AAJ News'),('lib/podcast-laughing','Podcast','Nadir Ali Podcast'),('lib/with-bushra-ansari-procedure-arch','Celebrities','With Bushra Ansari'),('lib/team-briefing','Team','Morning briefing'),('lib/certificates-wall','Training','Certificates')] %}
+<section class="v4s v4g-walk v4a-walk" id="walk" aria-labelledby="walk-h">
+  <div class="v4s__in">
+    <header class="v4s__head v4s__head--row">
+      <h2 id="walk-h" class="v4-h v4s__h"><span class="v4-h__script">Dr Faria</span><span class="v4-h__big">At work</span></h2>
+      <div class="v4g-walk__ctl">
+        <button class="v4g-walk__nav" type="button" data-walk="-1" aria-label="Previous photo"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <span class="v4g-walk__n"><b data-walk-n>01</b> / {{ '%02d'|format(AT|length) }}</span>
+        <button class="v4g-walk__nav" type="button" data-walk="1" aria-label="Next photo"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+    </header>
+  </div>
+  <div class="v4g-walk__stage" tabindex="0" aria-roledescription="3D gallery" aria-label="Dr Faria at work — use the arrow keys">
+    <div class="v4g-walk__row">
+      {% for p, setn, c in AT %}<button class="v4g-walk__p" type="button" data-i="{{ loop.index0 }}" aria-label="{{ c }}"><img src="{{ img(p, not loop.first) }}" data-full="{{ img(p) }}" alt="" loading="{{ 'eager' if loop.index < 5 else 'lazy' }}"><span class="v4g-walk__cap"><small>{{ setn }}</small><b>{{ c }}</b></span></button>{% endfor %}
+    </div>
+  </div>
+  <p class="v4g-walk__hint">Hover, swipe or tap a panel to open it</p>
+</section>
+
+{{ promo('media', base) }}
+
+{# closing card #}
+<section class="v4s v4g-end" aria-labelledby="end-h">
+  <div class="v4s__in">
+    <div class="v4g-end__card">
+      <div>
+        <h2 id="end-h" class="v4-h v4s__h"><span class="v4-h__script">meet her in person</span><span class="v4-h__big">Book with Dr Faria</span></h2>
+        <p class="v4s__lede">Consultations at DHA Phase 6 and North Nazimabad — every plan set by her.</p>
+      </div>
+      <div class="v4-vis__cta">
+        <a class="v4-mbook v4-mbook--nav v4-mbook--hero" href="{{ base }}book.html" data-cue="plip"><i class="v4-mbook__cal">{{ i3('calendar') }}</i><span class="v4-mbook__t"><b>Book a consultation</b></span>{{ arrow() }}</a>
+        <a class="v4-mbook v4-mbook--nav v4-mbook--hero v4-mbook--glass" href="{{ base }}treatments.html"><i class="v4-mbook__cal">{{ i3('steth') }}</i><span class="v4-mbook__t"><b>Her treatments</b></span>{{ arrow() }}</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

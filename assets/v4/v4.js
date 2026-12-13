@@ -291,6 +291,20 @@ d.addEventListener('toggle', e => { const dt = e.target; if (!(dt instanceof HTM
     if (e.metaKey || e.ctrlKey || RM) return; e.preventDefault(); n.dataset.active = n.dataset.active === 'media' ? 'gallery' : 'media'; snd('tap'); setTimeout(() => { location.href = a.href; }, 320); }));
 })();
 
+const root = document.documentElement;
+/* sticky sub-bars (treatment filters, TV/Gallery switch) ride directly under the navbar and merge with it once stuck */
+(function subbars() {
+  const nav = $('.ev-nav'), bars = $$('.v4t-bar, .v4x-sw'); if (!nav || !bars.length) return; let raf = 0;
+  const tick = () => { raf = 0; const nb = Math.max(0, Math.round(nav.getBoundingClientRect().bottom)); root.style.setProperty('--navb', nb + 'px'); let any = false;
+    bars.forEach(b => { const st = Math.abs(b.getBoundingClientRect().top - (nb - 1)) < 3 && scrollY > 200; b.classList.toggle('is-stuck', st); any = any || st; });
+    root.classList.toggle('has-sub-stuck', any); };
+  const req = () => { if (!raf) raf = requestAnimationFrame(tick); };
+  addEventListener('scroll', req, { passive: true }); addEventListener('resize', req); nav.addEventListener('transitionend', req); req();
+})();
+
+/* clinics page: tapping a clinic's mosaic opens that campus popup */
+$$('[data-campus-open]').forEach(f => f.addEventListener('click', () => { const v = $('#' + f.dataset.campusOpen + ' .v4s-clinic__view'); v && v.click(); }));
+
 /* gallery page: 3D walk-through — slim panels angle towards the open photo in the middle */
 (function walk() {
   const st = $('.v4g-walk__stage'); if (!st) return; const ps = $$('.v4g-walk__p', st), num = $('[data-walk-n]'); let at = 0, timer = 0, hovering = false;

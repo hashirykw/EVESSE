@@ -1,0 +1,123 @@
+{% extends 'base.html' %}
+{% from 'partials/icons.html' import i %}
+{% from 'partials/icons3d.html' import i3 %}
+{% from 'v4/_tx.html' import arrow %}
+{% from 'v4/_switch.html' import promo %}
+{% block main %}
+{% set WALL = ['lib/with-bushra-ansari-procedure-arch','lib/q-switch-laser-saba-hamid-c','lib/neha-yousuf-at-evesse-c','lib/bushra-ansari-testimonial','lib/event-photo-wall-1','lib/bridal-makeup-neha-yousuf-video','lib/bushra-ansari-consultation-c','lib/launch-backdrop-red-carpet','lib/event-photo-wall-2','lib/ary-digital-pink-sofa','lib/event-photo-wall-3','lib/podcast-laughing','lib/pinktober-2026-atco','lib/dr-faria-pink-suit'] %}
+{% set STORIES = [
+  ('Bushra Ansari', 'Actress', 'Consultation and testimonial at Evessé', 'One of Pakistan’s most loved actresses visited Evessé for a consultation with Dr Faria — and shared her experience on camera.', ['lib/with-bushra-ansari-procedure-arch', 'lib/bushra-ansari-consultation-c', 'lib/bushra-ansari-testimonial'], ('Consultation', 'book.html')),
+  ('Saba Hamid', 'Actress', 'Q-switch laser session', 'A Q-switch laser session at Evessé — the same laser Dr Faria uses for pigmentation and a carbon-facial glow.', ['lib/q-switch-laser-saba-hamid-c', 'lib/q-switch-laser-close-c', 'lib/laser-room-c'], ('Q-Switch Laser', 'treatments.html#q-switch-laser')),
+  ('Neha Yousuf', 'Guest', 'Microneedling at Evessé', 'Microneedling with Dr Faria’s team — and a bridal look later shared from the clinic.', ['lib/neha-yousuf-at-evesse-c', 'lib/bridal-makeup-neha-yousuf-video', 'lib/team-with-client'], ('Microneedling', 'treatments.html#microneedling')),
+] %}
+
+{# hero #}
+<section class="v4s v4g-hero v4c-hero" aria-labelledby="c-h">
+  <div class="v4s__in v4g-hero__in">
+    <div class="v4g-hero__txt">
+      <nav class="v4g-crumb" aria-label="Breadcrumb"><a href="{{ base }}">Home</a><i aria-hidden="true"></i><span aria-current="page">Celebrities</span></nav>
+      <h1 id="c-h" class="v4-h v4s__h"><span class="v4-h__script">faces you might know</span><span class="v4-h__big">Trust Evessé</span></h1>
+      <p class="v4s__lede">Actresses and familiar faces from Pakistani screens choose Dr Faria Khan for their skin — and share the results with their followers. Shown only with their permission.</p>
+      <div class="v4-vis__cta v4g-hero__cta">
+        <a class="v4-mbook v4-mbook--nav v4-mbook--hero" href="{{ base }}book.html" data-cue="plip"><i class="v4-mbook__cal">{{ i3('calendar') }}</i><span class="v4-mbook__t"><b>Book like they did</b></span>{{ arrow() }}</a>
+        <a class="v4-mbook v4-mbook--nav v4-mbook--hero v4-mbook--glass" href="#stories"><i class="v4-mbook__cal">{{ i3('star') }}</i><span class="v4-mbook__t"><b>Their stories</b></span>{{ arrow() }}</a>
+      </div>
+      <ul class="v4g-stats">
+        <li><b>{{ C.CELEBS|length }}</b><span>Familiar faces</span></li>
+        <li><b>{{ C.DOCTOR.years }}</b><span>Years in dermatology</span></li>
+        <li><b>2</b><span>Clinics in Karachi</span></li>
+      </ul>
+    </div>
+    <div class="v4g-hero__art" aria-hidden="true">
+      <figure class="v4g-pr v4g-pr--a"><img src="{{ img('lib/q-switch-laser-saba-hamid-c') }}" alt=""></figure>
+      <figure class="v4g-pr v4g-pr--b"><img src="{{ img('lib/with-bushra-ansari-procedure-arch') }}" alt=""></figure>
+      <figure class="v4g-pr v4g-pr--c"><img src="{{ img('lib/neha-yousuf-at-evesse-c') }}" alt=""></figure>
+      <span class="v4g-hero__tag"><i></i>Bushra Ansari · Saba Hamid · Neha Yousuf</span>
+    </div>
+  </div>
+</section>
+
+{# signature: the wall of trust — two rows of framed faces drifting in opposite directions, a glass seal in the middle #}
+<section class="v4s v4c-wall" aria-labelledby="w-h">
+  <span class="v4s-clinics__dr v4c-dr" aria-hidden="true">Trusted</span>
+  <div class="v4c-wall__rows" aria-hidden="true">
+    {% for r in [0, 1] %}<div class="v4c-wall__row{% if r %} v4c-wall__row--rev{% endif %}"><div class="v4c-wall__track">{% for k in range(2) %}{% for p in (WALL if not r else WALL|reverse) %}<figure><img src="{{ img(p, True) }}" alt="" loading="lazy"></figure>{% endfor %}{% endfor %}</div></div>{% endfor %}
+  </div>
+  <div class="v4c-seal">
+    <i class="v4c-seal__ic">{{ i3('star') }}</i>
+    <h2 id="w-h" class="v4c-seal__h"><span>the wall of</span>Trust</h2>
+    <p>Every face here chose Dr Faria Khan — {{ C.DOCTOR.years }} years in dermatology, two clinics in Karachi.</p>
+    <a class="v4-mbook v4-mbook--nav v4-mbook--hero" href="{{ base }}book.html" data-cue="plip"><i class="v4-mbook__cal">{{ i3('calendar') }}</i><span class="v4-mbook__t"><b>Book a consultation</b></span>{{ arrow() }}</a>
+  </div>
+</section>
+
+{# their stories #}
+<section class="v4s v4c-stories" id="stories" aria-labelledby="st-h">
+  <div class="v4s__in">
+    <header class="v4s__head"><h2 id="st-h" class="v4-h v4s__h"><span class="v4-h__script">in their</span><span class="v4-h__big">Own words</span></h2>
+      <p class="v4s__lede">What each guest came in for — never more than they chose to share.</p></header>
+    {% for name, role, note, story, pics, tx in STORIES %}
+    <article class="v4c-story{% if loop.index is even %} v4c-story--rev{% endif %}">
+      <div class="v4c-story__pics">
+        <figure class="v4c-story__a"><img src="{{ img(pics[0]) }}" alt="{{ name }} at Evessé" loading="lazy"></figure>
+        <figure class="v4c-story__b"><img src="{{ img(pics[1], True) }}" alt="" loading="lazy"></figure>
+        <figure class="v4c-story__c"><img src="{{ img(pics[2], True) }}" alt="" loading="lazy"></figure>
+        <span class="v4c-story__n" aria-hidden="true">0{{ loop.index }}</span>
+      </div>
+      <div class="v4c-story__b4">
+        <span class="v4t-m__cat"><i class="v4t-card__ic">{{ i3('star') }}</i>{{ role }}</span>
+        <h3 class="v4c-story__h">{{ name }}</h3>
+        <p class="v4t-m__tag">{{ note|lower }}</p>
+        <p class="v4s__lede">{{ story }}</p>
+        <ul class="v4t-m__chips v4c-story__chips"><li><small>Visited</small><b>Evessé</b></li><li><small>With</small><b>Dr Faria Khan</b></li><li><small>For</small><b>{{ tx[0] }}</b></li></ul>
+        <a class="v4-mbook v4-mbook--nav v4-mbook--hero v4-mbook--glass" href="{{ base }}{{ tx[1] }}"><i class="v4-mbook__cal">{{ i3('steth') }}</i><span class="v4-mbook__t"><b>{{ 'Book a consultation' if tx[0] == 'Consultation' else 'About ' ~ tx[0] }}</b></span>{{ arrow() }}</a>
+      </div>
+    </article>
+    {% endfor %}
+    {% for name, role, im, note in C.CELEBS if not im %}
+    <article class="v4c-quote"><i class="v4c-quote__ic">{{ i3('star') }}</i><div><small>{{ role }}</small><b>{{ name }}</b><span>{{ note }}</span></div></article>
+    {% endfor %}
+    <p class="v4c-consent"><i></i>Names and photos appear with each guest’s consent. Treatment details are never shared beyond what they chose to.</p>
+  </div>
+</section>
+
+{# moments, in the 3D walk-through #}
+{% set WALK = [] %}{% for p in WALL %}{% set _ = WALK.append((p, 'Moments', '')) %}{% endfor %}
+<section class="v4s v4g-walk v4c-walk" id="walk" aria-labelledby="walk-h">
+  <div class="v4s__in">
+    <header class="v4s__head v4s__head--row">
+      <h2 id="walk-h" class="v4-h v4s__h"><span class="v4-h__script">the</span><span class="v4-h__big">Moments</span></h2>
+      <div class="v4g-walk__ctl">
+        <button class="v4g-walk__nav" type="button" data-walk="-1" aria-label="Previous photo"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <span class="v4g-walk__n"><b data-walk-n>01</b> / {{ '%02d'|format(WALL|length) }}</span>
+        <button class="v4g-walk__nav" type="button" data-walk="1" aria-label="Next photo"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+    </header>
+  </div>
+  <div class="v4g-walk__stage" tabindex="0" aria-roledescription="3D gallery" aria-label="Moments at Evessé — use the arrow keys">
+    <div class="v4g-walk__row">
+      {% set caps = {'lib/with-bushra-ansari-procedure-arch': ('Celebrities', 'With Bushra Ansari'), 'lib/q-switch-laser-saba-hamid-c': ('Celebrities', 'Saba Hamid — laser'), 'lib/neha-yousuf-at-evesse-c': ('Celebrities', 'Neha Yousuf'), 'lib/bushra-ansari-testimonial': ('Celebrities', 'Bushra Ansari at Evessé'), 'lib/event-photo-wall-1': ('Events', 'Photo wall'), 'lib/bridal-makeup-neha-yousuf-video': ('Celebrities', 'Bridal look'), 'lib/bushra-ansari-consultation-c': ('Celebrities', 'Consultation'), 'lib/launch-backdrop-red-carpet': ('Events', 'Launch night'), 'lib/event-photo-wall-2': ('Events', 'Photo wall'), 'lib/ary-digital-pink-sofa': ('On TV', 'ARY Digital'), 'lib/event-photo-wall-3': ('Events', 'Guests'), 'lib/podcast-laughing': ('Podcast', 'Nadir Ali Podcast'), 'lib/pinktober-2026-atco': ('Campaign', 'Pinktober 2026'), 'lib/dr-faria-pink-suit': ('Dr Faria', 'Founder of Evessé')} %}
+      {% for p in WALL %}<button class="v4g-walk__p" type="button" data-i="{{ loop.index0 }}" aria-label="{{ caps[p][1] }}"><img src="{{ img(p, not loop.first) }}" data-full="{{ img(p) }}" alt="" loading="{{ 'eager' if loop.index < 5 else 'lazy' }}"><span class="v4g-walk__cap"><small>{{ caps[p][0] }}</small><b>{{ caps[p][1] }}</b></span></button>{% endfor %}
+    </div>
+  </div>
+  <p class="v4g-walk__hint">Hover, swipe or tap a panel to open it</p>
+</section>
+
+{{ promo('media', base) }}
+
+{# closing card #}
+<section class="v4s v4g-end" aria-labelledby="end-h">
+  <div class="v4s__in">
+    <div class="v4g-end__card">
+      <div>
+        <h2 id="end-h" class="v4-h v4s__h"><span class="v4-h__script">your turn</span><span class="v4-h__big">The same care</span></h2>
+        <p class="v4s__lede">The doctor they trust is the doctor you’ll see — every plan at Evessé is set by Dr Faria Khan.</p>
+      </div>
+      <div class="v4-vis__cta">
+        <a class="v4-mbook v4-mbook--nav v4-mbook--hero" href="{{ base }}book.html" data-cue="plip"><i class="v4-mbook__cal">{{ i3('calendar') }}</i><span class="v4-mbook__t"><b>Book a consultation</b></span>{{ arrow() }}</a>
+        <button class="v4-mbook v4-mbook--nav v4-mbook--hero v4-mbook--glass" type="button" data-chat><i class="v4-mbook__cal">{{ i3('concierge') }}</i><span class="v4-mbook__t"><b>Ask the concierge</b></span>{{ arrow() }}</button>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
