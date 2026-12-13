@@ -795,3 +795,18 @@ html { scrollbar-color: auto; scrollbar-width: auto; }
   .v4-meet .v4-data li { padding: .1rem .6rem; } .v4-meet .v4-data li:first-child { padding-left: 0; }
   .v4-meet .v4-data span { font-size: .5rem; letter-spacing: .12em; }
 }
+
+/* Meet Dr Faria, a touch closer and a touch stronger: portrait zoomed onto her; heavier labels and sturdier Bodoni hairlines */
+.v4-meet__img img { object-position: 48% 26%; transform: scale(1.5); transform-origin: 47% 24%; }
+.v4-meet .v4-h__big { font-variation-settings: "opsz" 18; font-weight: 600; }
+.v4-meet .v4-h__script { font-size: clamp(2.6rem, 4.3vw, 3.9rem); }
+.v4-meet__ol { font-weight: 700; font-size: .7rem; color: #f6f4ee; }
+.v4-meet__cred { font-weight: 700; font-size: .64rem; color: rgba(241, 244, 242, .78); }
+.v4-meet__since, .v4-meet .v4-zone__live { font-weight: 700; }
+.v4-meet .v4-data b { font-variation-settings: "opsz" 18; font-weight: 600; }
+.v4-meet .v4-data span { font-weight: 700; font-size: .62rem; color: rgba(241, 244, 242, .82); }
+.v4-meet__q p { font-weight: 500; }
+.v4-meet__cap b { font-variation-settings: "opsz" 18; font-weight: 600; }
+.v4-meet__cap span { font-weight: 700; font-size: .64rem; }
+.v4-meet .v4-mbook__t b { font-weight: 700; }
+@media (max-width: 860px) { .v4-meet__ol { font-size: .62rem; } .v4-meet .v4-data span { font-size: .52rem; } }
