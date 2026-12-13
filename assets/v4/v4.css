@@ -561,3 +561,10 @@ html { scrollbar-color: auto; scrollbar-width: auto; }
 @media (max-width: 700px) { .v4-line1 { font-size: .78rem; max-width: 28ch; margin: -.1rem 0 .2rem; } }
 .v4-box__txt { gap: .6rem; }
 @media (max-width: 700px) { .v4-box__txt { gap: .45rem; } }
+/* hero Book key, a size down */
+.v4-mbook--nav.v4-mbook--hero { height: 48px; padding: 0 .45rem 0 .32rem; gap: .6rem; }
+.v4-mbook--hero .v4-mbook__cal { width: 38px; height: 38px; border-radius: 10px; }
+.v4-mbook--hero .v4-mbook__cal svg { width: 24px; height: 24px; }
+.v4-mbook--hero .v4-mbook__t b { font-size: .62rem; letter-spacing: .16em; }
+.v4-mbook--hero .v4-mbook__go { width: 28px; height: 28px; }
+@media (max-width: 700px) { .v4-mbook--nav.v4-mbook--hero { height: 44px; } .v4-mbook--hero .v4-mbook__cal { width: 34px; height: 34px; } .v4-mbook--hero .v4-mbook__cal svg { width: 22px; height: 22px; } .v4-mbook--hero .v4-mbook__t b { font-size: .58rem; letter-spacing: .14em; } .v4-mbook--hero .v4-mbook__go { width: 26px; height: 26px; } }
