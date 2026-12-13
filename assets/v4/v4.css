@@ -540,3 +540,15 @@ html { scrollbar-color: auto; scrollbar-width: auto; }
 .v4-scroll:hover { color: #fff; transform: translateY(3px); }
 @media (prefers-reduced-motion: reduce) { .v4-scroll__dot { animation: none; } }
 @media (max-width: 700px) { .v4-scroll { margin-top: .4rem; } .v4-scroll svg { width: 18px; height: 27px; } .v4-scroll span { font-size: .52rem; } }
+
+/* hero: one Book key, the navbar's frosted design; headline block centred in the frame on phones */
+.v4-mbook--nav.v4-mbook--hero { height: 56px; padding: 0 .55rem 0 .42rem; }
+@media (max-width: 700px) {
+  .v4-box { align-items: center; }
+  .v4-box__txt { padding: 2rem .9rem 5.5rem; }
+  .v4-cta { width: auto; }
+  .v4-mbook--nav.v4-mbook--hero { width: auto; height: 52px; }
+  .v4-scroll { position: absolute; left: 50%; bottom: 6.4rem; margin: 0 0 0 -60px; width: 120px; }
+}
+@media (max-width: 700px) { .v4-box__txt { position: static; } .v4-box__txt > .v4-scroll { position: absolute; } }
+@media (max-width: 700px) { .v4-box__txt > .v4-scroll { width: 200px; margin-left: -100px; white-space: nowrap; } }
