@@ -432,6 +432,8 @@ html { scrollbar-color: auto; scrollbar-width: auto; }
 }
 .v4-box::before { background: radial-gradient(62% 52% at 50% 64%, rgba(35, 41, 39, .66), rgba(35, 41, 39, .2) 72%, rgba(35, 41, 39, 0) 100%), linear-gradient(0deg, rgba(35, 41, 39, .6) 0%, rgba(35, 41, 39, 0) 40%), rgba(228, 233, 230, .12); }
 .v4-h__big { text-shadow: 0 2px 30px rgba(20, 26, 24, .4); }
+.v4-hero .v4-h__big { font-variation-settings: "opsz" 22; font-weight: 560; text-shadow: 0 0 1px rgba(20, 26, 24, .55), 0 1px 3px rgba(20, 26, 24, .4), 0 4px 34px rgba(20, 26, 24, .45); }
+.v4-hero .v4-h__script { text-shadow: 0 0 1px rgba(20, 26, 24, .5), 0 2px 18px rgba(20, 26, 24, .5); }
 @media (max-width: 700px) {
   .v4-data { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; }
   .v4-data li { padding: 0 .3rem; }
@@ -624,11 +626,12 @@ html { scrollbar-color: auto; scrollbar-width: auto; }
 .v4-meet__ol { display: grid; gap: .55rem; margin: .1rem 0 .3rem; padding: 0; list-style: none; font: 400 .74rem/1.5 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: rgba(246, 244, 238, .82); }
 .v4-meet__ol li { display: grid; grid-template-columns: 2.2rem 1fr; align-items: baseline; }
 .v4-meet__ol i { font-style: normal; color: #c9d3cd; }
-.v4-meet__mark, .v4-vis__dr { pointer-events: none; white-space: nowrap; font: 500 clamp(3.4rem, 12.5vw, 13rem)/.8 var(--hd); letter-spacing: .04em; text-transform: uppercase;
+.v4-vis__dr { pointer-events: none; white-space: nowrap; font: 500 var(--drs)/.8 var(--hd); letter-spacing: .04em; text-transform: uppercase;
   color: rgba(246, 244, 238, .1); -webkit-text-stroke: 1px rgba(246, 244, 238, .42); }
-/* DR FARIA straddles the two sections: the Dr Faria section shows its top half, the skin study an identical copy's bottom half, so it reads as one word */
-.v4-meet__mark { position: relative; z-index: 1; display: block; width: max-content; margin: clamp(2.2rem, 6vw, 4.5rem) auto -.42em; }
-.v4-vis__dr { position: absolute; z-index: 3; left: 50%; top: -.42em; transform: translateX(-50%); }
+/* DR FARIA is written once: a single word that belongs to the skin study and rises over the border into the Dr Faria section */
+.v4-vision { position: relative; --drs: clamp(3.4rem, 12.5vw, 13rem); } /* --drs: size of the DR FARIA word; the top line and the text column are placed below it */
+.v4-vis__dr { position: absolute; z-index: 4; left: 50%; top: -.5em; transform: translateX(-50%); }
+.v4-meet { padding-bottom: calc(clamp(3.4rem, 12.5vw, 13rem) * .5 + clamp(2.2rem, 6vw, 4.5rem)); }
 @media (max-width: 860px) {
   .v4-bp { inset: -1.2rem -.6rem; background-size: 100% 1px, 100% 1px, 0 0; } .v4-bp i:nth-child(3), .v4-bp i:nth-child(4) { display: none; }
   .v4-tag { font-size: .52rem; padding: .28rem .45rem; } .v4-tag--r { left: auto !important; right: -2%; }
@@ -636,7 +639,7 @@ html { scrollbar-color: auto; scrollbar-width: auto; }
 }
 
 /* sage runs unbroken from hero through Dr Faria into the consultation panel, then settles into the page */
-.v4-meet { background: #4b5552 url("/assets/gen/v4-sage-paper.webp") center top / max(1600px, 100vw) auto fixed; padding-bottom: 0; }
+.v4-meet { background: #4b5552 url("/assets/gen/v4-sage-paper.webp") center top / max(1600px, 100vw) auto fixed; }
 .v4-meet::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: clamp(160px, 26vh, 300px); z-index: 0; pointer-events: none; background: linear-gradient(180deg, rgba(104, 118, 108, 0), rgba(104, 118, 108, .55) 55%, #68766c); }
 
 /* ── "every plan begins with a consultation" — a full-screen skin study.
@@ -675,14 +678,14 @@ html { scrollbar-color: auto; scrollbar-width: auto; }
 @keyframes v4-ping { from { transform: scale(1); opacity: .9; } to { transform: scale(4); opacity: 0; } }
 
 /* top line, in the nav's type */
-.v4-vis__bar { position: absolute; z-index: 3; left: clamp(14px, 2.4vw, 40px); right: clamp(14px, 2.4vw, 40px); top: calc(var(--nav-h) + 1.6rem); display: flex; justify-content: space-between; gap: 1rem; pointer-events: none;
+.v4-vis__bar { position: absolute; z-index: 3; left: clamp(14px, 2.4vw, 40px); right: clamp(14px, 2.4vw, 40px); top: max(calc(var(--nav-h) + 1.6rem), calc(var(--drs) * .42 + 1.4rem)); display: flex; justify-content: space-between; gap: 1rem; pointer-events: none;
   font: 600 .62rem/1 var(--f-sans); letter-spacing: .2em; text-transform: uppercase; color: rgba(246, 244, 238, .86); text-shadow: 0 1px 10px rgba(30, 36, 34, .35); }
 .v4-vis__bar b { font-weight: 600; color: #fff; }
 .v4-vis__bar span { display: flex; gap: 1.4rem; } .v4-vis__bar span i { font-style: normal; white-space: nowrap; }
 .v4-vis__bar span i::before { content: ""; display: inline-block; width: 5px; height: 5px; margin: 0 .55rem .12em 0; border-radius: 50%; background: currentColor; vertical-align: middle; }
 
 /* the right column: heading, live card, buttons — and the wordmark at its foot, in the flow so nothing overlaps it */
-.v4-vis__txt { position: absolute; z-index: 3; left: max(54%, calc(max(100svh, 600px) * 1.25 * .66 + 3rem)); right: clamp(16px, 3.6vw, 64px); top: calc(var(--nav-h) + 3.4rem); bottom: clamp(16px, 3vh, 34px); display: flex; flex-direction: column; }
+.v4-vis__txt { position: absolute; z-index: 3; left: max(54%, calc(max(100svh, 600px) * 1.25 * .66 + 3rem)); right: clamp(16px, 3.6vw, 64px); top: max(calc(var(--nav-h) + 3.4rem), calc(var(--drs) * .42 + 4rem)); bottom: clamp(16px, 3vh, 34px); display: flex; flex-direction: column; }
 .v4-vis__main { margin-block: auto; display: grid; gap: clamp(1rem, 2.4vh, 1.6rem); max-width: 34rem; }
 .v4-vis__h { justify-items: start; line-height: .86; }
 .v4-vis__h .v4-h__script { font-family: var(--hx); font-weight: 400; font-size: clamp(1.7rem, 2.6vw, 2.6rem); line-height: .9; margin: 0 0 -.1em .1em; color: #eef2ef; letter-spacing: 0; text-shadow: 0 2px 16px rgba(30, 36, 34, .35); }
@@ -741,7 +744,7 @@ html { scrollbar-color: auto; scrollbar-width: auto; }
   .v4-vis__stage { width: calc(100cqh * var(--f) * 2.56352); }
   .v4-vis__wire { display: none; }
   .v4-zone__xy { display: none; }
-  .v4-vis__bar { top: calc(var(--nav-h) + .9rem); font-size: .52rem; } .v4-vis__bar span i:not(:first-child) { display: none; }
+  .v4-vis__bar { top: max(calc(var(--nav-h) + .9rem), calc(var(--drs) * .42 + 1rem)); font-size: .52rem; } .v4-vis__bar span i:not(:first-child) { display: none; }
   .v4-vis__txt { position: relative; inset: auto; padding: 1.4rem clamp(14px, 4vw, 28px) 2.2rem; background: #4b5552 url("/assets/gen/v4-sage-paper-sm.webp") center / 560px; }
   .v4-vis__main { margin: 0; max-width: none; }
   .v4-vis__h .v4-h__big { font-size: clamp(2rem, 10.5vw, 3.2rem); }
