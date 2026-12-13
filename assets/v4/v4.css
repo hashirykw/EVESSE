@@ -272,3 +272,28 @@ h1 em, h2 em, h3 em, .acc-word { font-style: normal; font-weight: 200; color: va
 .ev-nav { padding: 10px clamp(10px, 1.1vw, 18px); background: #4b5552 url("/assets/gen/v4-sage-paper.webp") center top / max(1600px, 100vw) auto fixed; pointer-events: auto; transition: transform .55s var(--ease), padding .4s var(--ease), box-shadow .4s; }
 .ev-nav.is-scrolled { padding-block: 4px; box-shadow: 0 14px 30px -20px rgba(0, 0, 0, .65), 0 1px 0 rgba(255, 255, 255, .06); }
 .ev-nav.is-scrolled .ev-nav__bar { background: transparent; border-color: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+
+/* mobile menu: the same sage paper, a shade deeper so it lifts off the band; line icons; proper buttons */
+.ev-menu.v4-menu { top: calc(var(--nav-h) + 28px); right: clamp(10px, 1.1vw, 18px); width: min(380px, calc(100vw - 20px)); padding: .7rem .7rem .8rem; border-radius: 20px; color: #f1f4f2; font-family: var(--f-sans);
+  background: linear-gradient(rgba(34, 41, 39, .26), rgba(34, 41, 39, .26)), #46504d url("/assets/gen/v4-sage-paper-sm.webp") center / 560px;
+  border: 1px solid rgba(255, 255, 255, .14); box-shadow: 0 30px 60px -24px rgba(10, 14, 13, .75), inset 0 1px 0 rgba(255, 255, 255, .08); }
+.v4-menu a.ev-menu__l { display: flex; align-items: center; gap: .85rem; padding: .62rem .55rem; border-radius: 12px; border-bottom: 0; font-family: var(--f-sans); font-weight: 300; font-size: 1.22rem; letter-spacing: .005em; color: #f1f4f2; transition: background .3s; }
+.v4-menu a.ev-menu__l { position: relative; }
+.v4-menu a.ev-menu__l + a.ev-menu__l::before { content: ""; position: absolute; left: 3.4rem; right: .55rem; top: 0; height: 1px; background: rgba(255, 255, 255, .09); }
+.v4-menu a.ev-menu__l:hover, .v4-menu a.ev-menu__l:active { background: rgba(255, 255, 255, .07); }
+.v4-menu a.ev-menu__l small { margin-left: auto; font-size: .62rem; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: rgba(241, 244, 242, .55); }
+.v4-menu__ic { width: 34px; height: 34px; flex: none; display: grid; place-items: center; border-radius: 10px; background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .1); }
+.v4-menu__ic svg { width: 26px; height: 26px; }
+.v4-menu__foot { display: grid; grid-template-columns: 1fr; gap: .55rem; margin-top: .8rem; }
+.ev-menu .v4-book, .ev-menu .v4-ghost { font-family: var(--f-sans); font-weight: 600; letter-spacing: .2em; }
+.ev-menu .v4-book { color: #2f3634; }
+.ev-menu .v4-book:hover { color: #f3f5f3; }
+.v4-book--menu { --h: 54px; width: 100%; font-size: .66rem; padding-left: 1.2rem; }
+.v4-ghost--menu { width: 100%; height: 54px; justify-content: center; gap: .6rem; padding: 0 1rem; font-size: .66rem; }
+.v4-ghost--menu .v4-menu__ic { width: 28px; height: 28px; background: none; border: 0; }
+.v4-ghost--menu .v4-menu__ic svg { width: 24px; height: 24px; }
+.v4-btn__l { text-align: left; }
+/* quick-action dock on phones, in the same paper */
+.ev-dock { background: linear-gradient(rgba(34, 41, 39, .3), rgba(34, 41, 39, .3)), #46504d url("/assets/gen/v4-sage-paper-sm.webp") center / 520px; border: 1px solid rgba(255, 255, 255, .14); box-shadow: 0 20px 40px -20px rgba(10, 14, 13, .8); }
+.ev-dock a, .ev-dock button { color: #f1f4f2; font-family: var(--f-sans); }
+.ev-dock .is-main { background: linear-gradient(180deg, #f5f7f5, #e1e7e3); color: #2f3634; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; font-size: .7rem; box-shadow: inset 0 1px 0 #fff; }

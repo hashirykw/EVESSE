@@ -38,5 +38,40 @@
   <g class="snd-waves"><path d="M21.6 13.4c1.3 1.5 1.3 3.9 0 5.4"/><path d="M24.2 10.9c2.5 3 2.5 7.4 0 10.4"/></g>
   <path class="snd-mute" d="M21.4 13.8l4.6 4.6M26 13.8l-4.6 4.6"/>
 </svg>
+{%- elif name == 'home' -%}
+<svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+  <path class="hd-draw" pathLength="1" d="M5 15.2L11 9.6l6 5.6V25H5z"/>
+  <path d="M11 9.6l5-3 6 5.6-5 3M22 12.2v10L17 25"/>
+  <path d="M9 25v-5.2h4V25"/>
+  <path d="M18.8 16.6l1.8-1.1v2.3l-1.8 1.1z"/>
+</svg>
+{%- elif name == 'doctor' -%}
+<svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+  <circle class="hd-draw" pathLength="1" cx="16" cy="10.2" r="4.1"/>
+  <path class="hd-draw" pathLength="1" d="M7.5 26c0-5.3 3.7-8.4 8.5-8.4s8.5 3.1 8.5 8.4"/>
+  <path d="M12.8 18.3c-.3 2.9.9 4.6 3.2 4.6s3.5-1.7 3.2-4.6"/>
+  <path d="M16 22.9v1.3"/><circle cx="16" cy="25.2" r="1"/>
+</svg>
+{%- elif name == 'clinic' -%}
+<svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+  <path class="hd-draw" pathLength="1" d="M5 11h12v14H5z"/>
+  <path d="M5 11l5-3h12l-5 3M22 8v14l-5 3"/>
+  <path d="M11 13.6v4.2M8.9 15.7h4.2"/>
+  <path d="M9.4 25v-3.6h3.2V25"/>
+  <path d="M18.7 12.8l1.7-1.1M18.7 16.2l1.7-1.1M18.7 19.6l1.7-1.1" opacity=".75"/>
+</svg>
+{%- elif name == 'star' -%}
+<svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+  <path class="hd-draw" pathLength="1" d="M15.0 7.2 L17.2 12.6 L23.0 13.0 L18.5 16.7 L19.9 22.4 L15.0 19.3 L10.1 22.4 L11.5 16.7 L7.0 13.0 L12.8 12.6Z"/>
+  <path d="M15.0 7.2l1.8 -1.3 M23.0 13.0l1.8 -1.3 M19.9 22.4l1.8 -1.3" opacity=".85"/>
+  <path d="M16.8 5.9 L19.0 11.3 L24.8 11.7 L20.3 15.4 L21.7 21.1" opacity=".6"/>
+</svg>
+{%- elif name == 'tv' -%}
+<svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+  <path class="hd-draw" pathLength="1" d="M4.5 10h17v12h-17z"/>
+  <path d="M4.5 10L8 7.6h17L21.5 10M25 7.6v12L21.5 22"/>
+  <path d="M11.6 13.8l4.2 2.2-4.2 2.2z"/>
+  <path d="M10.6 22l-1.4 3.4M15.4 22l1.4 3.4M8.2 25.4h9.6"/>
+</svg>
 {%- endif -%}
 {%- endmacro %}

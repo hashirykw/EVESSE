@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/shared/ev-base.css?v=b006388d">
-<link rel="stylesheet" href="/assets/v4/v4.css?v=f44e4e1c">
+<link rel="stylesheet" href="/assets/v4/v4.css?v=61494945">
 <script>document.documentElement.classList.replace('no-js','js')</script>
 </head>
 <body class="pg-404">
@@ -81,17 +81,61 @@
     <span class="ev-nav__prog" aria-hidden="true"></span>
   </div>
 </header>
-<div class="ev-menu" role="dialog" aria-label="Menu">
-  <a class="ev-menu__l" href="/v4/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Home <small>Evessé</small></a>
-  <a class="ev-menu__l" href="/v4/treatments.html"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.3h3.4v3.4h-3.4z"/><path d="M9 9.6c0-1.6 1.3-2.9 3-2.9s3 1.3 3 2.9v9.2a1.7 1.7 0 0 1-1.7 1.7h-2.6A1.7 1.7 0 0 1 9 18.8z"/><path d="M9 13h6"/><path d="M12 15.4c.7.9 1 1.4 1 1.9a1 1 0 0 1-2 0c0-.5.3-1 1-1.9z"/></svg>Treatments <small>41</small></a>
-  <a class="ev-menu__l" href="/v4/about.html"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7.8" r="3.6"/><path d="M4.8 20.3c.7-3.9 3.6-6 7.2-6s6.5 2.1 7.2 6"/><path d="M15.6 16.6v2.6M14.3 17.9h2.6"/></svg>Dr Faria <small>About</small></a>
-  <a class="ev-menu__l" href="/v4/clinics.html"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20.5h17"/><path d="M5.5 20.5V9.2L12 4.5l6.5 4.7v11.3"/><path d="M10 20.5v-4.2a2 2 0 0 1 4 0v4.2"/><path d="M12 8.6v2.6M10.7 9.9h2.6"/></svg>Clinics <small>DHA · North</small></a>
-  <a class="ev-menu__l" href="/v4/celebrities.html"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M12 3.8l2.4 5 5.5.8-4 3.8 1 5.5L12 16.3l-4.9 2.6 1-5.5-4-3.8 5.5-.8z"/></svg>Celebrities <small>Portfolio</small></a>
-  <a class="ev-menu__l" href="/v4/gallery.html"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2.6"/><path d="M8.6 7l1.5-2.4h3.8L15.4 7"/><circle cx="12" cy="13.4" r="3.5"/><path d="M17.6 10.1h.01" stroke-width="2"/></svg>Gallery <small>Inside</small></a>
-  <a class="ev-menu__l" href="/v4/media.html"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="12.4" rx="2.4"/><path d="M9 20.8h6M12 17.4v3.4"/><path d="M10.4 8.7v5l4.1-2.5z"/></svg>Media <small>TV</small></a>
-  <div class="ev-menu__foot">
-    <a class="ev-btn ev-btn--solid" href="/v4/book.html">Book</a>
-    <button class="ev-btn" type="button" data-find-branch>Nearest clinic</button>
+<div class="ev-menu v4-menu" role="dialog" aria-label="Menu">
+  <a class="ev-menu__l" href="/v4/"><i class="v4-menu__ic"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+  <path class="hd-draw" pathLength="1" d="M5 15.2L11 9.6l6 5.6V25H5z"/>
+  <path d="M11 9.6l5-3 6 5.6-5 3M22 12.2v10L17 25"/>
+  <path d="M9 25v-5.2h4V25"/>
+  <path d="M18.8 16.6l1.8-1.1v2.3l-1.8 1.1z"/>
+</svg></i><span>Home</span><small>Evessé</small></a>
+  <a class="ev-menu__l" href="/v4/treatments.html"><i class="v4-menu__ic"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+  <path class="hd-draw" pathLength="1" d="M9.5 5.2c0 3 0 5.4.5 6.7.9 2.3 2.7 3.5 4.5 3.5s3.6-1.2 4.5-3.5c.5-1.3.5-3.7.5-6.7"/>
+  <path class="hd-draw" pathLength="1" d="M14.5 15.4v4.1c0 3.7 2.5 6.3 5.8 6.3 3.1 0 4.7-2.4 4.7-5.3v-1"/>
+  <ellipse cx="9.5" cy="4.6" rx="1.1" ry=".7"/><ellipse cx="19.5" cy="4.6" rx="1.1" ry=".7"/>
+  <ellipse cx="25" cy="16.2" rx="3.2" ry="2.5"/>
+  <path d="M21.8 16.2v1.3c0 1.4 1.4 2.5 3.2 2.5s3.2-1.1 3.2-2.5v-1.3"/>
+  <ellipse cx="25" cy="16.2" rx="1.3" ry="1"/>
+</svg></i><span>Treatments</span><small>41</small></a>
+  <a class="ev-menu__l" href="/v4/about.html"><i class="v4-menu__ic"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+  <circle class="hd-draw" pathLength="1" cx="16" cy="10.2" r="4.1"/>
+  <path class="hd-draw" pathLength="1" d="M7.5 26c0-5.3 3.7-8.4 8.5-8.4s8.5 3.1 8.5 8.4"/>
+  <path d="M12.8 18.3c-.3 2.9.9 4.6 3.2 4.6s3.5-1.7 3.2-4.6"/>
+  <path d="M16 22.9v1.3"/><circle cx="16" cy="25.2" r="1"/>
+</svg></i><span>Dr Faria</span><small>About</small></a>
+  <a class="ev-menu__l" href="/v4/clinics.html"><i class="v4-menu__ic"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+  <path class="hd-draw" pathLength="1" d="M5 11h12v14H5z"/>
+  <path d="M5 11l5-3h12l-5 3M22 8v14l-5 3"/>
+  <path d="M11 13.6v4.2M8.9 15.7h4.2"/>
+  <path d="M9.4 25v-3.6h3.2V25"/>
+  <path d="M18.7 12.8l1.7-1.1M18.7 16.2l1.7-1.1M18.7 19.6l1.7-1.1" opacity=".75"/>
+</svg></i><span>Clinics</span><small>DHA · North</small></a>
+  <a class="ev-menu__l" href="/v4/celebrities.html"><i class="v4-menu__ic"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+  <path class="hd-draw" pathLength="1" d="M15.0 7.2 L17.2 12.6 L23.0 13.0 L18.5 16.7 L19.9 22.4 L15.0 19.3 L10.1 22.4 L11.5 16.7 L7.0 13.0 L12.8 12.6Z"/>
+  <path d="M15.0 7.2l1.8 -1.3 M23.0 13.0l1.8 -1.3 M19.9 22.4l1.8 -1.3" opacity=".85"/>
+  <path d="M16.8 5.9 L19.0 11.3 L24.8 11.7 L20.3 15.4 L21.7 21.1" opacity=".6"/>
+</svg></i><span>Celebrities</span><small>Portfolio</small></a>
+  <a class="ev-menu__l" href="/v4/gallery.html"><i class="v4-menu__ic"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+  <path class="hd-draw" pathLength="1" d="M5 12.6h15v12.6H5z"/>
+  <path class="hd-draw" pathLength="1" d="M5 12.6l4-3h15l-4 3M24 9.6v12.6l-4 3"/>
+  <path d="M8.4 12.6l1-1.6c.2-.3.5-.5.9-.5h3.6c.4 0 .7.2.9.5l1 1.6"/>
+  <circle cx="12.4" cy="19" r="4.1"/><circle cx="12.4" cy="19" r="2.3"/>
+  <path d="M16.9 14.6h1.6"/>
+  <ellipse cx="21.2" cy="10.8" rx="1.1" ry=".45"/>
+</svg></i><span>Gallery</span><small>Inside</small></a>
+  <a class="ev-menu__l" href="/v4/media.html"><i class="v4-menu__ic"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+  <path class="hd-draw" pathLength="1" d="M4.5 10h17v12h-17z"/>
+  <path d="M4.5 10L8 7.6h17L21.5 10M25 7.6v12L21.5 22"/>
+  <path d="M11.6 13.8l4.2 2.2-4.2 2.2z"/>
+  <path d="M10.6 22l-1.4 3.4M15.4 22l1.4 3.4M8.2 25.4h9.6"/>
+</svg></i><span>Media</span><small>TV</small></a>
+  <div class="ev-menu__foot v4-menu__foot">
+    <a class="v4-book v4-book--menu" href="/v4/book.html" data-cue="chime"><span class="v4-btn__l"><span>Book a consultation</span><span aria-hidden="true">Book a consultation</span></span><span class="v4-book__i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 24 24"><path d="M5 12h13m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="v4-book__fill" aria-hidden="true"></span></a>
+    <button class="v4-ghost v4-ghost--menu" type="button" data-find-branch><i class="v4-menu__ic"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+  <path class="hd-draw" pathLength="1" d="M14.6 25.6c-3.2-4-7-8-7-12.4a7 7 0 0 1 14 0c0 4.4-3.8 8.4-7 12.4z"/>
+  <path d="M14.6 6.2l2.2-1a7 7 0 0 1 6.8 7c0 4.4-3.8 8.4-7 12.4l-2 1"/>
+  <circle cx="14.6" cy="13.2" r="2.5"/>
+  <ellipse cx="15.6" cy="27" rx="5.2" ry="1.2" opacity=".6"/>
+</svg></i><span class="v4-btn__l"><span>Nearest clinic</span><span aria-hidden="true">Nearest clinic</span></span></button>
   </div>
 </div><main id="main">
 <section class="ev-phero ev-phero--v4">

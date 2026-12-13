@@ -37,16 +37,16 @@
     <span class="ev-nav__prog" aria-hidden="true"></span>
   </div>
 </header>
-<div class="ev-menu" role="dialog" aria-label="Menu">
-  <a class="ev-menu__l" href="{{ base }}">{{ i('home') }}Home <small>Evessé</small></a>
-  <a class="ev-menu__l" href="{{ base }}treatments.html">{{ i('dropper') }}Treatments <small>{{ TX|length }}</small></a>
-  <a class="ev-menu__l" href="{{ base }}about.html">{{ i('doctor') }}Dr Faria <small>About</small></a>
-  <a class="ev-menu__l" href="{{ base }}clinics.html">{{ i('clinic') }}Clinics <small>DHA · North</small></a>
-  <a class="ev-menu__l" href="{{ base }}celebrities.html">{{ i('star') }}Celebrities <small>Portfolio</small></a>
-  <a class="ev-menu__l" href="{{ base }}gallery.html">{{ i('camera') }}Gallery <small>Inside</small></a>
-  <a class="ev-menu__l" href="{{ base }}media.html">{{ i('tv') }}Media <small>TV</small></a>
-  <div class="ev-menu__foot">
-    <a class="ev-btn ev-btn--solid" href="{{ base }}book.html">Book</a>
-    <button class="ev-btn" type="button" data-find-branch>Nearest clinic</button>
+<div class="ev-menu v4-menu" role="dialog" aria-label="Menu">
+  <a class="ev-menu__l" href="{{ base }}"><i class="v4-menu__ic">{{ i3('home') }}</i><span>Home</span><small>Evessé</small></a>
+  <a class="ev-menu__l" href="{{ base }}treatments.html"><i class="v4-menu__ic">{{ i3('steth') }}</i><span>Treatments</span><small>{{ TX|length }}</small></a>
+  <a class="ev-menu__l" href="{{ base }}about.html"><i class="v4-menu__ic">{{ i3('doctor') }}</i><span>Dr Faria</span><small>About</small></a>
+  <a class="ev-menu__l" href="{{ base }}clinics.html"><i class="v4-menu__ic">{{ i3('clinic') }}</i><span>Clinics</span><small>DHA · North</small></a>
+  <a class="ev-menu__l" href="{{ base }}celebrities.html"><i class="v4-menu__ic">{{ i3('star') }}</i><span>Celebrities</span><small>Portfolio</small></a>
+  <a class="ev-menu__l" href="{{ base }}gallery.html"><i class="v4-menu__ic">{{ i3('camera') }}</i><span>Gallery</span><small>Inside</small></a>
+  <a class="ev-menu__l" href="{{ base }}media.html"><i class="v4-menu__ic">{{ i3('tv') }}</i><span>Media</span><small>TV</small></a>
+  <div class="ev-menu__foot v4-menu__foot">
+    <a class="v4-book v4-book--menu" href="{{ base }}book.html" data-cue="chime"><span class="v4-btn__l"><span>Book a consultation</span><span aria-hidden="true">Book a consultation</span></span><span class="v4-book__i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 24 24"><path d="M5 12h13m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="v4-book__fill" aria-hidden="true"></span></a>
+    <button class="v4-ghost v4-ghost--menu" type="button" data-find-branch><i class="v4-menu__ic">{{ i3('pin') }}</i><span class="v4-btn__l"><span>Nearest clinic</span><span aria-hidden="true">Nearest clinic</span></span></button>
   </div>
 </div>
