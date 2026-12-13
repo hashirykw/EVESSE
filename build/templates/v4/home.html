@@ -55,7 +55,8 @@
   ('Cheeks', 'Pigmentation · Acne scars · Glow', 'Diagnose the depth of the pigment or scar, then plan for brown skin from the start.', ['pigmentation', 'acne-scars', 'q-switch-laser'], 455, 385),
   ('Lips', 'Volume · Definition · Hydration', 'Balanced lips in fine droplets of hyaluronic acid — never overdone, always reversible.', ['lip-fillers', 'fillers', 'botox'], 615, 442),
   ('Jawline & chin', 'Contour · Early jowls · Double chin', 'Lift and definition without surgery, matched to the shape of your face.', ['hifu', 'thread-lift', 'endolift'], 585, 528),
-  ('Neck', 'Laxity · Neck bands · Fine lines', 'Firmer neck skin from deep ultrasound and skin boosters.', ['ultherapy', 'sofwave', 'profhilo'], 400, 690),
+  ('Neck', 'Laxity · Neck bands · Fine lines', 'Firmer neck skin from deep ultrasound and skin boosters.', ['ultherapy', 'sofwave', 'profhilo'], 395, 700),
+  ('Décolleté & shoulders', 'Sun damage · Uneven tone · Unwanted hair', 'Even tone and smooth skin, with settings chosen for Pakistani skin.', ['prx-t33', 'laser-hair-removal', 'co2-laser'], 330, 915),
 ] %}
 {% set zs = [] %}{% for n, c, dsc, tx, x, y in ZONES %}{% set nm = [] %}{% for s in tx %}{% set _ = nm.append(BY[s].name) %}{% endfor %}{% set _ = zs.append({'n': n, 'c': c, 'd': dsc, 'x': x, 'y': y, 'tx': nm, 'u': tx}) %}{% endfor %}
 {% set z0 = ZONES[0] %}
@@ -63,7 +64,7 @@
   <div class="v4-vis">
     <div class="v4-vis__media">
       <div class="v4-vis__stage">
-        <img class="v4-vis__img" src="{{ img('lib/v4-profile-bloom') }}" alt="Profile of a woman's face, neck and shoulders" width="3148" height="1228" loading="lazy">
+        <img class="v4-vis__img" src="{{ img('lib/v4-profile-plain') }}" alt="Profile of a woman's face, neck and shoulders" width="3148" height="1228" loading="lazy">
         <div class="v4-vis__skin" aria-hidden="true">
           <span class="v4-vis__glass"><img class="v4-vis__scan" src="{{ img('lib/v4-profile') }}" alt="" loading="lazy"></span>
           <span class="v4-vis__sweep"></span>
