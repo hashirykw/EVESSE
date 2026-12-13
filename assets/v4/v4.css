@@ -2163,3 +2163,41 @@ body.pg-media::before { content: none; }
 .v4-hero__cred i { width: 5px; height: 5px; border-radius: 50%; background: #bfe6d6; box-shadow: 0 0 0 3px rgba(191, 230, 214, .22); }
 .v4-hero__cred b { color: #bfe6d6; font-weight: 700; }
 @media (max-width: 700px) { .v4-hero__cred { gap: .45rem; font-size: .5rem; letter-spacing: .16em; margin: 0 0 .2rem !important; } .v4-hero__cred::before, .v4-hero__cred::after { width: 1rem; } }
+
+/* ══ TV & Talks | Gallery switch (sticky) and the cross-promo cards ══ */
+.v4x-sw { position: sticky; top: calc(var(--nav-h) + 10px); z-index: 30; display: flex; justify-content: center; padding: .4rem var(--gut); pointer-events: none; }
+.v4x-sw__in { position: relative; display: grid; grid-template-columns: 1fr 1fr; padding: 5px; border-radius: 16px; pointer-events: auto;
+  background: linear-gradient(rgba(34, 41, 39, .26), rgba(34, 41, 39, .26)), #46504d url("/assets/gen/v4-sage-paper-sm.webp") center / 560px; border: 1px solid rgba(255, 255, 255, .16); box-shadow: 0 24px 50px -24px rgba(10, 14, 13, .85), inset 0 1px 0 rgba(255, 255, 255, .1); }
+.v4x-sw__thumb { position: absolute; top: 5px; bottom: 5px; left: 5px; width: calc(50% - 5px); border-radius: 12px; background: linear-gradient(180deg, #f8faf8, #dfe6e2); box-shadow: inset 0 1px 0 #fff, inset 0 -3px 0 rgba(47, 54, 52, .16), 0 8px 18px -10px rgba(10, 14, 13, .7); transition: transform .55s cubic-bezier(.16, 1, .3, 1); }
+.v4x-sw[data-active="gallery"] .v4x-sw__thumb { transform: translateX(100%); }
+.v4x-sw__a { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; gap: .55rem; height: 46px; padding: 0 1.2rem; border-radius: 12px; text-decoration: none; white-space: nowrap;
+  font: 700 .62rem/1 "Jost", system-ui, sans-serif; letter-spacing: .18em; text-transform: uppercase; color: #f1f4f2; transition: color .4s; }
+.v4x-sw__a i { width: 26px; height: 26px; display: grid; place-items: center; } .v4x-sw__a i svg { width: 22px; height: 22px; overflow: visible; transition: transform .6s cubic-bezier(.16, 1, .3, 1); }
+.v4x-sw__a small { display: grid; place-items: center; min-width: 22px; height: 20px; padding: 0 .3rem; border-radius: 6px; background: rgba(241, 244, 242, .12); font: 700 .56rem/1 "Jost", system-ui, sans-serif; letter-spacing: 0; }
+.v4x-sw__a[aria-current="page"] { color: #2f3634; } .v4x-sw__a[aria-current="page"] small { background: #2f3634; color: #f1f4f2; }
+.v4x-sw__a:not([aria-current]):hover { color: #fff; }
+@media (hover: hover) { .v4x-sw__a:hover i svg { transform: scale(1.08) rotate(-4deg); } .v4x-sw__a:hover .hd-draw { animation: hd-draw2 .9s cubic-bezier(.16, 1, .3, 1) both; } }
+.v4x-sw.is-going .v4x-sw__thumb { transform: translateX(var(--go, 0)); }
+@media (max-width: 760px) { .v4x-sw { top: calc(var(--nav-h) + 4px); } .v4x-sw__a { height: 42px; padding: 0 .8rem; font-size: .56rem; letter-spacing: .14em; gap: .4rem; } }
+.v4x-promo__card { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: center; gap: clamp(1.2rem, 3vw, 2.6rem); padding: 10px; border-radius: 26px; text-decoration: none; color: #f1f4f2;
+  background: radial-gradient(90% 120% at 100% 0%, rgba(191, 230, 214, .16), transparent 55%), linear-gradient(160deg, rgba(86, 98, 93, .58), rgba(38, 45, 43, .72)); border: 1px solid rgba(241, 244, 242, .24); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), 0 40px 70px -40px rgba(10, 14, 13, .9); transition: transform .6s cubic-bezier(.16, 1, .3, 1), border-color .4s; }
+.v4x-promo__card:hover { transform: translateY(-4px); border-color: rgba(191, 230, 214, .5); }
+.v4x-promo__art { position: relative; display: block; height: clamp(240px, 26vw, 340px); }
+.v4x-promo__art img { position: absolute; object-fit: cover; border-radius: 14px; border: 6px solid rgba(70, 80, 76, .95); box-shadow: 0 0 0 1px rgba(241, 244, 242, .25), 0 24px 40px -20px rgba(10, 14, 13, .85); transition: transform .8s cubic-bezier(.16, 1, .3, 1); }
+.v4x-promo__art img:nth-child(1) { left: 2%; top: 12%; width: 38%; height: 70%; transform: rotate(-5deg); }
+.v4x-promo__art img:nth-child(2) { left: 30%; top: 0; width: 40%; height: 96%; z-index: 2; }
+.v4x-promo__art img:nth-child(3) { right: 2%; top: 16%; width: 36%; height: 68%; transform: rotate(5deg); }
+.v4x-promo__card:hover .v4x-promo__art img:nth-child(1) { transform: rotate(-8deg) translate(-6px, -2px); } .v4x-promo__card:hover .v4x-promo__art img:nth-child(3) { transform: rotate(8deg) translate(6px, 2px); }
+.v4x-promo__b { display: grid; gap: .8rem; justify-items: start; padding: 1rem 1.4rem 1rem 0; }
+.v4x-promo__k { display: inline-flex; align-items: center; gap: .5rem; font: 700 .56rem/1 "Jost", system-ui, sans-serif; letter-spacing: .22em; text-transform: uppercase; color: rgba(241, 244, 242, .65); }
+.v4x-promo__k i { width: 6px; height: 6px; border-radius: 50%; background: #bfe6d6; box-shadow: 0 0 0 3px rgba(191, 230, 214, .22); }
+.v4x-promo__k i.is-live { background: #ff4d4d; box-shadow: 0 0 0 3px rgba(255, 77, 77, .25); animation: v4m-pulse 1.6s ease-in-out infinite; }
+.v4x-promo__p { font: 500 .98rem/1.6 "Jost", system-ui, sans-serif; color: rgba(241, 244, 242, .84); max-width: 32em; }
+.v4x-promo__go { display: inline-flex; align-items: center; gap: .55rem; height: 50px; padding: 0 .7rem 0 .45rem; border-radius: 13px; color: #2f3634; background: linear-gradient(180deg, #f8faf8, #dfe6e2); box-shadow: inset 0 1px 0 #fff, inset 0 -3px 0 rgba(47, 54, 52, .16); }
+.v4x-promo__go > i { width: 36px; height: 36px; display: grid; place-items: center; } .v4x-promo__go > i svg { width: 28px; height: 28px; overflow: visible; transition: transform .6s cubic-bezier(.16, 1, .3, 1); }
+.v4x-promo__go em { font: 700 .62rem/1 "Jost", system-ui, sans-serif; font-style: normal; letter-spacing: .16em; text-transform: uppercase; }
+.v4x-promo__go > svg { width: 18px; height: 18px; transition: transform .4s; }
+.v4x-promo__card:hover .v4x-promo__go > svg { transform: translateX(4px); }
+@media (hover: hover) { .v4x-promo__card:hover .v4x-promo__go > i svg { transform: scale(1.08) rotate(-4deg); } .v4x-promo__card:hover .v4x-promo__go .hd-draw { animation: hd-draw2 .9s cubic-bezier(.16, 1, .3, 1) both; } }
+@media (max-width: 860px) { .v4x-promo__card { grid-template-columns: minmax(0, 1fr); padding: 8px; border-radius: 22px; } .v4x-promo__art { height: 230px; } .v4x-promo__b { padding: .3rem .7rem 1rem; } }
+#appearances, #walk { scroll-margin-top: calc(var(--nav-h) + 80px); }

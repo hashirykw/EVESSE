@@ -2,6 +2,7 @@
 {% from 'partials/icons.html' import i %}
 {% from 'partials/icons3d.html' import i3 %}
 {% from 'v4/_tx.html' import arrow %}
+{% from 'v4/_switch.html' import switch, promo %}
 {% block main %}
 {# which group each appearance belongs to, and its icon #}
 {% set KIND = {'ARY Digital': ('tv', 'TV'), 'AAJ News': ('tv', 'TV'), 'Samaa TV': ('tv', 'TV'), 'Nadir Ali Podcast': ('pod', 'Podcast'), 'Candid Convos with Dr. Fahad': ('pod', 'Podcast'),
@@ -35,6 +36,8 @@
     </div>
   </div>
 </section>
+
+{{ switch('media', base) }}
 
 {# featured: the national-TV appearance, large #}
 {% set f = C.MEDIA[0] %}
@@ -110,6 +113,8 @@
     </div>
   </div>
 </section>
+
+{{ promo('gallery', base) }}
 
 {# closing card #}
 <section class="v4s v4g-end" aria-labelledby="end-h">

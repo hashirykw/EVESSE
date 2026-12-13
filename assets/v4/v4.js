@@ -284,6 +284,13 @@ d.addEventListener('toggle', e => { const dt = e.target; if (!(dt instanceof HTM
   d.addEventListener('keydown', e => { if (m.hidden) return; if (e.key === 'Escape') close(); else if (e.key === 'ArrowRight') step(1); else if (e.key === 'ArrowLeft') step(-1); });
 })();
 
+/* TV & Talks | Gallery switch: the thumb slides across before the other page opens */
+(function sw() {
+  const n = $('.v4x-sw'); if (!n) return;
+  $$('.v4x-sw__a', n).forEach(a => a.addEventListener('click', e => { if (a.hasAttribute('aria-current')) { e.preventDefault(); const h = a.getAttribute('href').split('#')[1], t = h && $('#' + h); t && (window.__lenis ? __lenis.scrollTo(t, { offset: -140 }) : t.scrollIntoView({ behavior: 'smooth' })); return; }
+    if (e.metaKey || e.ctrlKey || RM) return; e.preventDefault(); n.dataset.active = n.dataset.active === 'media' ? 'gallery' : 'media'; snd('tap'); setTimeout(() => { location.href = a.href; }, 320); }));
+})();
+
 /* gallery page: 3D walk-through — slim panels angle towards the open photo in the middle */
 (function walk() {
   const st = $('.v4g-walk__stage'); if (!st) return; const ps = $$('.v4g-walk__p', st), num = $('[data-walk-n]'); let at = 0, timer = 0, hovering = false;

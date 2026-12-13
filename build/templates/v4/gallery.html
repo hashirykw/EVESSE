@@ -4,6 +4,7 @@
 {% from 'partials/icons3d.html' import i3 %}
 {% set uniq = [] %}{% for lab, key, items in C.GALLERY %}{% for p, c in items %}{% if p not in uniq %}{% set _ = uniq.append(p) %}{% endif %}{% endfor %}{% endfor %}{% set total = namespace(n=uniq|length) %}
 {% set ARROW %}<i class="v4-mbook__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i>{% endset %}
+{% from 'v4/_switch.html' import switch, promo %}
 {% block main %}
 {# page hero: heading, two keys and glass stats on the left; a framed photo collage on the right #}
 <section class="v4s v4g-hero" aria-labelledby="g-h">
@@ -30,6 +31,8 @@
     </div>
   </div>
 </section>
+
+{{ switch('gallery', base) }}
 
 {# 3D walk-through: slim panels angled on both sides, the chosen photo opens flat in the middle #}
 {% set WALK = [] %}{% set seen = [] %}{% for lab, key, items in C.GALLERY %}{% for p, c in items %}{% if p not in seen %}{% set _ = seen.append(p) %}{% set _ = WALK.append((p, lab, c)) %}{% endif %}{% endfor %}{% endfor %}
@@ -58,6 +61,8 @@
 
 {# the two campuses, same cards and photo popup as the home page #}
 {% include 'v4/_clinics.html' %}
+
+{{ promo('media', base) }}
 
 {# closing call to action #}
 <section class="v4s v4g-end" aria-labelledby="end-h">
