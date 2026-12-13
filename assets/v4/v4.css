@@ -368,7 +368,7 @@ html { scrollbar-color: auto; scrollbar-width: auto; }
 
 /* larger Evessé badge on laptops: 105px, hanging from the band over the top edge of the video; the band and the frame keep their size */
 @media (min-width: 1081px) {
-  .v4-logo { --s: 105px; width: var(--s); height: var(--s); position: absolute; left: calc(50% - var(--s) / 2); top: -1px; z-index: 2; box-shadow: 0 0 0 2px rgba(201, 211, 205, .6), 0 14px 30px -10px rgba(0, 0, 0, .75);
+  .v4-logo { --s: 94.5px; width: var(--s); height: var(--s); position: absolute; left: calc(50% - var(--s) / 2); top: -1px; z-index: 2; box-shadow: 0 0 0 2px rgba(201, 211, 205, .6), 0 14px 30px -10px rgba(0, 0, 0, .75);
     transition: transform .6s var(--ease), box-shadow .6s var(--ease), width .45s var(--ease), height .45s var(--ease), left .45s var(--ease), top .45s var(--ease); }
   .ev-nav__bar { overflow: visible; }
   .ev-nav__bar > nav { grid-column: 1; } .ev-nav__act { grid-column: 3; }
