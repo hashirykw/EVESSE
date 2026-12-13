@@ -433,40 +433,67 @@ $$('[data-campus-open]').forEach(f => f.addEventListener('click', () => { const 
   });
 })();
 
-/* reviews spotlight: one review at a time — words write in, photo crossfades, auto-advances (paused on hover,
-   when off screen or when the tab is hidden), arrows, reviewer tiles, swipe and arrow keys */
-(function reviews() {
-  const st = $('[data-rv-stage]'); if (!st) return;
-  const sec = st.closest('.v4rv'), slides = $$('.v4rv-slide', st), pics = $$('.v4rv-pic', st), faces = $$('.v4rv-face', sec), n = slides.length;
-  const bar = $('.v4rv-bar', st), DUR = 7000;
-  let at = 0, timer = 0, vis = false, hover = false;
+
+/* reviews deck: the top card is read; drag it (or press next) and it flies off to the back, the rest step forward.
+   Prev pulls the last card back in from the left. Auto-advances, pausing on hover, off screen or in a hidden tab. */
+(function deck() {
+  const dk = $('[data-dk-deck]'); if (!dk) return;
+  const sec = dk.closest('.v4dk'), cards = $$('.v4dk-c', dk), n = cards.length, inn = c => c.firstElementChild;
+  const cnt = $('.v4dk-cnt b', sec), nxt = $('.v4dk-next b', sec), bar = $('.v4dk-bar', sec), DUR = 6500, RZ = [0, 3.6, -4.2, 2.4], PX = [0, 22, -24, 12];
+  const names = cards.map(c => $('footer b', c).textContent);
+  let at = 0, timer = 0, vis = false, hold = false, busy = false;
   bar.style.setProperty('--dur', DUR + 'ms');
-  slides.forEach(s => {
-    const p = $('p', s), tw = d.createTreeWalker(p, NodeFilter.SHOW_TEXT), nodes = []; let i = 0;
+  cards.forEach(c => {
+    const p = $('p', c), tw = d.createTreeWalker(p, NodeFilter.SHOW_TEXT), nodes = []; let i = 0;
     while (tw.nextNode()) nodes.push(tw.currentNode);
-    nodes.forEach(n => { const f = d.createDocumentFragment(); n.nodeValue.split(/(\s+)/).forEach(w => { if (!w) return; if (/^\s+$/.test(w)) { f.appendChild(d.createTextNode(w)); return; } const sp = d.createElement('span'); sp.className = 'mw'; sp.textContent = w; sp.style.setProperty('--wd', Math.min(i++ * 26, 900) + 'ms'); f.appendChild(sp); }); n.parentNode.replaceChild(f, n); });
+    nodes.forEach(t => { const f = d.createDocumentFragment(); t.nodeValue.split(/(\s+)/).forEach(w => { if (!w) return; if (/^\s+$/.test(w)) { f.appendChild(d.createTextNode(w)); return; } const s = d.createElement('span'); s.className = 'mw'; s.textContent = w; s.style.setProperty('--wd', Math.min(i++ * 24, 850) + 'ms'); f.appendChild(s); }); t.parentNode.replaceChild(f, t); });
   });
-  const names = faces.map(f => f.title.split(' — ')[0]), nxt = $('.v4rv-next b', st);
-  const run = () => { clearTimeout(timer); bar.classList.remove('is-run'); if (RM || !vis) return; void bar.offsetWidth; bar.classList.add('is-run'); if (!hover) timer = setTimeout(() => go(at + 1), DUR); };
-  function go(i, write = true) {
-    at = (i + n) % n;
-    slides.forEach((s, k) => { const on = k === at; s.classList.toggle('is-on', on); s.setAttribute('aria-hidden', on ? 'false' : 'true'); if (on && write) { s.classList.remove('is-w'); void s.offsetWidth; s.classList.add('is-w'); } });
-    pics.forEach((p, k) => p.classList.toggle('is-on', k === at));
-    faces.forEach((f, k) => { f.classList.toggle('is-on', k === at); f.setAttribute('aria-selected', k === at); });
-    const fa = faces[at]; if (fa && fa.parentNode.scrollWidth > fa.parentNode.clientWidth) fa.parentNode.scrollTo({ left: fa.offsetLeft - fa.parentNode.clientWidth / 2 + fa.offsetWidth / 2, behavior: 'smooth' });
-    if (nxt) nxt.textContent = names[(at + 1) % n];
-    run();
+  const lay = () => cards.forEach((c, k) => {
+    const p = (k - at + n) % n;
+    c.style.setProperty('--p', Math.min(p, 4)); c.style.setProperty('--rz', (RZ[p] || 0) + 'deg'); c.style.setProperty('--px', (innerWidth < 600 ? .55 : 1) * (PX[p] || 0) + 'px'); c.style.zIndex = n - p;
+    c.classList.toggle('is-top', p === 0); c.classList.toggle('is-far', p > 3); c.setAttribute('aria-hidden', p ? 'true' : 'false');
+  });
+  const write = c => { c.classList.remove('is-w'); void c.offsetWidth; c.classList.add('is-w'); };
+  const run = () => { clearTimeout(timer); bar.classList.remove('is-run'); if (RM || !vis) return; void bar.offsetWidth; bar.classList.add('is-run'); if (!hold) timer = setTimeout(() => next(1), DUR); };
+  const ui = () => { cnt.textContent = String(at + 1).padStart(2, '0'); nxt.textContent = names[(at + 1) % n]; run(); };
+  const done = (c, cls) => { const el = inn(c); let ok = false; const fin = () => { if (ok) return; ok = true; c.classList.add('no-tr'); c.classList.remove(cls, 'is-snap'); el.style.translate = el.style.rotate = ''; void c.offsetWidth; c.classList.remove('no-tr'); busy = false; }; el.addEventListener('animationend', fin, { once: true }); setTimeout(fin, 950); };
+  function next(dir = 1) {
+    if (busy) return; busy = true;
+    const top = cards[at];
+    top.style.setProperty('--dir', dir < 0 ? -1 : 1);
+    if (RM) { at = (at + 1) % n; lay(); busy = false; ui(); return; }
+    top.classList.add('is-out'); done(top, 'is-out');
+    at = (at + 1) % n; lay(); write(cards[at]); ui();
   }
-  $$('[data-rv]', st).forEach(b => b.addEventListener('click', () => go(at + +b.dataset.rv)));
-  faces.forEach((f, k) => f.addEventListener('click', () => go(k)));
-  st.addEventListener('mouseenter', () => { hover = true; clearTimeout(timer); });
-  st.addEventListener('mouseleave', () => { hover = false; run(); });
-  st.addEventListener('keydown', e => { if (e.key === 'ArrowRight') go(at + 1); if (e.key === 'ArrowLeft') go(at - 1); });
-  let x0 = null; st.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
-  st.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 45) go(at + (dx < 0 ? 1 : -1)); }, { passive: true });
-  const startInView = st.getBoundingClientRect().top < innerHeight;
-  let first = !startInView;
-  if (first && !RM) slides[0].classList.remove('is-w');
-  new IntersectionObserver(es => { vis = es[0].isIntersecting; if (vis && first) { first = false; go(0); } else run(); }, { threshold: .35 }).observe(st);
+  function prev() {
+    if (busy) return; busy = true;
+    at = (at - 1 + n) % n; const c = cards[at];
+    c.classList.add('no-tr'); lay(); void c.offsetWidth; c.classList.remove('no-tr');
+    if (RM) { busy = false; ui(); return; }
+    c.classList.add('is-in'); done(c, 'is-in'); write(c); ui();
+  }
+  $$('[data-dk]', sec).forEach(b => b.addEventListener('click', () => +b.dataset.dk > 0 ? next(1) : prev()));
+  dk.addEventListener('keydown', e => { if (e.key === 'ArrowRight') next(1); if (e.key === 'ArrowLeft') prev(); });
+  const setHold = h => { hold = h; sec.classList.toggle('is-hold', h); if (h) clearTimeout(timer); else run(); };
+  dk.addEventListener('mouseenter', () => setHold(true)); dk.addEventListener('mouseleave', () => setHold(false));
+  /* drag the top card */
+  let x0 = null, y0 = 0, dx = 0, drag = false, pid = 0;
+  dk.addEventListener('pointerdown', e => { const c = cards[at]; if (busy || !c.contains(e.target) || e.target.closest('a')) return; x0 = e.clientX; y0 = e.clientY; dx = 0; drag = false; pid = e.pointerId; });
+  dk.addEventListener('pointermove', e => {
+    if (x0 === null || e.pointerId !== pid) return; dx = e.clientX - x0;
+    if (!drag) { if (Math.abs(dx) < 8) return; if (Math.abs(e.clientY - y0) > Math.abs(dx)) { x0 = null; return; } drag = true; dk.setPointerCapture(pid); clearTimeout(timer); }
+    const el = inn(cards[at]); el.style.translate = dx + 'px ' + (-Math.abs(dx) * .06) + 'px'; el.style.rotate = (dx * .05) + 'deg';
+  });
+  const up = () => {
+    if (x0 === null) return; x0 = null; if (!drag) return; drag = false;
+    if (Math.abs(dx) > 90) next(dx < 0 ? -1 : 1);
+    else { const c = cards[at], el = inn(c); c.classList.add('is-snap'); el.style.translate = el.style.rotate = ''; setTimeout(() => c.classList.remove('is-snap'), 520); run(); }
+  };
+  dk.addEventListener('pointerup', up); dk.addEventListener('pointercancel', up);
+  /* start */
+  lay(); cards[0].classList.add('is-w');
+  const startInView = dk.getBoundingClientRect().top < innerHeight; let first = !startInView && !RM;
+  if (first) cards[0].classList.remove('is-w');
+  new IntersectionObserver(es => { vis = es[0].isIntersecting; if (vis && first) { first = false; write(cards[at]); } run(); }, { threshold: .3 }).observe(dk);
   d.addEventListener('visibilitychange', () => { if (d.hidden) clearTimeout(timer); else run(); });
 })();
