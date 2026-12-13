@@ -1,4 +1,5 @@
 {% from 'partials/icons.html' import i %}
+{% from 'partials/icons3d.html' import i3 %}
 {# compact footer: brand, links and both clinics in one band; socials in their own brand colours; Nexlyr credit on the base line #}
 <footer class="ev-foot v4-foot v4-ft">
   <div class="wrap">
@@ -35,3 +36,4 @@
     <button class="v4-ck__btn v4-ck__btn--ok" type="button" data-ck="all" data-cue="chime">Accept all</button>
   </div>
 </aside>
+<div id="v4-icset" hidden aria-hidden="true">{% for k in ['c-skin','c-concerns','c-injectables','c-lift','c-hair','c-body','c-wellness','c-surgical','star','calendar','pin','clinic','chat','doctor','phone','wa'] %}<span data-k="{{ k }}">{{ i3(k) }}</span>{% endfor %}</div>

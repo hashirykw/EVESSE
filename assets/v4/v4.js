@@ -187,6 +187,17 @@ $$('[data-scroll-to]').forEach(a => a.addEventListener('click', e => { const t =
 $$('.v4s-faq').forEach(f => f.addEventListener('click', e => { const b = e.target.closest('.ev-acc > button'); if (!b) return; const me = b.parentNode;
   $$('.ev-acc.is-open', f).forEach(a => { if (a === me) return; a.classList.remove('is-open'); $('button', a).setAttribute('aria-expanded', 'false'); $('.ev-acc__p', a).style.maxHeight = '0px'; }); }));
 
+/* concierge chat: answer options become menu rows (icon tile, label, arrow), like the Treatments dropdown */
+(function chatRows() {
+  const foot = $('.ev-chat__foot'), set = $('#v4-icset'); if (!foot || !set) return;
+  const IC = { 'skin & glow': 'c-skin', 'acne & scars': 'c-concerns', 'pigmentation': 'c-wellness', 'lines & lifting': 'c-lift', 'hair': 'c-hair', 'body & weight': 'c-body', 'bridal': 'star', 'not sure yet': 'doctor',
+    'first time': 'star', 'tried before': 'c-concerns', 'dha phase 6': 'pin', 'north nazimabad': 'pin', 'either is fine': 'clinic', 'this week': 'calendar', 'next week': 'calendar', 'this month': 'calendar', 'just exploring': 'chat', 'skip': 'chat' };
+  const ic = k => { const n = set.querySelector('[data-k="' + (IC[k] || 'c-skin') + '"]'); return n ? n.innerHTML : ''; };
+  const deco = () => $$('.ev-chip:not(.is-row)', foot).forEach(b => { if (b.classList.contains('ev-chat__skip')) return; const t = b.textContent.trim(); b.classList.add('is-row');
+    b.innerHTML = '<i class="v4-menu__ic">' + ic(t.toLowerCase()) + '</i><span>' + t + '</span><svg class="v4-row__go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'; });
+  new MutationObserver(deco).observe(foot, { childList: true, subtree: true });
+})();
+
 /* her journey: the path fills and the steps light up as you scroll */
 (function journey() {
   const ol = $('.v4s-jr__line'); if (!ol) return; const lis = $$('li', ol); let on = false, raf = 0;
