@@ -2388,3 +2388,8 @@ body.pg-celebrities::before, body.pg-clinics::before, body.pg-about::before { co
   .v4a-glance { right: 0; }
   .v4a-path { padding-top: calc(var(--drs) * 1.35) !important; }
 }
+
+/* chat sits on the same sage paper as the rest of the site, glass edges kept */
+.ev-chat__panel { background: #4b5552 url("/assets/gen/v4-sage-paper.webp") center top / 900px auto !important; }
+.ev-chat__panel::before { background: radial-gradient(120% 60% at 0% 0%, rgba(255, 255, 255, .12), transparent 45%) !important; }
+.ev-chat__head, .ev-chat__foot, .ev-chat__ask { background-color: transparent !important; }
