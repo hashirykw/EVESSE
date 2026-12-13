@@ -24,7 +24,7 @@
 <body class="pg-{{ page }}">
 <a class="skip" href="#main">Skip to content</a>
 {% include 'v' ~ v ~ '/preloader.html' ignore missing %}
-{% include 'partials/nav.html' %}
+{% include ['v' ~ v ~ '/nav.html', 'partials/nav.html'] %}
 <main id="main">
 {% block main %}{% endblock %}
 </main>

@@ -2,50 +2,28 @@
 {% from 'pages/_m.html' import cta, fan, branches %}
 {% from 'partials/icons.html' import i %}
 {% block main %}
-{# the whole serum story: one pinned stage, scrubbed by scroll #}
-<section class="v4-story" aria-label="Skin, distilled">
-  <div class="v4-stage">
-    <div class="v4-window">
-      <video class="v4-window__vid" src="/assets/video/v4-hero-broll.mp4" poster="/assets/video/v4-hero-broll.jpg" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video>
-      <div class="v4-window__l">
-        <div class="v4-hero__txt">
-          <span class="eyebrow">Evessé by Dr. Faria · Karachi</span>
-          <h1 class="v4-h">Skin, <em>distilled.</em></h1>
-          <p class="v4-sub">Dermatologist-led. Evidence over trends.</p>
-          <div class="row"><a class="ev-btn ev-btn--solid" href="{{ base }}book.html" data-cue="plip">Book a consultation</a><button class="ev-btn ev-btn--light" type="button" data-chat>Talk to us</button></div>
-          <dl class="v4-hero__meta"><div><dt>Doctor</dt><dd>Dr Faria Khan</dd></div><div><dt>Clinics</dt><dd>DHA · North Nazimabad</dd></div><div><dt>Experience</dt><dd>11+ years</dd></div></dl>
-        </div>
+{# hero: the clinic's own footage in a clean rectangular frame, words and buttons beside it #}
+<section class="v4-hero" aria-label="Evessé by Dr. Faria">
+  <div class="v4-box">
+    <video class="v4-box__vid" src="/assets/video/v4-hero-broll.mp4" poster="/assets/video/v4-hero-broll.jpg" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video>
+    <div class="v4-box__txt">
+      <span class="v4-eyebrow">Dermatologist-led · Skin, Hair &amp; Weight-loss</span>
+      <h1 class="v4-h"><span class="v4-h__script">the art of</span><span class="v4-h__big">Good Skin</span></h1>
+      <p class="v4-sub">By Dr Faria Khan — Consultant Dermatologist &amp; American Board Certified Aesthetic Physician.</p>
+      <div class="v4-cta">
+        <a class="v4-book v4-book--lg" href="{{ base }}book.html" data-cue="plip"><span>Book a consultation</span><i class="v4-book__ar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
+        <button class="v4-ghost" type="button" data-chat>Talk to us</button>
       </div>
-      <div class="v4-window__r"><span class="v4-scrollhint" aria-hidden="true">Scroll</span>
-        <button class="v4-reel" type="button" data-video="/assets/video/dha-tour.mp4" data-video-title="Inside Evessé DHA Phase 6" aria-label="Watch the DHA Phase 6 clinic tour">
-          <video src="/assets/video/v4-dha-card.mp4" poster="/assets/video/v4-dha-card.jpg" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video>
-          <span class="v4-reel__lab"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 7.5v9l7.5-4.5z" fill="currentColor"/></svg></i><b>Inside DHA</b><small>Clinic tour · 47s</small></span>
-        </button>
-      </div>
-      <div class="v4-wipe" aria-hidden="true"></div>
+      <ul class="v4-data">
+        <li><b>11+</b><span>Years of excellence</span></li>
+        <li><b>2</b><span>Clinics in Karachi</span></li>
+        <li><b>94K+</b><span>Follow Dr Faria</span></li>
+      </ul>
     </div>
-    <div class="v4-plinth v4-plinth--hero" aria-hidden="true"><i></i></div>
-    <div class="v4-bottle" aria-hidden="true"><img src="{{ img('gen/s1-serum-plinth') }}" alt="" fetchpriority="high"></div>
-    <div class="v4-splash" aria-hidden="true"><img src="{{ img('gen/s2-splash') }}" alt=""></div>
-    <ul class="v4-orbit" aria-hidden="true">{% for w in ['Deep hydration','Even tone','Firmer skin','Calmer skin','Natural results'] %}<li style="--k:{{ loop.index0 }}">{{ w }}</li>{% endfor %}</ul>
-    <div class="v4-dive">
-      <canvas class="v4-dive__gl" data-src="{{ img('gen/s3-drop-macro') }}"></canvas>
-      <img class="v4-dive__still" src="{{ img('gen/s3-drop-macro') }}" alt="">
-      <div class="v4-actives">
-        {% for name, line, links in [('Hyaluronic acid','Water-binding hydration from within.',[('profhilo','Profhilo'),('hydrafacial','HydraFacial')]),('Polynucleotides','Purified DNA fragments that switch on repair.',[('polynucleotides','Polynucleotides')]),('TCA + kojic acid','The glow of a peel, without the peeling.',[('prx-t33','PRX-T33')]),('Exosomes','Cell-to-cell messengers for skin and scalp.',[('exosomes','Exosome Therapy')]),('Platelet-rich plasma','Your own growth factors, concentrated.',[('dark-circles','Dark Circles'),('acne-scars','Acne Scars')])] %}
-        <article class="v4-active" style="--k:{{ loop.index0 }}">
-          <span>0{{ loop.index }} / 05 · Inside the drop</span>
-          <h2>{{ name }}</h2><p>{{ line }}</p>
-          <p class="v4-active__links">{% for s, n in links %}<a href="{{ base }}treatments/{{ s }}.html">{{ n }}</a>{% endfor %}</p>
-        </article>
-        {% endfor %}
-      </div>
-    </div>
-    <div class="v4-return">
-      <p class="eyebrow">The last drop</p>
-      <h2>Begin with a consultation.</h2>
-      <div class="row"><a class="ev-btn ev-btn--solid" href="{{ base }}book.html">Book a consultation</a><button class="ev-btn ev-btn--light" type="button" data-find-branch>{{ i('pin') }} Nearest clinic</button></div>
-    </div>
+    <button class="v4-reel" type="button" data-video="/assets/video/dha-tour.mp4" data-video-title="Inside Evessé DHA Phase 6" aria-label="Watch the DHA Phase 6 clinic tour">
+      <video src="/assets/video/v4-dha-card.mp4" poster="/assets/video/v4-dha-card.jpg" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video>
+      <span class="v4-reel__lab"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 7.5v9l7.5-4.5z" fill="currentColor"/></svg></i><b>Inside DHA</b><small>Clinic tour · 47s</small></span>
+    </button>
   </div>
 </section>
 
