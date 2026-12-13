@@ -642,17 +642,18 @@ html { scrollbar-color: auto; scrollbar-width: auto; }
 .v4-vision { --hd: "Bodoni Moda", "Playfair Display", Georgia, serif; --hx: "Saint Delafield", "Allura", cursive; --skin: polygon(30.60% 9.53%, 29.69% 9.14%, 28.71% 10.22%, 28.71% 11.39%, 28.32% 11.69%, 28.32% 12.67%, 27.99% 12.77%, 27.99% 14.54%, 27.60% 15.03%, 26.63% 19.74%, 26.30% 22.89%, 25.13% 24.56%, 25.07% 26.33%, 23.44% 30.26%, 23.89% 34.87%, 24.41% 34.97%, 24.48% 38.41%, 23.50% 41.55%, 22.01% 41.65%, 21.94% 40.96%, 21.48% 40.77%, 21.48% 40.08%, 21.03% 39.78%, 18.36% 39.59%, 18.03% 39.00%, 15.76% 39.00%, 15.10% 38.51%, 13.61% 39.98%, 13.41% 41.06%, 14.06% 42.73%, 16.08% 45.97%, 17.97% 47.84%, 18.23% 50.39%, 18.75% 50.79%, 19.47% 54.52%, 19.14% 59.04%, 18.75% 59.14%, 18.23% 61.59%, 17.77% 61.79%, 16.99% 63.75%, 16.28% 70.24%, 14.91% 72.99%, 9.31% 80.65%, 6.51% 86.25%, 6.45% 87.23%, 6.12% 87.33%, 5.99% 88.41%, 5.60% 88.80%, 4.43% 92.53%, 3.78% 95.58%, 3.78% 98.92%, 3.45% 99.02%, 3.45% 99.90%, 47.20% 99.90%, 45.12% 92.34%, 43.68% 88.80%, 42.38% 86.84%, 40.30% 84.97%, 37.83% 83.50%, 31.71% 81.83%, 30.99% 81.04%, 30.53% 79.17%, 30.66% 69.94%, 31.32% 66.21%, 33.14% 59.53%, 34.24% 57.56%, 35.29% 56.68%, 41.28% 55.11%, 42.32% 54.13%, 42.90% 52.65%, 42.97% 51.47%, 42.12% 48.72%, 42.12% 46.37%, 42.51% 44.50%, 42.12% 43.61%, 42.06% 40.47%, 41.41% 39.19%, 41.41% 36.74%, 42.58% 35.17%, 43.03% 33.69%, 42.32% 31.93%, 40.69% 30.45%, 38.61% 27.70%, 38.09% 26.23%, 38.02% 24.26%, 37.43% 23.97%, 37.43% 20.92%, 35.09% 14.93%, 32.75% 11.49%);
   padding: 0; background: #7d8a82; color: #f6f4ee; }
 .v4-vis { --mx: 0px; --my: 0px; --lr: 90px; position: relative; height: max(100svh, 600px); overflow: hidden; isolation: isolate; }
-.v4-vis__media { position: absolute; inset: 0; overflow: hidden; container-type: size; touch-action: pan-y; }
-.v4-vis__stage { position: absolute; top: 0; left: calc(-100cqh * .114007); width: max(calc(100cqw + 100cqh * .114007), calc(100cqh * 2.56352)); aspect-ratio: 3148 / 1228; }
+.v4-vis__media { --f: 1.12; position: absolute; inset: 0; overflow: hidden; container-type: size; touch-action: pan-y; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; } /* --f: the portrait is 12% taller than the panel, so a little of the shoulders crops at the bottom */
+.v4-vis__stage { position: absolute; top: 0; left: calc(-100cqh * var(--f) * .114007); width: max(calc(100cqw + 100cqh * var(--f) * .114007), calc(100cqh * var(--f) * 2.56352)); aspect-ratio: 3148 / 1228; }
 /* fit to height: head to shoulders always on screen, with clear air above her head. The photo's backdrop is extended 210 px above, 140 px on the left and mirrored out on the right;
    laptops (3:2 and wider) show the left strip, which moves her to the right; tablets and phones hide it */
 @media (min-width: 901px) and (min-aspect-ratio: 3 / 2) { .v4-vis__stage { left: 0; } }
 .v4-vis__img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .v4-vis__skin { position: absolute; left: 4.4473%; top: 17.101%; height: 82.899%; width: 48.7929%; clip-path: var(--skin); pointer-events: none; } /* the original 1536 px of the photo */
-.v4-vis__scan { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: .72; mix-blend-mode: luminosity;
-  filter: grayscale(.6) contrast(1.25) brightness(.96) sepia(.3) hue-rotate(115deg) saturate(1.4);
-  -webkit-mask-image: radial-gradient(circle var(--lr) at var(--mx) var(--my), #000 0 62%, transparent 100%); mask-image: radial-gradient(circle var(--lr) at var(--mx) var(--my), #000 0 62%, transparent 100%); }
-.v4-vis__lens { position: absolute; left: var(--mx); top: var(--my); width: calc(var(--lr) * 2); height: calc(var(--lr) * 2); transform: translate(-50%, -50%); border-radius: 50%;
+.v4-vis__glass { position: absolute; left: 0; top: 0; width: calc(var(--lr) * 2); height: calc(var(--lr) * 2); border-radius: 50%; overflow: hidden; will-change: transform;
+  -webkit-mask-image: radial-gradient(circle closest-side, #000 62%, transparent 100%); mask-image: radial-gradient(circle closest-side, #000 62%, transparent 100%); }
+.v4-vis__scan { position: absolute; left: 0; top: 0; max-width: none; display: block; opacity: .72; mix-blend-mode: luminosity; will-change: transform;
+  filter: grayscale(.6) contrast(1.25) brightness(.96) sepia(.3) hue-rotate(115deg) saturate(1.4); }
+.v4-vis__lens { position: absolute; left: 0; top: 0; width: calc(var(--lr) * 2); height: calc(var(--lr) * 2); will-change: transform; border-radius: 50%;
   border: 1px solid rgba(220, 245, 236, .6); box-shadow: inset 0 0 40px rgba(180, 235, 215, .2);
   background: radial-gradient(circle, transparent 0 60%, rgba(180, 235, 215, .1) 100%), repeating-linear-gradient(0deg, rgba(220, 245, 236, .08) 0 1px, transparent 1px 7px); }
 .v4-vis__lens i { position: absolute; inset: 0; }
@@ -725,14 +726,15 @@ html { scrollbar-color: auto; scrollbar-width: auto; }
 .v4-vis__mark { flex: none; display: block; margin-top: 1rem; pointer-events: none; font: 500 clamp(3rem, 6.6vw, 7rem)/.8 var(--hd); letter-spacing: .02em; text-transform: uppercase;
   color: rgba(246, 244, 238, .1); -webkit-text-stroke: 1px rgba(246, 244, 238, .42); white-space: nowrap; }
 
+.v4-vis.is-drag .v4-vis__lens { border-color: rgba(240, 255, 250, .95); box-shadow: 0 0 0 4px rgba(220, 245, 236, .16), inset 0 0 40px rgba(180, 235, 215, .25); }
 @media (prefers-reduced-motion: reduce) { .v4-vis__sweep, .v4-vis__lens::after, .v4-vis__wire .ring, .v4-zone__live i { animation: none; } }
 @media (max-height: 700px) and (min-width: 901px) { .v4-zone__d { display: none; } .v4-vis__mark { font-size: clamp(2.6rem, 5vw, 5rem); } }
 
 /* phones and small tablets: the face in a tall frame on top (full face, backdrop cropped away), the study card beneath */
 @media (max-width: 900px) {
   .v4-vis { height: auto; overflow: visible; }
-  .v4-vis__media { position: relative; inset: auto; aspect-ratio: 760 / 1228; max-height: 82svh; width: 100%; }
-  .v4-vis__stage { width: calc(100cqh * 2.56352); }
+  .v4-vis__media { position: relative; inset: auto; aspect-ratio: 760 / 1096; max-height: 82svh; width: 100%; }
+  .v4-vis__stage { width: calc(100cqh * var(--f) * 2.56352); }
   .v4-vis__wire { display: none; }
   .v4-zone__xy { display: none; }
   .v4-vis__bar { top: calc(var(--nav-h) + .9rem); font-size: .52rem; } .v4-vis__bar span i:not(:first-child) { display: none; }
