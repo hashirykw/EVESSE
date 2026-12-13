@@ -2155,3 +2155,11 @@ body.pg-media::before { content: none; }
 .v4m-m__strip { grid-template-rows: auto minmax(0, 1fr); height: 132px; }
 .v4m-m__more { grid-column: 1 / -1; font: 700 .52rem/1 "Jost", system-ui, sans-serif; letter-spacing: .2em; text-transform: uppercase; color: rgba(241, 244, 242, .6); }
 @media (max-width: 860px) { .v4m-m__strip { height: 92px; } }
+/* hero credential: a quiet line between the heading and the button, rules either side — no box */
+.v4-hero__cred { display: flex; align-items: center; justify-content: center; gap: .7rem; margin: .1rem 0 .35rem !important; padding: 0; border: 0; border-radius: 0; background: none;
+  font: 700 .62rem/1.2 "Jost", system-ui, sans-serif; letter-spacing: .24em; text-transform: uppercase; color: rgba(246, 244, 238, .9); text-shadow: 0 1px 10px rgba(20, 26, 24, .55); }
+.v4-hero__cred::before, .v4-hero__cred::after { content: ""; width: clamp(1.4rem, 4vw, 3.2rem); height: 1px; background: linear-gradient(90deg, transparent, rgba(246, 244, 238, .7)); }
+.v4-hero__cred::after { background: linear-gradient(90deg, rgba(246, 244, 238, .7), transparent); }
+.v4-hero__cred i { width: 5px; height: 5px; border-radius: 50%; background: #bfe6d6; box-shadow: 0 0 0 3px rgba(191, 230, 214, .22); }
+.v4-hero__cred b { color: #bfe6d6; font-weight: 700; }
+@media (max-width: 700px) { .v4-hero__cred { gap: .45rem; font-size: .5rem; letter-spacing: .16em; margin: 0 0 .2rem !important; } .v4-hero__cred::before, .v4-hero__cred::after { width: 1rem; } }
