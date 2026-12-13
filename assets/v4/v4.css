@@ -22,7 +22,7 @@
   --card-bg: linear-gradient(160deg, rgba(42, 18, 11, .9), rgba(28, 12, 8, .9)); --card-line: rgba(243, 230, 211, .1); --card-shadow: 0 30px 60px -30px rgba(0,0,0,.8), 0 0 40px -20px rgba(217, 138, 58, .4);
   --frame-bg: #2a120b; --frame-shadow: 0 30px 50px -20px rgba(0,0,0,.8); --frame-pad: 8px;
   --foot-line: rgba(243, 230, 211, .14);
-  --sb-track: #140a07; --sb-thumb: #5b2f1a; --sb-thumb-hi: var(--amber);
+  --sb-track: #4b5552; --sb-thumb: #8e9a95; --sb-thumb-hi: #c9d3cd;
   --sel: var(--amber); --sel-ink: var(--scene); --focus: var(--amber);
   --hollow-c: rgba(243, 230, 211, .55); --hollow-fill: var(--amber); --hollow-w: 1px;
   --map-filter: grayscale(.6) sepia(.5) brightness(.75) contrast(1.05);
@@ -356,3 +356,11 @@ h1 em, h2 em, h3 em, .acc-word { font-style: normal; font-weight: 200; color: va
 .v4-dd__list .v4-dd__all:hover { background: transparent; color: #fff; }
 .v4-dd__card { border-radius: 14px; box-shadow: 0 0 0 1px rgba(255, 255, 255, .14); }
 .v4-dd__list a span { white-space: nowrap; }
+
+/* scrollbar: sunk into the sage paper of the top band — textured track, soft pale-sage thumb */
+html { scrollbar-color: auto; scrollbar-width: auto; }
+@supports (-moz-appearance: none) { html { scrollbar-color: #8e9a95 #4b5552; scrollbar-width: thin; } }
+::-webkit-scrollbar { width: 12px; }
+::-webkit-scrollbar-track { background: #4b5552 url("/assets/gen/v4-sage-paper-sm.webp") center top / 600px; }
+::-webkit-scrollbar-thumb { background: rgba(214, 223, 218, .42); background-clip: padding-box; border: 3px solid transparent; border-radius: 12px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(233, 238, 235, .7); background-clip: padding-box; }
