@@ -68,8 +68,8 @@ $$('[data-scroll-to]').forEach(a => a.addEventListener('click', e => { const t =
     const [px, py] = nearest(x, y), z = Z[zoneAt(px, py)], dx = z.x - px, dy = z.y - py, l = Math.hypot(dx, dy) || 1, s = Math.min(26, l);
     return [px + dx / l * s, py + dy / l * s]; };
 
-  let S = { w: 1, h: 1, l: 0, t: 0 }; /* stage box, relative to the panel */
-  const measure = () => { const r = stage.getBoundingClientRect(), p = v.getBoundingClientRect(); S = { w: r.width, h: r.height, l: r.left - p.left, t: r.top - p.top }; v.style.setProperty('--lr', Math.round(S.w * .062) + 'px'); };
+  let S = { k: 1, l: 0, t: 0 }; /* photo-pixel scale and stage offset, relative to the panel */
+  const measure = () => { const r = stage.getBoundingClientRect(), p = v.getBoundingClientRect(); S = { k: r.height / IH, l: r.left - p.left, t: r.top - p.top }; v.style.setProperty('--lr', Math.round(S.k * IW * .062) + 'px'); };
   new ResizeObserver(measure).observe(media); measure();
 
   let zi = 0, cur = 0, mode = 'tour', until = 0, tTour = performance.now();
@@ -90,7 +90,7 @@ $$('[data-scroll-to]').forEach(a => a.addEventListener('click', e => { const t =
       const k = now / 1000, z = Z[zi]; [tx, ty] = clamp(z.x + Math.sin(k * .9) * 16, z.y + Math.cos(k * .7) * 12);
     }
     const e = RM ? 1 : (mode === 'hover' ? .2 : .06); x += (tx - x) * e; y += (ty - y) * e;
-    const sx = x / IW * S.w, sy = y / IH * S.h;
+    const sx = x * S.k, sy = y * S.k;
     v.style.setProperty('--mx', sx.toFixed(1) + 'px'); v.style.setProperty('--my', sy.toFixed(1) + 'px');
     el.xy.textContent = 'x ' + (x / IW).toFixed(2) + ' · y ' + (y / IH).toFixed(2);
     show(zoneAt(x, y));
@@ -103,7 +103,7 @@ $$('[data-scroll-to]').forEach(a => a.addEventListener('click', e => { const t =
   };
   new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !on) { on = true; measure(); raf = requestAnimationFrame(tick); } else if (!e.isIntersecting && on) { on = false; cancelAnimationFrame(raf); } })).observe(v);
 
-  const toImg = e => { const r = stage.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * IW, (e.clientY - r.top) / r.height * IH]; };
+  const toImg = e => { const r = stage.getBoundingClientRect(), k = r.height / IH; return [(e.clientX - r.left) / k, (e.clientY - r.top) / k]; };
   media.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; mode = 'hover'; [tx, ty] = clamp(...toImg(e)); });
   media.addEventListener('pointerleave', e => { if (e.pointerType !== 'mouse') return; mode = 'tour'; zi = zoneAt(x, y); tTour = performance.now(); });
   media.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') return; [tx, ty] = clamp(...toImg(e)); mode = 'pin'; until = performance.now() + 6000; });
