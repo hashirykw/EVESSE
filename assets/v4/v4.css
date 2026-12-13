@@ -2248,7 +2248,7 @@ html.has-sub-stuck .ev-nav.is-scrolled { box-shadow: none; }
   background: radial-gradient(120% 60% at 0% 0%, rgba(255, 255, 255, .22), transparent 46%), radial-gradient(80% 50% at 100% 100%, rgba(191, 230, 214, .14), transparent 60%), linear-gradient(180deg, rgba(255, 255, 255, .1), transparent 22%); }
 .ev-chat__panel::after, .v4t-m__box::after, .v4-cm__box::after, .ev-bf__box::after { content: ""; position: absolute; left: 8%; right: 8%; top: 0; height: 1px; z-index: 2; pointer-events: none;
   background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .75), transparent); }
-.ev-chat__panel { position: relative; overflow: hidden; }
+.ev-chat__panel { position: absolute; overflow: hidden; }
 /* scrims behind popups get a soft blur so the glass reads */
 .v4t-m, .v4-cm { background: rgba(24, 30, 28, .42) !important; -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
 /* glass messages and option rows inside */
@@ -2740,3 +2740,21 @@ body.pg-book::before { content: none; }
 /* never wider than the screen, even with a phone's larger text setting */
 .v4b-hero__in > *, .v4g-hero__in > *, .v4dk__head > *, .v4k-detail__grid > *, .v4s-jr > *, .v4rv__head > * { min-width: 0; }
 @media (max-width: 900px) { .v4s.v4b-hero .v4s__h .v4-h__big { font-size: min(10.4vw, 3rem) !important; } }
+
+/* ════ chat on phones: a proper sheet — dimmed page behind, grab handle, strong rim, page locked while open ════ */
+@media (max-width: 760px) {
+  .ev-chat { z-index: 90; left: 0; right: 0; bottom: 0; width: 100%; height: min(86svh, 720px); }
+  .ev-chat::before { content: ""; position: fixed; inset: 0; z-index: -1; background: rgba(12, 16, 15, .58); -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); opacity: 0; transition: opacity .35s ease; pointer-events: none; }
+  .ev-chat.is-open::before { opacity: 1; pointer-events: auto; }
+  .ev-chat__panel { inset: 0; border-radius: 26px 26px 0 0 !important; padding-top: 10px;
+    background: linear-gradient(180deg, rgba(20, 26, 24, .18), rgba(20, 26, 24, .32)), #4b5552 url("/assets/gen/v4-sage-paper.webp") center top / 900px auto !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), inset 0 0 0 1px rgba(255, 255, 255, .1), 0 -24px 60px -10px rgba(6, 9, 8, .85) !important; }
+  .ev-chat__panel::after { content: ""; position: absolute; left: 50%; top: 8px; width: 44px; height: 5px; translate: -50% 0; border-radius: 3px; background: rgba(241, 244, 242, .45); right: auto; z-index: 3; }
+  .ev-chat__head { padding: .85rem 1rem .8rem; background: linear-gradient(180deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, 0)); }
+  .ev-chat__head strong { font-size: 1.3rem; }
+  .ev-chat__head small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: .5rem; letter-spacing: .16em; }
+  .ev-chat__close { width: 42px; height: 42px; opacity: 1; border-radius: 12px; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .25); }
+  .ev-chat__log { padding: 1rem .9rem 1.2rem; }
+  html.ev-chat-lock, html.ev-chat-lock body { overflow: hidden; }
+  html.ev-chat-lock .ev-dock { opacity: 0; pointer-events: none; transition: opacity .25s; }
+}

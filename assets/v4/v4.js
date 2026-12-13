@@ -522,3 +522,11 @@ $$('[data-campus-open]').forEach(f => f.addEventListener('click', () => { const 
   fit(); addEventListener('resize', () => { clearTimeout(fit.t); fit.t = setTimeout(fit, 150); }, { passive: true });
   d.fonts && d.fonts.ready.then(fit);
 })();
+
+/* phones: lock the page while the chat sheet is open; tapping the dimmed page closes it */
+(function chatSheet() {
+  const chat = $('.ev-chat'); if (!chat) return;
+  const sync = () => { const on = chat.classList.contains('is-open') && innerWidth <= 760; d.documentElement.classList.toggle('ev-chat-lock', on); if (window.__lenis) on ? __lenis.stop() : __lenis.start(); };
+  new MutationObserver(sync).observe(chat, { attributes: true, attributeFilter: ['class'] });
+  chat.addEventListener('click', e => { if (e.target === chat && chat.classList.contains('is-open')) { const x = $('.ev-chat__close', chat); x && x.click(); } });
+})();
