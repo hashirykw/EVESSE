@@ -198,6 +198,24 @@ $$('.v4s-faq').forEach(f => f.addEventListener('click', e => { const b = e.targe
   new MutationObserver(deco).observe(foot, { childList: true, subtree: true });
 })();
 
+/* gallery page: 3D walk-through — slim panels angle towards the open photo in the middle */
+(function walk() {
+  const st = $('.v4g-walk__stage'); if (!st) return; const ps = $$('.v4g-walk__p', st), num = $('[data-walk-n]'); let at = 0, timer = 0, hovering = false;
+  const set = i => { at = (i + ps.length) % ps.length;
+    ps.forEach((p, k) => { const d = k - at, a = Math.abs(d); p.classList.toggle('is-on', !d); p.style.setProperty('--d', d); p.style.setProperty('--a', Math.min(a, 8)); p.style.zIndex = 100 - a;
+      if (!d) { const im = $('img', p); if (im.dataset.full && im.src.indexOf(im.dataset.full) < 0) { const pre = new Image(); pre.onload = () => { im.src = im.dataset.full; }; pre.src = im.dataset.full; } } });
+    st.style.setProperty('--at', at); num && (num.textContent = String(at + 1).padStart(2, '0')); };
+  const auto = () => { clearInterval(timer); if (RM) return; timer = setInterval(() => { if (!hovering && !d.hidden) set(at + 1); }, 4200); };
+  ps.forEach((p, k) => { p.addEventListener('mouseenter', () => { if (matchMedia('(hover: hover)').matches) set(k); }); p.addEventListener('click', () => { if (k !== at) { set(k); snd('tap'); } else { const v = $('.v4g-grid figure img[src*="' + $('img', p).dataset.full.split('/').pop().replace('.webp', '') + '"]'); v ? v.closest('figure').click() : 0; } }); });
+  st.addEventListener('mouseenter', () => hovering = true); st.addEventListener('mouseleave', () => { hovering = false; });
+  $$('[data-walk]').forEach(b => b.addEventListener('click', () => { set(at + +b.dataset.walk); snd('tap'); auto(); }));
+  st.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); set(at + 1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); set(at - 1); } });
+  let x0 = null; st.addEventListener('pointerdown', e => { x0 = e.clientX; }, { passive: true });
+  st.addEventListener('pointerup', e => { if (x0 == null) return; const dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 40) { set(at + (dx < 0 ? 1 : -1)); auto(); } });
+  new IntersectionObserver(es => { es[0].isIntersecting ? auto() : clearInterval(timer); }).observe(st);
+  set(Math.min(4, ps.length - 1));
+})();
+
 /* gallery page: live photo count, keyboard opening, smooth scroll to the grid */
 (function galleryPage() {
   const g = $('.v4g-grid'); if (!g) return; const n = $('[data-gcount]');
