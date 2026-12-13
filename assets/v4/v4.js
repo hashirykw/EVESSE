@@ -198,6 +198,13 @@ $$('.v4s-faq').forEach(f => f.addEventListener('click', e => { const b = e.targe
   new MutationObserver(deco).observe(foot, { childList: true, subtree: true });
 })();
 
+/* gallery page: live photo count, keyboard opening, smooth scroll to the grid */
+(function galleryPage() {
+  const g = $('.v4g-grid'); if (!g) return; const n = $('[data-gcount]');
+  $$('[data-gfilter]').forEach(b => b.addEventListener('click', () => requestAnimationFrame(() => { n && (n.textContent = $$('figure', g).filter(f => !f.hidden).length); snd('tap'); })));
+  $$('figure', g).forEach(f => f.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f.click(); } }));
+})();
+
 /* her journey: the path fills and the steps light up as you scroll */
 (function journey() {
   const ol = $('.v4s-jr__line'); if (!ol) return; const lis = $$('li', ol); let on = false, raf = 0;

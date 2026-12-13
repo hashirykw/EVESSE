@@ -210,60 +210,7 @@
 {# gallery #}
 <div class="v4s v4s-gal">{{ fan('Inside <em>Evessé</em>', 'Gallery', base) }}</div>
 
-{# the two clinics #}
-<section class="v4s v4s-clinics" aria-labelledby="cl-h">
-  <span class="v4s-clinics__dr" aria-hidden="true">Dr Faria</span>
-  <div class="v4s__in">
-    <header class="v4s__head v4s__head--row">
-      <h2 id="cl-h" class="v4-h v4s__h"><span class="v4-h__script">visit us in</span><span class="v4-h__big">Karachi</span></h2>
-      <button class="v4-mbook v4-mbook--nav v4-mbook--hero v4-mbook--glass" type="button" data-find-branch><i class="v4-mbook__cal">{{ i3('pin') }}</i><span class="v4-mbook__t"><b>Find my nearest</b></span><i class="v4-mbook__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></button>
-    </header>
-    <div class="v4s-clinics__grid">
-      {% for b in C.BRANCHES %}
-      <article class="v4s-clinic" id="{{ b.id }}">
-        <figure class="v4s-clinic__img"><img src="{{ img(b.home_img or b.img) }}" alt="Evessé {{ b.name }}" loading="lazy">
-          <span class="v4s-clinic__tag"><i aria-hidden="true"></i>{{ b.label }}</span>
-          <button class="v4s-clinic__view" type="button" data-campus="{{ b.id }}" aria-label="See inside Evessé {{ b.name }}"><i>{{ i3('camera') }}</i><span>View campus</span></button>
-          <figcaption class="v4s-clinic__b">
-            <h3><small>Evessé</small>{{ b.name }}</h3>
-            <p class="v4s-clinic__area">{{ b.area }}</p>
-          </figcaption>
-        </figure>
-        <div class="v4s-clinic__act">
-          <a class="v4s-key v4s-key--on" href="https://wa.me/{{ b.wa }}?text={{ ('Hello Evessé, I would like to book a consultation at the ' ~ b.name ~ ' clinic.')|urlencode }}" target="_blank" rel="noopener"><i>{{ i3('wa') }}</i><span>WhatsApp</span></a>
-          <a class="v4s-key" href="tel:{{ b.tel }}"><i>{{ i3('phone') }}</i><span>Call</span></a>
-          <a class="v4s-key" href="{{ b.map }}" target="_blank" rel="noopener"><i>{{ i3('pin') }}</i><span>Directions</span></a>
-        </div>
-      </article>
-      {% endfor %}
-    </div>
-  </div>
-</section>
-
-{# campus popup — photos of each clinic #}
-<div class="v4-cm" hidden role="dialog" aria-modal="true" aria-labelledby="cm-t">
-  <div class="v4-cm__box">
-    <button class="v4-cm__x" type="button" aria-label="Close">{{ i('close') }}</button>
-    <div class="v4-cm__media">
-      <div class="v4-cm__stage">
-        <img class="v4-cm__img" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="">
-        <span class="v4-cm__cap"><b class="v4-cm__n"></b><span></span></span>
-        <button class="v4-cm__nav v4-cm__nav--p" type="button" aria-label="Previous photo"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        <button class="v4-cm__nav v4-cm__nav--n" type="button" aria-label="Next photo"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      </div>
-      <div class="v4-cm__thumbs" role="tablist" aria-label="Campus photos"></div>
-    </div>
-    <div class="v4-cm__info">
-      <span class="v4-cm__tag"><i aria-hidden="true"></i><span></span></span>
-      <h3 id="cm-t"></h3>
-      <p class="v4-cm__addr"></p>
-      <p class="v4-cm__tel"></p>
-      <p class="v4-cm__note"></p>
-      <div class="v4-cm__act"></div>
-      <p class="v4-cm__soon">Full campus page coming soon</p>
-    </div>
-  </div>
-</div>
+{% include 'v4/_clinics.html' %}
 
 {# questions + contact form #}
 <section class="v4s v4s-contact" id="contact" aria-labelledby="ct-h">
