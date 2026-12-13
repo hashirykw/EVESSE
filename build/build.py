@@ -31,13 +31,15 @@ CAT = {k: (n, d) for k, n, d in C.CATEGORIES}
 TX = C.TREATMENTS
 BY = {t['slug']: t for t in TX}
 
+# Public variants. Variant 3 is built from the templates/assets that were variant 4 (sage glass);
+# the old variant 3 (Silk & Apothecary) was removed on 14 Dec 2026. PUB maps the public number to the template set.
 VARIANTS = {
     '2': dict(name='Blush Bloom', sub='Pink · 3D flowers', swatch='linear-gradient(135deg,#f6d3d6,#e98aa6)'),
-    '3': dict(name='Silk & Apothecary', sub='Petal paper · river · wax seals', swatch='linear-gradient(135deg,#efc9bf,#7b2433)'),
-    '4': dict(name='Amber Serum', sub='Cocoa · amber · walnut', swatch='linear-gradient(135deg,#d98a3a,#2a120b)'),
+    '4': dict(name='Sage Glass', sub='Sage paper · glass · Bodoni', swatch='linear-gradient(135deg,#9aa9a3,#3c4542)'),
 }
+PUB = {'2': '2', '4': '3'}   # template set -> public variant number / folder
 ALLV = [('1', 'Current site', 'The original build', 'linear-gradient(135deg,#2c3b2f,#c9a86a)')] + \
-       [(k, v['name'], v['sub'], v['swatch']) for k, v in VARIANTS.items()]
+       [(PUB[k], v['name'], v['sub'], v['swatch']) for k, v in VARIANTS.items()]
 
 def ev_data(v, base):
     return {
@@ -86,19 +88,19 @@ PAGES = [
 ]
 
 def build_variant(v):
-    base = '/v%s/' % v
-    ctx = dict(v=v, V=VARIANTS[v], base=base, ALLV=ALLV, CAT=CAT, TX=TX, BY=BY,
+    pub = PUB[v]; base = '/v%s/' % pub
+    ctx = dict(v=v, vpub=pub, V=VARIANTS[v], base=base, ALLV=ALLV, CAT=CAT, TX=TX, BY=BY,
                EV=ev_data(v, base), year=2026)
     for tpl, out, key, title, desc in PAGES:
         t = env.get_template('v%s/%s' % (v, tpl)) if os.path.exists(os.path.join(ROOT, 'build/templates/v%s/%s' % (v, tpl))) else env.get_template('pages/' + tpl)
-        write('v%s/%s' % (v, out), t.render(page=key, path=out, title=title, desc=desc, **ctx))
+        write('v%s/%s' % (pub, out), t.render(page=key, path=out, title=title, desc=desc, **ctx))
     tt = env.get_template('v%s/treatment.html' % v) if os.path.exists(os.path.join(ROOT, 'build/templates/v%s/treatment.html' % v)) else env.get_template('pages/treatment.html')
     for i, t in enumerate(TX):
         related = [x for x in TX if x['cat'] == t['cat'] and x['slug'] != t['slug']][:3]
         if len(related) < 3:
             related += [BY[s] for s in C.SIGNATURE if s != t['slug'] and BY[s] not in related][:3 - len(related)]
         out = 'treatments/%s.html' % t['slug']
-        write('v%s/%s' % (v, out), tt.render(page='treatment', path=out, t=t, related=related,
+        write('v%s/%s' % (pub, out), tt.render(page='treatment', path=out, t=t, related=related,
               prev=TX[i - 1], next=TX[(i + 1) % len(TX)],
               title='%s in Karachi — %s | Evessé by Dr. Faria' % (t['name'], t['tag'].rstrip('.')),
               desc=t['intro'][:155], **ctx))
@@ -171,11 +173,13 @@ def wrap_v1(head, foot, body, title, key, path, ctx, depth=0):
     return h + '<main id="main" class="ev1">' + body + f
 
 if __name__ == '__main__':
-    only = sys.argv[1:] or ['1', '2', '3', '4']
+    # template sets: '1' (original), '2', '4' (published as /v3/). '3' on the command line means the sage-glass set.
+    only = sys.argv[1:] or ['1', '2', '4']
     for v in only:
+        if v == '3': v = '4'
         if v == '1':
             patch_v1()
             build_v1()
         else:
             build_variant(v)
-        print('built variant', v)
+        print('built variant', PUB.get(v, v))

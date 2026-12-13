@@ -105,7 +105,7 @@
     const page = here.endsWith('/') ? here + 'index.html' : here;
     $$('a[data-v]', el).forEach(a => {
       const v = a.dataset.v, base = v === '1' ? '' : '/v' + v;
-      a.href = base + page; if (v === V) a.setAttribute('aria-current', 'true');
+      a.href = base + page; if (v === (root.dataset.vpub || V)) a.setAttribute('aria-current', 'true');
     });
     const tog = $('.ev-switch__tog', el);
     tog && tog.addEventListener('click', () => { const o = el.classList.toggle('is-open'); tog.setAttribute('aria-expanded', o); });
