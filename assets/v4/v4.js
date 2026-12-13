@@ -251,8 +251,37 @@ d.addEventListener('toggle', e => { const dt = e.target; if (!(dt instanceof HTM
     $$('[data-txnav]', m).forEach(b => b.addEventListener('click', () => step(+b.dataset.txnav)));
     m.addEventListener('click', e => { if (e.target === m) close(); });
     d.addEventListener('keydown', e => { if (m.hidden) return; if (e.key === 'Escape') close(); else if (e.key === 'ArrowRight' && !/input|textarea/i.test(e.target.tagName)) step(1); else if (e.key === 'ArrowLeft' && !/input|textarea/i.test(e.target.tagName)) step(-1); });
-    const h = decodeURIComponent(location.hash.slice(1)); if (h && $('#tx-' + h)) setTimeout(() => openTx(h), 300);
   }
+  /* deep links: #skin (a speciality), #eyes (an area) or #botox (one treatment) open the list right there */
+  const goList = (smooth) => { const tgt = $('#catalogue'); if (!tgt) return; const y = tgt.getBoundingClientRect().top + scrollY - 70; window.__lenis && smooth ? __lenis.scrollTo(y) : scrollTo({ top: y, behavior: smooth ? 'smooth' : 'auto' }); };
+  const route = (smooth) => { const h = decodeURIComponent(location.hash.slice(1)); if (!h) return;
+    const cb = catBtns.find(b => b.dataset.tcat === h), ab = $('.v4t-area[data-area="' + h + '"]'), card = cards.find(c => c.dataset.slug === h);
+    if (cb) { area = ''; $$('.v4t-area').forEach(a => a.setAttribute('aria-pressed', 'false')); areaOn && (areaOn.hidden = true); cat = h; catBtns.forEach(x => x.setAttribute('aria-pressed', x === cb)); apply(); goList(smooth); }
+    else if (ab) { setArea(h, $('b', ab).textContent); goList(smooth); }
+    else if (card) { const c = catBtns.find(b => b.dataset.tcat === card.dataset.cat); area = ''; cat = card.dataset.cat; catBtns.forEach(x => x.setAttribute('aria-pressed', x === c)); apply(); goList(smooth); setTimeout(() => openTx(h, $('.v4t-card__open', card)), smooth ? 650 : 350); } };
+  setTimeout(() => route(false), 120);
+  addEventListener('hashchange', () => { if (m && !m.hidden && cur === decodeURIComponent(location.hash.slice(1))) return; route(true); });
+  /* menu links on this page: same-page category links just re-route */
+  $$('a[href*="treatments.html#"]').forEach(a => a.addEventListener('click', e => { const h = a.getAttribute('href').split('#')[1]; if (location.pathname.endsWith('treatments.html') || location.pathname.endsWith('/treatments')) { e.preventDefault(); if (location.hash.slice(1) === h) route(true); else location.hash = h; $$('[data-dd]').forEach(x => x.classList.remove('is-open')); } }));
+  {
+  }
+})();
+
+/* media page: filters and a details popup per appearance */
+(function media() {
+  const cards = $$('.v4m-card'); if (!cards.length) return; const m = $('.v4m-m'), box = $('.v4t-m__in', m), pos = $('.v4t-m__pos', m), n = $('[data-mcount]'); let cur = -1, last = null;
+  $$('[data-mf]').forEach(b => b.addEventListener('click', () => { const g = b.dataset.mf; $$('[data-mf]').forEach(x => x.setAttribute('aria-pressed', x === b)); let k = 0; cards.forEach(c => { c.hidden = !(g === 'all' || c.dataset.g === g); if (!c.hidden) k++; }); n && (n.textContent = k); snd('tap'); }));
+  const vis = () => cards.filter(c => !c.hidden).map(c => +$('[data-media]', c).dataset.media);
+  const open = (i, from) => { const tp = $('#md-' + i); if (!tp) return; cur = i; if (from) last = from; box.innerHTML = ''; box.appendChild(tp.content.cloneNode(true)); box.scrollTop = 0;
+    const v = vis(), k = v.indexOf(i); pos.textContent = k >= 0 ? String(k + 1).padStart(2, '0') + ' / ' + String(v.length).padStart(2, '0') : '';
+    if (m.hidden) { m.hidden = false; requestAnimationFrame(() => m.classList.add('is-open')); window.__lenis && __lenis.stop(); snd('chime'); } $('.v4t-m__x', m).focus({ preventScroll: true }); };
+  const close = () => { m.classList.remove('is-open'); setTimeout(() => { m.hidden = true; box.innerHTML = ''; }, 380); window.__lenis && __lenis.start(); last && last.focus({ preventScroll: true }); };
+  const step = dd => { const v = vis(); if (!v.length) return; let k = v.indexOf(cur); k = (k + dd + v.length) % v.length; open(v[k]); };
+  $$('[data-media]').forEach(b => b.addEventListener('click', () => open(+b.dataset.media, b)));
+  cards.forEach(c => $('.v4t-card__go', c).addEventListener('click', () => open(+$('[data-media]', c).dataset.media, $('[data-media]', c))));
+  $('.v4t-m__x', m).addEventListener('click', close); $$('[data-mnav]', m).forEach(b => b.addEventListener('click', () => step(+b.dataset.mnav)));
+  m.addEventListener('click', e => { if (e.target === m) close(); });
+  d.addEventListener('keydown', e => { if (m.hidden) return; if (e.key === 'Escape') close(); else if (e.key === 'ArrowRight') step(1); else if (e.key === 'ArrowLeft') step(-1); });
 })();
 
 /* gallery page: 3D walk-through — slim panels angle towards the open photo in the middle */

@@ -1,0 +1,165 @@
+{% extends 'base.html' %}
+{% from 'partials/icons.html' import i %}
+{% from 'partials/icons3d.html' import i3 %}
+{% from 'v4/_tx.html' import arrow %}
+{% block main %}
+{# which group each appearance belongs to, and its icon #}
+{% set KIND = {'ARY Digital': ('tv', 'TV'), 'AAJ News': ('tv', 'TV'), 'Samaa TV': ('tv', 'TV'), 'Nadir Ali Podcast': ('pod', 'Podcast'), 'Candid Convos with Dr. Fahad': ('pod', 'Podcast'),
+  'Derma Excellence Summit 2026': ('talk', 'Talk & panel'), 'Ziauddin University ZCPH': ('talk', 'Talk & panel'), 'Pinktober 2026 × ATCO': ('cause', 'Campaign')} %}
+{% set ICON = {'tv': 'tv', 'pod': 'chat', 'talk': 'star', 'cause': 'doctor'} %}
+{% set ig = C.SOCIAL[0] %}{% set yt = C.SOCIAL[4] %}
+{% set counts = {'tv': 0, 'pod': 0, 'talk': 0, 'cause': 0} %}{% for outlet, kind, line, im in C.MEDIA %}{% set g = KIND.get(outlet, ('talk', ''))[0] %}{% set _ = counts.update({g: counts[g] + 1}) %}{% endfor %}
+
+{# hero #}
+<section class="v4s v4g-hero v4m-hero" aria-labelledby="m-h">
+  <div class="v4s__in v4g-hero__in">
+    <div class="v4g-hero__txt">
+      <nav class="v4g-crumb" aria-label="Breadcrumb"><a href="{{ base }}">Home</a><i aria-hidden="true"></i><span aria-current="page">Media</span></nav>
+      <h1 id="m-h" class="v4-h v4s__h"><span class="v4-h__script">as seen on</span><span class="v4-h__big">TV &amp; Talks</span></h1>
+      <p class="v4s__lede">Dr Faria Khan on national TV, podcasts and professional panels — explaining skin, hair and health without the myths.</p>
+      <div class="v4-vis__cta v4g-hero__cta">
+        <a class="v4-mbook v4-mbook--nav v4-mbook--hero" href="{{ yt[2] }}" target="_blank" rel="noopener"><i class="v4-mbook__cal">{{ i3('tv') }}</i><span class="v4-mbook__t"><b>Watch on YouTube</b></span>{{ arrow() }}</a>
+        <a class="v4-mbook v4-mbook--nav v4-mbook--hero v4-mbook--glass" href="#appearances"><i class="v4-mbook__cal">{{ i3('star') }}</i><span class="v4-mbook__t"><b>Every appearance</b></span>{{ arrow() }}</a>
+      </div>
+      <ul class="v4g-stats">
+        <li><b>{{ C.MEDIA|length }}</b><span>Appearances</span></li>
+        <li><b>{{ counts.tv }}</b><span>TV channels</span></li>
+        <li><b>{{ counts.pod }}</b><span>Podcasts</span></li>
+      </ul>
+    </div>
+    <div class="v4g-hero__art" aria-hidden="true">
+      <figure class="v4g-pr v4g-pr--a"><img src="{{ img('lib/aaj-news-studio') }}" alt=""></figure>
+      <figure class="v4g-pr v4g-pr--b"><img src="{{ img('lib/ary-digital-pink-sofa') }}" alt=""></figure>
+      <figure class="v4g-pr v4g-pr--c"><img src="{{ img('lib/podcast-laughing') }}" alt=""></figure>
+      <span class="v4g-hero__tag v4m-live"><i></i>On air · ARY Digital · AAJ News · Samaa TV</span>
+    </div>
+  </div>
+</section>
+
+{# featured: the national-TV appearance, large #}
+{% set f = C.MEDIA[0] %}
+<section class="v4s v4m-feat" aria-labelledby="ft-h">
+  <span class="v4s-clinics__dr v4m-dr" aria-hidden="true">On air</span>
+  <div class="v4s__in">
+    <article class="v4m-feat__card">
+      <button class="v4m-feat__ph" type="button" data-media="0" aria-label="{{ f[0] }} — details"><img src="{{ img(f[3]) }}" alt="Dr Faria Khan on {{ f[0] }}" loading="lazy"><span class="v4m-onair"><i></i>Featured</span></button>
+      <div class="v4m-feat__b">
+        <span class="v4t-m__cat"><i class="v4t-card__ic">{{ i3('tv') }}</i>{{ f[1] }}</span>
+        <h2 id="ft-h" class="v4m-feat__h">{{ f[0] }}</h2>
+        <p class="v4t-m__tag">on national television</p>
+        <p class="v4s__lede">{{ f[2] }}</p>
+        <figure class="v4m-feat__ph2"><img src="{{ img('lib/ary-digital-host-set', True) }}" alt="The {{ f[0] }} set" loading="lazy"><figcaption>On the {{ f[0] }} set</figcaption></figure>
+        <div class="v4-vis__cta">
+          <button class="v4-mbook v4-mbook--nav v4-mbook--hero" type="button" data-media="0"><i class="v4-mbook__cal">{{ i3('camera') }}</i><span class="v4-mbook__t"><b>See the photos</b></span>{{ arrow() }}</button>
+          <a class="v4-mbook v4-mbook--nav v4-mbook--hero v4-mbook--glass" href="{{ ig[2] }}" target="_blank" rel="noopener"><i class="v4-mbook__cal">{{ i3('chat') }}</i><span class="v4-mbook__t"><b>Clips on Instagram</b></span>{{ arrow() }}</a>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+{# every appearance: filters + cards #}
+<section class="v4s v4m-all" id="appearances" aria-labelledby="ap-h">
+  <div class="v4s__in">
+    <header class="v4s__head v4s__head--row">
+      <h2 id="ap-h" class="v4-h v4s__h"><span class="v4-h__script">every</span><span class="v4-h__big">Appearance</span></h2>
+      <p class="v4g-count"><b data-mcount>{{ C.MEDIA|length }}</b><span>shown</span></p>
+    </header>
+    <div class="v4t-filter v4m-filter" role="group" aria-label="Filter appearances">
+      <button type="button" data-mf="all" aria-pressed="true"><i class="v4g-filter__ic">{{ i3('star') }}</i><span>All</span><small>{{ C.MEDIA|length }}</small></button>
+      {% for k, lab in [('tv', 'TV'), ('pod', 'Podcasts'), ('talk', 'Talks & panels'), ('cause', 'Campaigns')] %}<button type="button" data-mf="{{ k }}" aria-pressed="false"><i class="v4g-filter__ic">{{ i3(ICON[k]) }}</i><span>{{ lab }}</span><small>{{ counts[k] }}</small></button>{% endfor %}
+    </div>
+    <div class="v4m-grid">
+      {% for outlet, kind, line, im in C.MEDIA %}{% set g = KIND.get(outlet, ('talk', 'Talk'))[0] %}
+      <article class="v4m-card{% if not im %} v4m-card--type{% endif %}" data-g="{{ g }}">
+        <button class="v4m-card__open" type="button" data-media="{{ loop.index0 }}" aria-label="{{ outlet }} — details">
+          <span class="v4m-card__ph">{% if im %}<img src="{{ img(im, True) }}" alt="Dr Faria Khan — {{ outlet }}" loading="lazy">{% else %}<span class="v4m-card__type"><i>{{ i3(ICON[g]) }}</i><b>{{ outlet }}</b></span>{% endif %}
+            <span class="v4t-card__cat"><i class="v4t-card__ic">{{ i3(ICON[g]) }}</i>{{ KIND.get(outlet, ('', kind))[1] }}</span><span class="v4m-card__n">{{ '%02d'|format(loop.index) }}</span></span>
+          <span class="v4m-card__b"><small>{{ kind }}</small><b>{{ outlet }}</b><span>{{ line }}</span></span>
+        </button>
+        <span class="v4t-card__go"><span>Details</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{# what she talks about #}
+<section class="v4s v4m-topics" aria-labelledby="tp-h">
+  <div class="v4s__in">
+    <header class="v4s__head"><h2 id="tp-h" class="v4-h v4s__h"><span class="v4-h__script">what she</span><span class="v4-h__big">Talks about</span></h2>
+      <p class="v4s__lede">The subjects Dr Faria returns to on air — practical, evidence-led and made for Pakistani skin.</p></header>
+    <ul class="v4m-topics__grid">
+      {% for ic, t, s in [('c-skin', 'Skin health', 'Skincare that works, and patient-centred dermatology'), ('c-hair', 'Hair loss in men', 'Causes, myths and modern treatment'), ('c-concerns', 'Hair-dye safety', 'What to check before colouring your hair'), ('c-injectables', 'Aesthetics & self-worth', 'The skin–self connection'), ('doctor', 'Breast cancer awareness', 'Caring goes beyond skin'), ('star', 'Public health', 'Bridging clinical dermatology and public health')] %}
+      <li><i class="v4t-area__ic">{{ i3(ic) }}</i><b>{{ t }}</b><span>{{ s }}</span></li>{% endfor %}
+    </ul>
+  </div>
+</section>
+
+{# follow her channels #}
+<section class="v4s v4m-follow" aria-labelledby="fl-h">
+  <div class="v4s__in">
+    <div class="v4g-end__card v4m-follow__card">
+      <div>
+        <h2 id="fl-h" class="v4-h v4s__h"><span class="v4-h__script">full episodes and clips</span><span class="v4-h__big">Follow Dr Faria</span></h2>
+        <p class="v4s__lede">Every interview, myth-buster and treatment explainer lands on her channels first.</p>
+      </div>
+      <div class="v4m-follow__links">
+        {% for name, handle, url in C.SOCIAL %}<a class="v4m-soc v4m-soc--{{ name|lower }}" href="{{ url }}" target="_blank" rel="noopener"><i class="v4m-soc__ic">{% if name == 'Instagram' %}<svg viewBox="0 0 24 24"><defs><linearGradient id="mig{{ loop.index }}" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset=".3" stop-color="#FA7E1E"/><stop offset=".6" stop-color="#D62976"/><stop offset=".85" stop-color="#962FBF"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="url(#mig{{ loop.index }})" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="url(#mig{{ loop.index }})" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.1" fill="url(#mig{{ loop.index }})"/></svg>{% elif name == 'YouTube' %}<svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4" fill="#FF0000"/><path d="M10 9v6l5-3z" fill="#fff"/></svg>{% elif name == 'TikTok' %}{{ i('tt') }}{% else %}{{ i('fb') }}{% endif %}</i><span><small>{{ name }}</small><b>{{ handle }}</b></span><svg class="v4m-soc__go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>{% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{# closing card #}
+<section class="v4s v4g-end" aria-labelledby="end-h">
+  <div class="v4s__in">
+    <div class="v4g-end__card">
+      <div>
+        <h2 id="end-h" class="v4-h v4s__h"><span class="v4-h__script">from the screen to your skin</span><span class="v4-h__big">Meet her in person</span></h2>
+        <p class="v4s__lede">Book a consultation with Dr Faria Khan at DHA Phase 6 or North Nazimabad.</p>
+      </div>
+      <div class="v4-vis__cta">
+        <a class="v4-mbook v4-mbook--nav v4-mbook--hero" href="{{ base }}book.html" data-cue="plip"><i class="v4-mbook__cal">{{ i3('calendar') }}</i><span class="v4-mbook__t"><b>Book a consultation</b></span>{{ arrow() }}</a>
+        <a class="v4-mbook v4-mbook--nav v4-mbook--hero v4-mbook--glass" href="{{ base }}about.html"><i class="v4-mbook__cal">{{ i3('doctor') }}</i><span class="v4-mbook__t"><b>Meet Dr Faria</b></span>{{ arrow() }}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{# appearance popups — the photo strip uses only the TV & podcast photos we have #}
+{% set TVSET = (C.GALLERY|selectattr('1', 'equalto', 'tv')|first)[2] %}
+{% for outlet, kind, line, im in C.MEDIA %}{% set g = KIND.get(outlet, ('talk', 'Talk'))[0] %}
+<template id="md-{{ loop.index0 }}">
+  <div class="v4t-m__media v4m-m__media">
+    {% if im %}<figure class="v4t-m__ph v4t-m__ph--a"><img src="{{ img(im) }}" alt="Dr Faria Khan — {{ outlet }}"><figcaption>{{ outlet }} · {{ kind }}</figcaption></figure>
+    {% else %}<figure class="v4t-m__ph v4t-m__ph--a v4m-m__type"><span class="v4m-card__type"><i>{{ i3(ICON[g]) }}</i><b>{{ outlet }}</b><small>{{ kind }}</small></span></figure>{% endif %}
+    <div class="v4m-m__strip"><small class="v4m-m__more">More from TV &amp; podcasts</small>{% for p, c in TVSET if p != im %}{% if loop.index <= 4 %}<figure class="v4t-m__ph"><img src="{{ img(p, True) }}" alt="{{ c }}"><figcaption>{{ c }}</figcaption></figure>{% endif %}{% endfor %}</div>
+  </div>
+  <div class="v4t-m__body">
+    <span class="v4t-m__cat"><i class="v4t-card__ic">{{ i3(ICON[g]) }}</i>{{ KIND.get(outlet, ('', kind))[1] }}</span>
+    <h3 class="v4t-m__h">{{ outlet }}</h3>
+    <p class="v4t-m__tag">{{ kind|lower }}</p>
+    <p class="v4t-m__intro">{{ line }}</p>
+    <ul class="v4t-m__chips"><li><small>With</small><b>Dr Faria Khan</b></li><li><small>Format</small><b>{{ kind }}</b></li><li><small>Type</small><b>{{ KIND.get(outlet, ('', kind))[1] }}</b></li></ul>
+    <p class="v4t-m__note">Clips and full episodes are shared on Dr Faria's channels.</p>
+    <div class="v4t-m__act">
+      <a class="v4s-key v4s-key--on" href="{{ yt[2] }}" target="_blank" rel="noopener"><i>{{ i3('tv') }}</i><span>YouTube</span></a>
+      <a class="v4s-key" href="{{ ig[2] }}" target="_blank" rel="noopener"><i>{{ i3('chat') }}</i><span>Instagram</span></a>
+      <a class="v4s-key" href="{{ base }}book.html"><i>{{ i3('calendar') }}</i><span>Book</span></a>
+    </div>
+  </div>
+</template>
+{% endfor %}
+<div class="v4t-m v4m-m" hidden role="dialog" aria-modal="true" aria-label="Appearance details">
+  <div class="v4t-m__box">
+    <div class="v4t-m__top">
+      <button class="v4t-m__nav" type="button" data-mnav="-1" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <span class="v4t-m__pos"></span>
+      <button class="v4t-m__nav" type="button" data-mnav="1" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="v4t-m__x" type="button" aria-label="Close">{{ i('close') }}</button>
+    </div>
+    <div class="v4t-m__in" data-lenis-prevent></div>
+  </div>
+</div>
+{% endblock %}
