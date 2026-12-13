@@ -2455,15 +2455,6 @@ body.pg-book::before { content: none; }
 .v4rv-pic::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(20, 26, 24, .55)); }
 .v4rv-pic figcaption { position: absolute; left: 14px; bottom: 14px; z-index: 2; display: inline-flex; align-items: center; gap: .5rem; padding: .5rem .7rem; border-radius: 10px; background: rgba(38, 45, 43, .55); border: 1px solid rgba(241, 244, 242, .25); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); font: 700 .52rem/1 "Jost", system-ui, sans-serif; letter-spacing: .18em; text-transform: uppercase; color: #fff; }
 .v4rv-pic figcaption i { width: 6px; height: 6px; border-radius: 50%; background: #bfe6d6; }
-.v4rv-seal { position: absolute; z-index: 4; top: 22px; right: -62px; width: 132px; height: 132px; display: grid; place-items: center; border-radius: 50%; text-decoration: none; color: #fff;
-  background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, .28), rgba(255, 255, 255, .06) 55%), rgba(60, 70, 66, .55); border: 1px solid rgba(255, 255, 255, .35); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .4), 0 24px 40px -20px rgba(8, 12, 11, .9); -webkit-backdrop-filter: blur(14px) saturate(1.5); backdrop-filter: blur(14px) saturate(1.5); transition: scale .5s cubic-bezier(.16, 1, .3, 1); }
-.v4rv-seal:hover { scale: 1.05; }
-.v4rv-seal__ring { position: absolute; inset: 0; width: 100%; height: 100%; animation: v4rv-spin 26s linear infinite; }
-.v4rv-seal__ring text { font: 700 8.6px "Jost", system-ui, sans-serif; letter-spacing: .2em; fill: rgba(241, 244, 242, .88); }
-@keyframes v4rv-spin { to { rotate: 360deg; } }
-.v4rv-seal__c { position: relative; display: grid; justify-items: center; gap: .25rem; }
-.v4rv-seal__c b { font: 600 2.1rem/.9 "Bodoni Moda", Georgia, serif; font-variation-settings: "opsz" 28; }
-.v4rv-seal__c .v4r-stars svg { width: 9px; height: 9px; }
 .v4rv-q { position: relative; display: grid; grid-template-rows: auto 1fr auto; gap: .4rem; padding: clamp(1.4rem, 3vw, 2.6rem) clamp(1.4rem, 3.4vw, 3rem) clamp(1.1rem, 2vw, 1.6rem) clamp(4.4rem, 6vw, 5.6rem); }
 .v4rv-mark { font: 600 clamp(5rem, 8vw, 8rem)/.62 "Bodoni Moda", Georgia, serif; color: #bfe6d6; opacity: .55; height: .5em; }
 .v4rv-slides { display: grid; align-content: center; }
@@ -2513,7 +2504,6 @@ body.pg-book::before { content: none; }
   .v4rv__head { grid-template-columns: minmax(0, 1fr); } .v4rv__head .v4s__lede { justify-self: start; text-align: left; }
   .v4rv-stage { grid-template-columns: minmax(0, 1fr); border-radius: 24px; padding: 8px; }
   .v4rv-pics { min-height: 0; height: 250px; } .v4rv-pic { border-radius: 17px; }
-  .v4rv-seal { width: 104px; height: 104px; top: auto; bottom: -42px; right: 14px; } .v4rv-seal__c b { font-size: 1.6rem; } .v4rv-seal__ring text { font-size: 9.4px; }
   .v4rv-q { padding: 1.6rem 1rem 1rem; } .v4rv-mark { font-size: 5rem; }
   .v4rv-slide p { font-size: 1.14rem; }
   .v4rv-slide .mw { filter: none; }
@@ -2525,7 +2515,7 @@ body.pg-book::before { content: none; }
   .v4rv-branches { grid-template-columns: minmax(0, 1fr); }
   .v4rv-stage { -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
-@media (prefers-reduced-motion: reduce) { .v4rv-seal__ring { animation: none; } .v4rv-slide .mw { opacity: 1; translate: none; filter: none; } }
+@media (prefers-reduced-motion: reduce) { .v4rv-slide .mw { opacity: 1; translate: none; filter: none; } }
 
 /* ════ motion (reference): words write in, cards fly in and settle ════ */
 .mo .mo-w .mw { display: inline-block; opacity: .14; translate: 0 .3em; filter: blur(6px); transition: opacity .9s cubic-bezier(.16, 1, .3, 1), translate 1s cubic-bezier(.16, 1, .3, 1), filter .8s cubic-bezier(.16, 1, .3, 1); transition-delay: var(--wd, 0ms); }
@@ -2542,5 +2532,58 @@ body.pg-book::before { content: none; }
   @keyframes mo-fly { from { opacity: 0; translate: 0 46px; rotate: 0deg; scale: .96; } to { opacity: 1; translate: 0 0; rotate: 0deg; scale: 1; } }
 }
 .v4rv-mark { width: clamp(46px, 4.4vw, 62px); height: auto; fill: #bfe6d6; opacity: .6; }
-.v4rv-seal__ring text { font-size: 8.2px; letter-spacing: 0; }
 @media (max-width: 900px) { .v4rv-pic figcaption { top: 12px; bottom: auto; } .v4rv-mark { width: 40px; } }
+/* rating card on the photo (replaces the round seal) */
+.v4rv-rate { position: absolute; z-index: 4; top: 22px; right: -48px; display: grid; gap: .55rem; padding: .85rem .95rem .8rem; border-radius: 18px; text-decoration: none; color: #fff; min-width: 188px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, .2), rgba(255, 255, 255, .05) 60%), rgba(52, 61, 58, .55); border: 1px solid rgba(255, 255, 255, .32);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .38), 0 26px 44px -22px rgba(8, 12, 11, .9); -webkit-backdrop-filter: blur(16px) saturate(1.5); backdrop-filter: blur(16px) saturate(1.5); transition: translate .5s cubic-bezier(.16, 1, .3, 1), border-color .35s; }
+.v4rv-rate:hover { translate: 0 -3px; border-color: rgba(191, 230, 214, .6); }
+.v4rv-rate > small { display: flex; align-items: center; gap: .45rem; font: 700 .52rem/1 "Jost", system-ui, sans-serif; letter-spacing: .22em; text-transform: uppercase; color: #bfe6d6; }
+.v4rv-rate > small i { width: 6px; height: 6px; border-radius: 50%; background: #bfe6d6; box-shadow: 0 0 0 3px rgba(191, 230, 214, .18); }
+.v4rv-rate__n { display: flex; align-items: center; gap: .7rem; }
+.v4rv-rate__n > b { font: 600 2.6rem/.85 "Bodoni Moda", Georgia, serif; font-variation-settings: "opsz" 28; }
+.v4rv-rate__n > span { display: grid; gap: .35rem; }
+.v4rv-rate__n em { font: 600 .52rem/1 "Jost", system-ui, sans-serif; font-style: normal; letter-spacing: .16em; text-transform: uppercase; color: rgba(241, 244, 242, .7); }
+.v4rv-rate__f { padding-top: .55rem; border-top: 1px solid rgba(241, 244, 242, .18); font: 700 .5rem/1 "Jost", system-ui, sans-serif; letter-spacing: .16em; text-transform: uppercase; color: rgba(241, 244, 242, .82); }
+@media (max-width: 900px) {
+  .v4rv-rate { top: auto; bottom: 12px; right: 12px; min-width: 0; padding: .65rem .75rem; border-radius: 14px; gap: .45rem; }
+  .v4rv-rate__n > b { font-size: 2rem; }
+  .v4rv-rate__f { display: none; }
+}
+/* quote side, refined */
+.v4rv-q { padding: clamp(1.3rem, 2.6vw, 2.2rem) clamp(1.3rem, 3vw, 2.6rem) clamp(1.1rem, 2vw, 1.5rem) clamp(4rem, 5.4vw, 5rem); grid-template-rows: 1fr auto; overflow: hidden; }
+.v4rv-ghost { position: absolute; right: clamp(.8rem, 2.4vw, 2rem); top: clamp(.6rem, 1.6vw, 1.2rem); width: clamp(120px, 13vw, 190px); height: auto; fill: none; stroke: rgba(246, 244, 238, .16); stroke-width: .5; pointer-events: none; }
+.v4rv-slide { gap: 1.3rem; align-content: start; }
+.v4rv-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-bottom: .9rem; border-bottom: 1px solid rgba(241, 244, 242, .14); }
+.v4rv-no { display: inline-flex; align-items: center; gap: .55rem; font: 700 .56rem/1 "Jost", system-ui, sans-serif; letter-spacing: .22em; text-transform: uppercase; color: rgba(241, 244, 242, .7); }
+.v4rv-no i { width: 6px; height: 6px; border-radius: 50%; background: #bfe6d6; box-shadow: 0 0 0 3px rgba(191, 230, 214, .18); }
+.v4rv-no b { font: 600 1.25rem/1 "Bodoni Moda", Georgia, serif; letter-spacing: 0; color: #fff; }
+.v4rv-tag { display: inline-flex; align-items: center; gap: .7rem; }
+.v4rv-tag em { font: 700 .52rem/1 "Jost", system-ui, sans-serif; font-style: normal; letter-spacing: .16em; text-transform: uppercase; color: #bfe6d6; padding: .36rem .55rem; border-radius: 7px; background: rgba(191, 230, 214, .1); border: 1px solid rgba(191, 230, 214, .28); }
+.v4rv-slide blockquote { padding: .4rem 0 .2rem; }
+.v4rv-slide p { font-size: clamp(1.22rem, 1.75vw, 1.7rem); line-height: 1.42; }
+.v4rv-slide mark { color: #d7f2e6; background: linear-gradient(180deg, transparent 72%, rgba(191, 230, 214, .26) 72%, rgba(191, 230, 214, .26) 94%, transparent 94%); font-style: italic; }
+.v4rv-slide mark .mw { font-style: italic; }
+.v4rv-by { display: grid; grid-template-columns: 46px minmax(0, 1fr) 40px; gap: .8rem; align-items: center; padding: .6rem .6rem .6rem .6rem !important; border: 1px solid rgba(241, 244, 242, .16) !important; border-radius: 17px; background: linear-gradient(180deg, rgba(241, 244, 242, .1), rgba(241, 244, 242, .03)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12); }
+.v4rv-src { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 11px; color: #f1f4f2; border: 1px solid rgba(241, 244, 242, .22); transition: scale .4s cubic-bezier(.16, 1, .3, 1), rotate .4s cubic-bezier(.16, 1, .3, 1), border-color .3s; }
+.v4rv-src:hover { scale: 1.08; rotate: -4deg; border-color: rgba(191, 230, 214, .6); }
+.v4rv-src svg { width: 18px; height: 18px; }
+.v4rv-ctl { padding-top: 1.3rem; gap: .5rem; }
+.v4rv-bar { margin: 0 .4rem 0 .9rem; }
+.v4rv-next { display: grid; justify-items: end; gap: .28rem; min-width: 0; text-align: right; }
+.v4rv-next small { font: 700 .5rem/1 "Jost", system-ui, sans-serif; letter-spacing: .22em; text-transform: uppercase; color: rgba(241, 244, 242, .55); }
+.v4rv-next b { font: 600 1rem/1 "Bodoni Moda", Georgia, serif; text-transform: uppercase; color: #fff; white-space: nowrap; }
+@media (max-width: 900px) {
+  .v4rv-q { padding: 1.2rem .9rem .9rem; }
+  .v4rv-ghost { width: 110px; top: .5rem; right: .6rem; }
+  .v4rv-top { flex-wrap: wrap; gap: .6rem; }
+  .v4rv-slide p { font-size: 1.12rem; }
+  .v4rv-by { grid-template-columns: 42px minmax(0, 1fr) 38px; }
+  .v4rv-src { width: 38px; height: 38px; }
+}
+.v4rv-slide .v4rv-by { grid-template-columns: 46px minmax(0, 1fr) 40px; border-top: 1px solid rgba(241, 244, 242, .16); }
+@media (max-width: 900px) {
+  .v4rv-slide .v4rv-by { grid-template-columns: 42px minmax(0, 1fr) 38px; }
+  .v4rv-next { display: none; }
+  .v4rv-bar { margin-right: 0; }
+}

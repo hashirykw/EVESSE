@@ -15,22 +15,27 @@
         {% for r in C.REVIEWS %}{% set br = (C.GOOGLE.branches|selectattr('id', 'equalto', r.b)|first) %}
         <figure class="v4rv-pic{% if loop.first %} is-on{% endif %}"><img src="{{ img(r.p, True) }}" alt="Inside Evessé {{ br.name }}" loading="lazy" decoding="async"><figcaption><i></i>Inside Evessé · {{ br.name }}</figcaption></figure>
         {% endfor %}
-        <a class="v4rv-seal" href="{{ C.GOOGLE.branches[0].url }}" target="_blank" rel="noopener" aria-label="{{ C.GOOGLE.rating }} stars from {{ C.GOOGLE.count }} Google reviews">
-          <svg class="v4rv-seal__ring" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="rv-ring" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><text><textPath href="#rv-ring" textLength="284" lengthAdjust="spacing">GOOGLE REVIEWS · {{ C.GOOGLE.count }} PATIENTS · BOTH CLINICS · </textPath></text></svg>
-          <span class="v4rv-seal__c"><b>{{ C.GOOGLE.rating }}</b>{{ stars() }}</span>
+        <a class="v4rv-rate" href="{{ C.GOOGLE.branches[0].url }}" target="_blank" rel="noopener" aria-label="{{ C.GOOGLE.rating }} stars from {{ C.GOOGLE.count }} Google reviews">
+          <small><i></i>Google rating</small>
+          <span class="v4rv-rate__n"><b>{{ C.GOOGLE.rating }}</b><span>{{ stars() }}<em>out of 5</em></span></span>
+          <span class="v4rv-rate__f">{{ C.GOOGLE.count }} reviews · both clinics</span>
         </a>
       </div>
 
       <div class="v4rv-q">
-        <svg class="v4rv-mark" viewBox="0 0 64 48" aria-hidden="true"><path d="M27 4C14 8 4 18 4 31c0 8 5 13 11 13 6 0 10-4 10-10s-4-10-9-10c-1 0-2 0-3 .5C14 17 20 11 28 8zM59 4C46 8 36 18 36 31c0 8 5 13 11 13 6 0 10-4 10-10s-4-10-9-10c-1 0-2 0-3 .5C46 17 52 11 60 8z"/></svg>
+        <svg class="v4rv-ghost" viewBox="0 0 64 48" aria-hidden="true"><path d="M27 4C14 8 4 18 4 31c0 8 5 13 11 13 6 0 10-4 10-10s-4-10-9-10c-1 0-2 0-3 .5C14 17 20 11 28 8zM59 4C46 8 36 18 36 31c0 8 5 13 11 13 6 0 10-4 10-10s-4-10-9-10c-1 0-2 0-3 .5C46 17 52 11 60 8z"/></svg>
         <div class="v4rv-slides">
-          {% for r in C.REVIEWS %}{% set br = (C.GOOGLE.branches|selectattr('id', 'equalto', r.b)|first) %}
+          {% for r in C.REVIEWS %}{% set br = (C.GOOGLE.branches|selectattr('id', 'equalto', r.b)|first) %}{% set parts = r.q.split(r.h, 1) %}
           <figure class="v4rv-slide{% if loop.first %} is-on is-w{% endif %}" role="group" aria-roledescription="slide" aria-label="{{ loop.index }} of {{ loop.length }}"{% if not loop.first %} aria-hidden="true"{% endif %}>
-            <blockquote><p>{{ r.q }}</p></blockquote>
-            <figcaption>
+            <div class="v4rv-top">
+              <span class="v4rv-no"><i></i>Patient story <b>{{ '%02d' % loop.index }}</b></span>
+              <span class="v4rv-tag">{{ stars() }}<em>{{ r.t }}</em></span>
+            </div>
+            <blockquote><p>{{ parts[0] }}<mark>{{ r.h }}</mark>{{ parts[1] }}</p></blockquote>
+            <figcaption class="v4rv-by">
               <i class="v4rv-av" aria-hidden="true">{{ r.n[0] }}</i>
-              <span class="v4rv-who"><b>{{ r.n }}</b><small>Google review · {{ br.name }}</small></span>
-              <span class="v4rv-meta">{{ stars() }}<em>{{ r.t }}</em></span>
+              <span class="v4rv-who"><b>{{ r.n }}</b><small>Posted on Google · {{ br.name }} clinic</small></span>
+              <a class="v4rv-src" href="{{ br.url }}" target="_blank" rel="noopener" aria-label="Read {{ br.name }} reviews on Google"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
             </figcaption>
           </figure>
           {% endfor %}
@@ -38,8 +43,8 @@
         <div class="v4rv-ctl">
           <button class="v4rv-k v4rv-k--prev" type="button" data-rv="-1" aria-label="Previous review">{{ CH|safe }}</button>
           <button class="v4rv-k v4rv-k--on" type="button" data-rv="1" aria-label="Next review">{{ CH|safe }}</button>
-          <span class="v4rv-cnt" aria-live="polite"><b>01</b> / {{ '%02d' % C.REVIEWS|length }}</span>
           <span class="v4rv-bar" aria-hidden="true"><i></i></span>
+          <span class="v4rv-next" aria-live="polite"><small>Next</small><b>{{ C.REVIEWS[1].n }}</b></span>
         </div>
       </div>
     </div>

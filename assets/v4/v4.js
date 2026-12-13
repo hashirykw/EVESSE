@@ -438,13 +438,15 @@ $$('[data-campus-open]').forEach(f => f.addEventListener('click', () => { const 
 (function reviews() {
   const st = $('[data-rv-stage]'); if (!st) return;
   const sec = st.closest('.v4rv'), slides = $$('.v4rv-slide', st), pics = $$('.v4rv-pic', st), faces = $$('.v4rv-face', sec), n = slides.length;
-  const cnt = $('.v4rv-cnt b', st), bar = $('.v4rv-bar', st), DUR = 7000;
+  const bar = $('.v4rv-bar', st), DUR = 7000;
   let at = 0, timer = 0, vis = false, hover = false;
   bar.style.setProperty('--dur', DUR + 'ms');
   slides.forEach(s => {
-    const p = $('p', s), words = p.textContent.split(/(\s+)/); p.textContent = '';
-    let i = 0; words.forEach(w => { if (!w) return; if (/^\s+$/.test(w)) { p.appendChild(d.createTextNode(w)); return; } const sp = d.createElement('span'); sp.className = 'mw'; sp.textContent = w; sp.style.setProperty('--wd', Math.min(i++ * 26, 900) + 'ms'); p.appendChild(sp); });
+    const p = $('p', s), tw = d.createTreeWalker(p, NodeFilter.SHOW_TEXT), nodes = []; let i = 0;
+    while (tw.nextNode()) nodes.push(tw.currentNode);
+    nodes.forEach(n => { const f = d.createDocumentFragment(); n.nodeValue.split(/(\s+)/).forEach(w => { if (!w) return; if (/^\s+$/.test(w)) { f.appendChild(d.createTextNode(w)); return; } const sp = d.createElement('span'); sp.className = 'mw'; sp.textContent = w; sp.style.setProperty('--wd', Math.min(i++ * 26, 900) + 'ms'); f.appendChild(sp); }); n.parentNode.replaceChild(f, n); });
   });
+  const names = faces.map(f => f.title.split(' — ')[0]), nxt = $('.v4rv-next b', st);
   const run = () => { clearTimeout(timer); bar.classList.remove('is-run'); if (RM || !vis) return; void bar.offsetWidth; bar.classList.add('is-run'); if (!hover) timer = setTimeout(() => go(at + 1), DUR); };
   function go(i, write = true) {
     at = (i + n) % n;
@@ -452,7 +454,7 @@ $$('[data-campus-open]').forEach(f => f.addEventListener('click', () => { const 
     pics.forEach((p, k) => p.classList.toggle('is-on', k === at));
     faces.forEach((f, k) => { f.classList.toggle('is-on', k === at); f.setAttribute('aria-selected', k === at); });
     const fa = faces[at]; if (fa && fa.parentNode.scrollWidth > fa.parentNode.clientWidth) fa.parentNode.scrollTo({ left: fa.offsetLeft - fa.parentNode.clientWidth / 2 + fa.offsetWidth / 2, behavior: 'smooth' });
-    cnt.textContent = String(at + 1).padStart(2, '0');
+    if (nxt) nxt.textContent = names[(at + 1) % n];
     run();
   }
   $$('[data-rv]', st).forEach(b => b.addEventListener('click', () => go(at + +b.dataset.rv)));
