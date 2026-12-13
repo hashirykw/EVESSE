@@ -461,3 +461,27 @@ FAQS = [
     ("Is my visit private?", "Yes. Consultations are private, and photos are only ever shared with your written consent."),
     ("How do I book?", "WhatsApp the branch you prefer, call, or tell our concierge chat what you'd like — the team will call you back."),
 ]
+
+# ── Real Google reviews (Google Maps, read 14 Dec 2026). Text is the reviewer's own words;
+#    "…" marks where a long review was shortened. Names as shown on Google, surname to an initial.
+GOOGLE = {
+    "rating": "4.8", "count": 129,
+    "branches": [
+        {"id": "dha", "name": "DHA Phase 6", "rating": "4.8", "count": 46, "url": "https://maps.google.com/?cid=4270844223251784672"},
+        {"id": "north", "name": "North Nazimabad", "rating": "4.8", "count": 83, "url": "https://maps.google.com/?cid=14174147635597650652"},
+    ],
+}
+REVIEWS = [
+    {"n": "Aqib", "b": "north", "t": "Melasma", "q": "We are visiting here from 8 years now. Dr.Faria Khan is a very dedicated and knowledgeable dermatologist. She cured my wife's 15 years old melasma in only two sittings. Surely best dermatologist of Karachi"},
+    {"n": "Kamran K.", "b": "dha", "t": "Laser hair removal", "q": "Dr.faria is super honest and very knowledgeable she said no to my wife on unnecessary treatments. She got laser hair removal and skin whitening drips from here and we are more than satisfied."},
+    {"n": "Kalpana K.", "b": "north", "t": "Morpheus8", "q": "I had the Morpheus8 procedure done by Dr. Faria and I’m extremely satisfied with the results. The outcome is outstanding. She is kind, caring, and very …"},
+    {"n": "Mazhar A.", "b": "dha", "t": "Family patients", "q": "Been going to her with my mother from around 6 years now, very professional and dedicated team offering international standard treatments under leadership of Dr. Faria Khan"},
+    {"n": "Riya D.", "b": "north", "t": "Pigmentation", "q": "I had facial pigmentation and an uneven skin tone. With Dr. Faria Khan at EVESSE aesthetic clinic's regular treatments, my skin has improved significantly. I highly recommend her to anyone looking for effective skin care. I just love my results"},
+    {"n": "Dilawar S.", "b": "north", "t": "Glass skin facial", "q": "It was my friend’s wedding, and I was really worried about my skin, wondering where I could get a glass skin facial. Then I saw their Instagram post and decided to visit their clinic. Believe me, the experience was totally worth it ♥️"},
+    {"n": "Alvina J.", "b": "dha", "t": "Q-switch laser", "q": "I had a wonderful experience at Evess Aesthetic Clinic by Dr. Faria Khan. The clinic has a professional and welcoming environment, and the staff are very friendly and cooperative. I am very happy with the services, including Q-switch laser …"},
+    {"n": "Farhan R.", "b": "north", "t": "Laser hair removal", "q": "Have been visiting a lot of dermatologists but Dr.Faria Khan and her team has been exceptional. Their laser hair removal is excellent very experienced and professional"},
+    {"n": "Mustafeeza K.", "b": "dha", "t": "Skin brightening", "q": "Best dermatologist of karachi. Highly satisfied 💯 they are the best when it comes to laser hair removal and skin brightening drips. Front desk officers are so professional too …"},
+    {"n": "Usmaan K.", "b": "north", "t": "Consultation", "q": "Dr.Faria Khan is a very pleasant personality and carries herself with true professionalism. From the very first consultation, it was clear that she knows exactly what she’s doing and pays close attention to every detail."},
+    {"n": "Nida S.", "b": "dha", "t": "HydraFacial", "q": "I had an amazing experience at Evesse Aesthetic Clinic by Dr. Faria Khan! I got a HydraFacial, and I was genuinely impressed with the entire experience. …"},
+    {"n": "Shahid K.", "b": "north", "t": "Consultation", "q": "I visited evasse, the environment was cozy, staff were obliging. I've been facing severe skin issues, however, Dr faria's consultation really helps me out. I'm looking forward to proceeding my treatment."},
+]

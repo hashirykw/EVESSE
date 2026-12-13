@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+{% from 'partials/icons.html' import i %}
+{% from 'partials/icons3d.html' import i3 %}
+{% from 'v4/_tx.html' import arrow %}
+{% block main %}
+{# hero: the promise on the left, the booking card on the right — the form is above the fold on every screen #}
+<section class="v4s v4b-hero" aria-labelledby="b-h">
+  <div class="v4s__in v4b-hero__in">
+    <div class="v4b-hero__txt">
+      <nav class="v4g-crumb" aria-label="Breadcrumb"><a href="{{ base }}">Home</a><i aria-hidden="true"></i><span aria-current="page">Book</span></nav>
+      <h1 id="b-h" class="v4-h v4s__h"><span class="v4-h__script">begin with a</span><span class="v4-h__big">Consultation</span></h1>
+      <p class="v4s__lede">Choose a clinic and a treatment. Your request opens in WhatsApp, ready to send, and Dr Faria's team confirms your time.</p>
+      <ol class="v4b-steps">
+        <li><i>{{ i3('steth') }}</i><span><small>01</small><b>Choose</b>a clinic and a treatment — or "not sure"</span></li>
+        <li><i>{{ i3('wa') }}</i><span><small>02</small><b>Send</b>your request, already written, on WhatsApp</span></li>
+        <li><i>{{ i3('calendar') }}</i><span><small>03</small><b>Confirm</b>the team replies with your time and plan</span></li>
+      </ol>
+      <a class="v4b-proof" href="#reviews">
+        <b>{{ C.GOOGLE.rating }}</b>
+        <span class="v4r-stars" aria-hidden="true">{% for _ in range(5) %}<svg viewBox="0 0 20 20"><path d="M10 1.8l2.5 5.3 5.8.7-4.3 4 1.1 5.7L10 14.7l-5.1 2.8 1.1-5.7-4.3-4 5.8-.7z"/></svg>{% endfor %}</span>
+        <small>{{ C.GOOGLE.count }} Google reviews · {{ C.DOCTOR.years }} years in dermatology</small>
+      </a>
+    </div>
+
+    <form class="ev-book v4s-card v4s-form v4b-form" novalidate aria-labelledby="bf-h">
+      <div class="v4-zone__top"><span class="v4-zone__live"><i aria-hidden="true"></i>Booking request</span><span class="v4-meet__since">Replies on WhatsApp</span></div>
+      <h2 id="bf-h" class="v4s-form__h">Request your consultation</h2>
+      <div class="ev-book__grid">
+        <div class="ev-field"><label for="bk-n">Full name</label><input id="bk-n" name="name" required autocomplete="name"></div>
+        <div class="ev-field"><label for="bk-p">Phone / WhatsApp</label><input id="bk-p" name="phone" type="tel" required autocomplete="tel" placeholder="03XX XXXXXXX"></div>
+        <div class="ev-field"><label>Clinic</label><div class="ev-book__branch"></div></div>
+        <div class="ev-field"><label>Treatment</label><div class="ev-book__tx"></div></div>
+        <div class="ev-field full"><label for="bk-m">Anything we should know? (optional)</label><textarea id="bk-m" name="note" rows="3"></textarea></div>
+      </div>
+      <button class="v4-mbook v4-mbook--nav v4-mbook--hero v4s-form__send" type="submit" data-cue="plip"><i class="v4-mbook__cal">{{ i3('wa') }}</i><span class="v4-mbook__t"><b>Send request on WhatsApp</b></span>{{ arrow() }}</button>
+      <p class="ev-book__ok" hidden>Your request is ready in WhatsApp — press send and the team will confirm your time.</p>
+      <p class="v4s-form__fine">We use your details only to arrange your visit.</p>
+    </form>
+  </div>
+</section>
+
+{# reach a clinic directly — two quick cards #}
+<section class="v4s v4b-direct" aria-labelledby="bd-h">
+  <div class="v4s__in">
+    <h2 id="bd-h" class="v4-h v4s__h v4b-direct__h"><span class="v4-h__script">or reach a clinic</span><span class="v4-h__big">Directly</span></h2>
+    <div class="v4b-direct__grid">
+      {% for b in C.BRANCHES %}
+      <article class="v4b-cl">
+        <figure><img src="{{ img(b.home_img or b.img) }}" alt="Evessé {{ b.name }}" loading="lazy" decoding="async"></figure>
+        <div class="v4b-cl__b">
+          <small>{{ b.label }}</small>
+          <h3>{{ b.name }}</h3>
+          <p>{{ b.addr }}</p>
+          <div class="v4s-clinic__act">
+            <a class="v4s-key v4s-key--on" href="https://wa.me/{{ b.wa }}" target="_blank" rel="noopener"><i>{{ i3('wa') }}</i><span>WhatsApp</span></a>
+            <a class="v4s-key" href="tel:{{ b.tel }}"><i>{{ i3('phone') }}</i><span>Call</span></a>
+            <a class="v4s-key" href="{{ b.map }}" target="_blank" rel="noopener"><i>{{ i3('pin') }}</i><span>Directions</span></a>
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% include 'v4/_reviews.html' %}
+
+{# questions people ask before booking #}
+<section class="v4s v4b-faq" aria-labelledby="bq-h">
+  <div class="v4s__in v4b-faq__in">
+    <h2 id="bq-h" class="v4-h v4s__h"><span class="v4-h__script">before you</span><span class="v4-h__big">Book</span></h2>
+    <div class="v4s-faq">
+      {% for q, a in C.FAQS %}
+      <div class="ev-acc v4s-acc"><button type="button" aria-expanded="false"><span>{{ q }}</span><i aria-hidden="true"></i></button><div class="ev-acc__p"><p>{{ a }}</p></div></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

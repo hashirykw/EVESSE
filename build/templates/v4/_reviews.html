@@ -1,0 +1,36 @@
+{# Real Google reviews from both clinics — rating card + two drifting rows of review cards #}
+{% from 'partials/icons3d.html' import i3 %}
+{% macro stars(cls='') -%}<span class="v4r-stars {{ cls }}" role="img" aria-label="5 out of 5 stars">{% for _ in range(5) %}<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.8l2.5 5.3 5.8.7-4.3 4 1.1 5.7L10 14.7l-5.1 2.8 1.1-5.7-4.3-4 5.8-.7z"/></svg>{% endfor %}</span>{%- endmacro %}
+{% macro card(r) -%}{% set br = (C.GOOGLE.branches|selectattr('id', 'equalto', r.b)|first) %}
+<article class="v4r-card">
+  <header>{{ stars() }}<span class="v4r-card__t">{{ r.t }}</span></header>
+  <p>{{ r.q }}</p>
+  <footer><i class="v4r-av" aria-hidden="true">{{ r.n[0] }}</i><span><b>{{ r.n }}</b><small>Google review · {{ br.name }}</small></span></footer>
+</article>
+{%- endmacro %}
+<section class="v4s v4r" id="reviews" aria-labelledby="rv-h">
+  <span class="v4s-clinics__dr v4r-dr" aria-hidden="true">4.8 Google</span>
+  <div class="v4s__in v4r__head">
+    <div class="v4r__txt">
+      <h2 id="rv-h" class="v4-h v4s__h"><span class="v4-h__script">in their words</span><span class="v4-h__big">Patient reviews</span></h2>
+      <p class="v4s__lede">Real reviews from Google, from patients at both clinics — unedited, in their own words.</p>
+    </div>
+    <div class="v4r-score">
+      <div class="v4r-score__big"><b>{{ C.GOOGLE.rating }}</b><span>{{ stars('v4r-stars--lg') }}<small>{{ C.GOOGLE.count }} Google reviews</small></span></div>
+      <ul>
+        {% for b in C.GOOGLE.branches %}
+        <li><a href="{{ b.url }}" target="_blank" rel="noopener"><i class="v4r-score__ic">{{ i3('pin') }}</i><span><b>{{ b.name }}</b><small>{{ b.rating }} ★ · {{ b.count }} reviews</small></span><em>Read on Google<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></em></a></li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+  {% set half = (C.REVIEWS|length / 2)|round(0, 'ceil')|int %}
+  <div class="v4r-rows">
+    {% for row in [C.REVIEWS[:half], C.REVIEWS[half:]] %}
+    <div class="v4r-row{% if loop.index == 2 %} v4r-row--rev{% endif %}"><div class="v4r-track">
+      {% for r in row %}{{ card(r) }}{% endfor %}
+      <span class="v4r-dup" aria-hidden="true">{% for r in row %}{{ card(r) }}{% endfor %}</span>
+    </div></div>
+    {% endfor %}
+  </div>
+</section>
