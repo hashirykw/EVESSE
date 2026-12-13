@@ -1383,3 +1383,15 @@ html { scrollbar-color: auto; scrollbar-width: auto; }
 .ev-lb__list li.is-lead.has-sub b { font: 700 .62rem/1.25 "Jost", system-ui, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #2f3634; }
 .ev-lb__list li.is-lead.has-sub small { font: 500 .76rem/1.3 "Jost", system-ui, sans-serif; letter-spacing: 0; text-transform: none; color: #56615d; opacity: 1; }
 .v4s-gal .ev-fan__count { color: rgba(241, 244, 242, .7); } .v4s-gal .ev-fan__count b { color: #fff; font-size: 1.8rem; }
+
+/* DR FARIA wordmark — outlined, written once across the gallery → campuses join */
+.v4s-clinics { --drs: clamp(3.4rem, 12.5vw, 13rem); padding-top: calc(var(--drs) * .5); }
+.v4s-clinics__dr { position: absolute; z-index: 0; left: 50%; top: calc(var(--drs) * -.42); transform: translateX(-50%); pointer-events: none; white-space: nowrap;
+  font: 500 var(--drs)/.8 "Bodoni Moda", Georgia, serif; font-variation-settings: "opsz" 28; letter-spacing: .04em; text-transform: uppercase;
+  color: rgba(246, 244, 238, .1); -webkit-text-stroke: 1px rgba(246, 244, 238, .42); }
+.v4s-clinics .v4s__in { position: relative; z-index: 1; }
+.v4s-gal { position: relative; z-index: 1; }
+@media (max-width: 760px) { .v4s-clinics { padding-top: calc(var(--drs) * .62); } }
+.v4s-gal { z-index: auto; }
+.v4s-clinics__dr { z-index: 2; }
+.v4s-clinics .v4s__in { z-index: 3; }
