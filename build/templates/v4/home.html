@@ -46,10 +46,20 @@
 <section class="v4-vision" aria-labelledby="vis-h">
   <div class="v4-vis">
     <img class="v4-vis__img" src="{{ img('lib/v4-profile') }}" alt="" aria-hidden="true" loading="lazy">
+    <img class="v4-vis__scan" src="{{ img('lib/v4-profile') }}" alt="" aria-hidden="true" loading="lazy">
+    <span class="v4-vis__lens" aria-hidden="true"><i></i><b class="v4-vis__xy">x 0.00 · y 0.00</b></span>
+    <span class="v4-vis__sweep" aria-hidden="true"></span>
     <span class="v4-vis__grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
-    <span class="v4-tag v4-tag--vis" style="--x:6%;--y:16%">Dermatologist-led</span>
-    <span class="v4-tag v4-tag--vis" style="--x:31%;--y:47%">Skin · Hair · Weight-loss</span>
-    <span class="v4-tag v4-tag--vis" style="--x:9%;--y:78%">2 clinics · Karachi</span>
+    <span class="v4-vis__bar" aria-hidden="true"><b>Evessé · skin study</b><span>DHA Phase 6 · North Nazimabad</span><span>01 / 03</span></span>
+    <svg class="v4-vis__leads" viewBox="0 0 1536 1018" preserveAspectRatio="xMinYMid slice" aria-hidden="true">
+      <path d="M150 250 H300 L398 330"/><circle cx="398" cy="330" r="4"/><circle class="pulse" cx="398" cy="330" r="4"/>
+      <path d="M150 455 H330 L450 415"/><circle cx="450" cy="415" r="4"/><circle class="pulse" cx="450" cy="415" r="4"/>
+      <path d="M150 650 H360 L520 560"/><circle cx="520" cy="560" r="4"/><circle class="pulse" cx="520" cy="560" r="4"/>
+    </svg>
+    <span class="v4-tag v4-tag--lead" style="--x:2.2%;--y:22.6%"><em>01</em>Tone</span>
+    <span class="v4-tag v4-tag--lead" style="--x:2.2%;--y:42.7%"><em>02</em>Texture</span>
+    <span class="v4-tag v4-tag--lead" style="--x:2.2%;--y:61.9%"><em>03</em>Contour</span>
+    <span class="v4-vis__foot" aria-hidden="true"><span>● Dermatologist-led</span><span>● Consultation first</span><span>● 2 clinics · Karachi</span></span>
     <div class="v4-vis__txt">
       <h2 id="vis-h" class="v4-vis__h">Every plan begins<br>with a consultation</h2>
       <ol class="v4-vis__ol">

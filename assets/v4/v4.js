@@ -48,6 +48,22 @@ function count() {
 /* scroll cue: glide down to Dr Faria */
 $$('[data-scroll-to]').forEach(a => a.addEventListener('click', e => { const t = $(a.dataset.scrollTo); if (!t) return; e.preventDefault(); window.__lenis ? __lenis.scrollTo(t, { duration: 1.4 }) : t.scrollIntoView({ behavior: RM ? 'auto' : 'smooth' }); }));
 
+/* consultation panel: the scan lens follows the pointer; with no pointer it drifts slowly over the face */
+(function lens() {
+  const v = $('.v4-vis'); if (!v) return; const xy = $('.v4-vis__xy', v);
+  let hover = false, tx = 0, ty = 0, x = 0, y = 0, raf = 0, t0 = performance.now(), on = false;
+  const set = (px, py) => { v.style.setProperty('--mx', px + 'px'); v.style.setProperty('--my', py + 'px'); if (xy) { const r = v.getBoundingClientRect(); xy.textContent = 'x ' + (px / r.width).toFixed(2) + ' · y ' + (py / r.height).toFixed(2); } };
+  const tick = now => {
+    raf = requestAnimationFrame(tick); const r = v.getBoundingClientRect(), mob = r.width < 900;
+    if (!hover) { const k = (now - t0) / 1000, faceW = mob ? r.width : r.width * .34, faceH = mob ? r.width * .62 : r.height; tx = faceW * (mob ? .42 : .82) + Math.sin(k * .45) * faceW * .16; ty = faceH * (mob ? .42 : .4) + Math.sin(k * .7 + 1) * faceH * .12; }
+    x += (tx - x) * (RM ? 1 : .12); y += (ty - y) * (RM ? 1 : .12); set(x, y);
+  };
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !on) { on = true; raf = requestAnimationFrame(tick); } else if (!e.isIntersecting && on) { on = false; cancelAnimationFrame(raf); } }));
+  io.observe(v);
+  v.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const r = v.getBoundingClientRect(); hover = true; tx = e.clientX - r.left; ty = e.clientY - r.top; });
+  v.addEventListener('pointerleave', () => { hover = false; t0 = performance.now(); });
+})();
+
 /* clinic tour modal */
 (function vmodal() {
   const m = $('.v4-vmodal'); if (!m) return; const vid = $('video', m), t = $('.v4-vmodal__t', m); let last = null;

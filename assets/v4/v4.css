@@ -675,3 +675,50 @@ html { scrollbar-color: auto; scrollbar-width: auto; }
 .v4-meet { background: #4b5552 url("/assets/gen/v4-sage-paper.webp") center top / max(1600px, 100vw) auto fixed; }
 .v4-vision { background: linear-gradient(180deg, rgba(20, 10, 7, 0) 80%, var(--scene) 100%), #4b5552 url("/assets/gen/v4-sage-paper.webp") center top / max(1600px, 100vw) auto fixed; }
 @media (max-width: 900px) { .v4-tag--vis:nth-of-type(n+2) { display: none; } .v4-tag--vis { top: calc(62vw * .16); } }
+
+/* ── consultation panel, alive: a scan lens follows the cursor (and drifts on its own), revealing a cool analysis layer;
+      leader lines from numbered notes to pulsing points on the skin; an in-frame mono bar; a soft breath on the portrait ── */
+.v4-vis { --mx: 30%; --my: 38%; }
+.v4-vis__img { animation: v4-breathe 14s ease-in-out infinite; transform-origin: 30% 40%; }
+@keyframes v4-breathe { 50% { transform: scale(1.025); } }
+.v4-vis__scan { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 0 30%; z-index: -1; pointer-events: none;
+  filter: grayscale(.55) contrast(1.35) brightness(1.18) sepia(.15) hue-rotate(110deg) saturate(1.6);
+  -webkit-mask-image: radial-gradient(circle 150px at var(--mx) var(--my), #000 0 55%, transparent 100%); mask-image: radial-gradient(circle 150px at var(--mx) var(--my), #000 0 55%, transparent 100%);
+  animation: v4-breathe 14s ease-in-out infinite; transform-origin: 30% 40%; opacity: .95; transition: opacity .5s; }
+.v4-vis__lens { position: absolute; left: var(--mx); top: var(--my); width: 220px; height: 220px; margin: -110px 0 0 -110px; z-index: 1; pointer-events: none; border-radius: 50%;
+  border: 1px solid rgba(220, 245, 236, .55); box-shadow: 0 0 0 6px rgba(220, 245, 236, .06), inset 0 0 40px rgba(180, 235, 215, .18);
+  background: radial-gradient(circle, transparent 0 60%, rgba(180, 235, 215, .08) 100%), repeating-linear-gradient(0deg, rgba(220, 245, 236, .07) 0 1px, transparent 1px 7px); }
+.v4-vis__lens i { position: absolute; inset: 0; }
+.v4-vis__lens i::before, .v4-vis__lens i::after { content: ""; position: absolute; background: rgba(220, 245, 236, .55); }
+.v4-vis__lens i::before { left: 50%; top: -14px; width: 1px; height: calc(100% + 28px); -webkit-mask: linear-gradient(transparent 0 6%, #000 6% 38%, transparent 38% 62%, #000 62% 94%, transparent 94%); mask: linear-gradient(transparent 0 6%, #000 6% 38%, transparent 38% 62%, #000 62% 94%, transparent 94%); }
+.v4-vis__lens i::after { top: 50%; left: -14px; height: 1px; width: calc(100% + 28px); -webkit-mask: linear-gradient(90deg, transparent 0 6%, #000 6% 38%, transparent 38% 62%, #000 62% 94%, transparent 94%); mask: linear-gradient(90deg, transparent 0 6%, #000 6% 38%, transparent 38% 62%, #000 62% 94%, transparent 94%); }
+.v4-vis__lens::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border-top: 1px solid rgba(220, 245, 236, .9); animation: v4-spin 3.2s linear infinite; }
+.v4-vis__xy { position: absolute; left: calc(100% + 10px); top: 46%; font: 500 .56rem/1 var(--mono); letter-spacing: .08em; color: rgba(236, 248, 243, .9); white-space: nowrap; background: rgba(47, 54, 52, .45); padding: .3rem .45rem; border-radius: 3px; }
+.v4-vis__sweep { position: absolute; left: 0; width: 52%; top: 0; height: 2px; z-index: 0; pointer-events: none; background: linear-gradient(90deg, transparent, rgba(220, 245, 236, .55) 40%, rgba(220, 245, 236, .55) 70%, transparent);
+  box-shadow: 0 0 18px rgba(200, 240, 225, .5); opacity: 0; animation: v4-sweep 7s cubic-bezier(.45, 0, .2, 1) infinite; }
+@keyframes v4-sweep { 0% { top: 8%; opacity: 0; } 8% { opacity: .9; } 55% { top: 86%; opacity: .7; } 62%, 100% { top: 88%; opacity: 0; } }
+.v4-vis__leads { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; fill: none; stroke: rgba(246, 244, 238, .55); stroke-width: 1.2; }
+.v4-vis__leads circle { fill: #eaf6f1; stroke: none; }
+.v4-vis__leads .pulse { fill: none; stroke: rgba(234, 246, 241, .8); stroke-width: 1; transform-box: fill-box; transform-origin: center; animation: v4-pulse 2.4s cubic-bezier(.16, 1, .3, 1) infinite; }
+.v4-vis__leads .pulse:nth-of-type(4) { animation-delay: .8s; } .v4-vis__leads .pulse:nth-of-type(6) { animation-delay: 1.6s; }
+@keyframes v4-pulse { 0% { transform: scale(1); opacity: .9; } 100% { transform: scale(4.5); opacity: 0; } }
+.v4-tag--lead { z-index: 2; font-size: .6rem; letter-spacing: .14em; gap: .5rem; background: rgba(47, 54, 52, .5); }
+.v4-tag--lead::before { display: none; }
+.v4-tag--lead em { font-style: normal; color: #c9d3cd; }
+.v4-vis__bar { position: absolute; left: 4%; right: 4%; top: 2.2%; z-index: 2; display: flex; justify-content: space-between; gap: 1rem; font: 500 .6rem/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: rgba(246, 244, 238, .78); }
+.v4-vis__bar b { font-weight: 600; color: #f6f4ee; }
+.v4-vis__foot { position: absolute; left: 4%; bottom: 14.5%; z-index: 2; display: flex; gap: 1.6rem; font: 500 .58rem/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: rgba(246, 244, 238, .78); }
+.v4-vis__foot span { white-space: nowrap; }
+.v4-vis:hover .v4-vis__lens { border-color: rgba(230, 250, 242, .8); }
+@media (prefers-reduced-motion: reduce) { .v4-vis__img, .v4-vis__scan, .v4-vis__sweep, .v4-vis__leads .pulse, .v4-vis__lens::after { animation: none; } }
+@media (max-width: 900px) {
+  .v4-vis__scan { position: absolute; height: 62vw; min-height: 300px; object-position: 8% 30%; }
+  .v4-vis__leads, .v4-tag--lead, .v4-vis__foot { display: none; }
+  .v4-vis__lens { width: 140px; height: 140px; margin: -70px 0 0 -70px; }
+  .v4-vis__xy { display: none; }
+  .v4-vis__sweep { width: 100%; animation-name: v4-sweep-m; }
+  @keyframes v4-sweep-m { 0% { top: 4%; opacity: 0; } 8% { opacity: .9; } 50% { top: calc(62vw - 4%); opacity: .7; } 56%, 100% { opacity: 0; } }
+  .v4-vis__bar { top: 1.2rem; font-size: .48rem; } .v4-vis__bar span:nth-child(2) { display: none; }
+}
+.v4-vis__scan { filter: grayscale(.9) contrast(1.4) brightness(1.12) sepia(.22) hue-rotate(115deg) saturate(.85); opacity: .9; }
+@media (max-width: 900px) { .v4-vis__scan { -webkit-mask-image: radial-gradient(circle 82px at var(--mx) var(--my), #000 0 55%, transparent 100%); mask-image: radial-gradient(circle 82px at var(--mx) var(--my), #000 0 55%, transparent 100%); } }
