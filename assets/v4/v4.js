@@ -174,6 +174,10 @@ $$('[data-scroll-to]').forEach(a => a.addEventListener('click', e => { const t =
   new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting && !on) { on = true; measure(); raf = requestAnimationFrame(tick); } else if (!en.isIntersecting && on) { on = false; cancelAnimationFrame(raf); } }), { rootMargin: '20% 0px' }).observe(sec);
 })();
 
+/* FAQ: one answer open at a time */
+$$('.v4s-faq').forEach(f => f.addEventListener('click', e => { const b = e.target.closest('.ev-acc > button'); if (!b) return; const me = b.parentNode;
+  $$('.ev-acc.is-open', f).forEach(a => { if (a === me) return; a.classList.remove('is-open'); $('button', a).setAttribute('aria-expanded', 'false'); $('.ev-acc__p', a).style.maxHeight = '0px'; }); }));
+
 /* clinic tour modal */
 (function vmodal() {
   const m = $('.v4-vmodal'); if (!m) return; const vid = $('video', m), t = $('.v4-vmodal__t', m); let last = null;

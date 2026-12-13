@@ -283,17 +283,17 @@
       if (liveIO) liveIO.disconnect();
       if (touch()) { liveIO = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('is-live', e.intersectionRatio > .6)), { root: fan, threshold: [.6] }); $$('.ev-fcard', fan).forEach(c => liveIO.observe(c)); }
     }
-    function deal() { if (!window.gsap || RM) return; const ins = $$('.ev-fcard__in', fan), w = fan.clientWidth, deck = !touch(); gsap.fromTo(ins, { y: 170, x: (k, el) => deck ? (50 - parseFloat(el.parentNode.style.getPropertyValue('--x'))) / 100 * w : 0, rotation: k => -ROT[k % 7] * 2, opacity: 0 }, { y: 0, x: 0, rotation: 0, opacity: 1, duration: 1.15, ease: 'expo.out', stagger: .07, overwrite: true }); }
+    function deal() { if (!window.gsap || RM) return; const ins = $$('.ev-fcard__in', fan), w = fan.clientWidth, deck = !touch(); gsap.fromTo(ins, { y: deck ? 170 : 0, x: (k, el) => deck ? (50 - parseFloat(el.parentNode.style.getPropertyValue('--x'))) / 100 * w : 0, rotation: k => deck ? -ROT[k % 7] * 2 : 0, opacity: 0 }, { y: 0, x: 0, rotation: 0, opacity: 1, duration: 1.15, ease: 'expo.out', stagger: .07, overwrite: true }); }
     function show(i, anim) {
       if (i === cur) return; const go = () => { cur = i; render(i); if (anim) deal(); };
       const ins = $$('.ev-fcard__in', fan);
-      if (anim && window.gsap && !RM && ins.length) gsap.to(ins, { y: 90, opacity: 0, duration: .3, ease: 'power2.in', stagger: .025, onComplete: go }); else go();
+      if (anim && window.gsap && !RM && ins.length) gsap.to(ins, { y: touch() ? 0 : 90, opacity: 0, duration: .3, ease: 'power2.in', stagger: .025, onComplete: go }); else go();
     }
     show(0, false);
     fan.addEventListener('pointerover', e => { if (!touch()) fan.classList.toggle('is-hovering', !!e.target.closest('.ev-fcard')); });
     fan.addEventListener('pointerleave', () => fan.classList.remove('is-hovering'));
     let dealt = false; new IntersectionObserver((es, o) => { if (es[0].isIntersecting && !dealt) { dealt = true; deal(); o.disconnect(); } }, { threshold: .25 }).observe(fan);
-    if (window.gsap && !RM) gsap.set($$('.ev-fcard__in', fan), { opacity: 0, y: 170 });
+    if (window.gsap && !RM) gsap.set($$('.ev-fcard__in', fan), { opacity: 0, y: touch() ? 0 : 170 });
     function lbShow(i) { gi = (i + list.length) % list.length; const [p, cap] = list[gi]; lbImg.src = src(p); lbImg.alt = cap; lbCap.textContent = cap; lbNum.textContent = (gi + 1) + ' / ' + list.length; }
     function openLB(i, from) { lastFocus = from; lb.hidden = false; requestAnimationFrame(() => lb.classList.add('is-open')); lenis && lenis.stop(); lbShow(i); $('.ev-lb-view__close', lb).focus(); }
     function closeLB() { lb.classList.remove('is-open'); setTimeout(() => lb.hidden = true, 320); lenis && lenis.start(); lastFocus && lastFocus.focus({ preventScroll: true }); }

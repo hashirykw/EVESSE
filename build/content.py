@@ -44,7 +44,7 @@ BRANCHES = [
         "map": "https://www.google.com/maps/search/?api=1&query=Evesse+Aesthetic+Clinic+Bukhari+Commercial+Phase+6+DHA+Karachi",
         # approximate area point (Bukhari Commercial) used only to compare distances — replace with the exact pin
         "lat": 24.7957, "lng": 67.0634,
-        "img": "lib/dha-reception-moss-wall-c", "img2": "lib/gold-sign-moss-wall",
+        "img": "lib/dha-reception-moss-wall-c", "home_img": "lib/glass-block-logo", "img2": "lib/gold-sign-moss-wall",
         "note": "Moss wall, backlit gold script, walnut reception, laser suite and skincare pharmacy.",
         "hours": None,  # TODO confirm
     },

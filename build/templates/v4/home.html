@@ -197,7 +197,7 @@
     <div class="v4s-clinics__grid">
       {% for b in C.BRANCHES %}
       <article class="v4s-clinic" id="{{ b.id }}">
-        <span class="v4s-clinic__img"><img src="{{ img(b.img, True) }}" alt="Evessé {{ b.name }}" loading="lazy"></span>
+        <span class="v4s-clinic__img"><img src="{{ img(b.home_img or b.img) }}" alt="Evessé {{ b.name }}" loading="lazy"></span>
         <div class="v4s-card v4s-clinic__b">
           <div class="v4-zone__top"><span class="v4-zone__live"><i aria-hidden="true"></i>{{ b.label }}</span><span class="v4-meet__since">{% for p in b.phones %}<a href="tel:{{ p|tel }}">{{ p }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</span></div>
           <h3>Evessé {{ b.name }}</h3>
