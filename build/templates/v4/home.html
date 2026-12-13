@@ -33,14 +33,12 @@
       <ol class="v4-meet__ol"><li><i>01</i>Consultant Dermatologist</li><li><i>02</i>American Board Certified Aesthetic Physician</li></ol>
       <p class="v4-meet__cred">MBBS · Dow<i aria-hidden="true"></i>MCPS · Dermatology<i aria-hidden="true"></i>MHPE · AKUH</p>
       <div class="v4-meet__glance">
-        <div class="v4-zone__top"><span class="v4-zone__live"><i aria-hidden="true"></i>At a glance</span><span class="v4-meet__since">Consultant Dermatologist</span></div>
-        <div class="v4-gl">
-          <div class="v4-gl__hero"><b class="v4-gl__n">11<sup>+</sup></b><span class="v4-gl__w"><em>years of</em><strong>Excellence</strong><small>in dermatology &amp; aesthetic medicine</small></span></div>
-          <ul class="v4-gl__row">
-            <li><b>2</b><span>Clinics in Karachi</span></li>
-            <li><b>94K<sup>+</sup></b><span>On Instagram</span></li>
-          </ul>
-        </div>
+        <div class="v4-zone__top"><span class="v4-zone__live"><i aria-hidden="true"></i>At a glance</span><span class="v4-meet__since">11+ years in dermatology</span></div>
+        <ul class="v4-data">
+          <li><b>11<sup>+</sup></b><span>Years of excellence</span></li>
+          <li><b>2</b><span>Clinics in Karachi</span></li>
+          <li><b>94K<sup>+</sup></b><span>On Instagram</span></li>
+        </ul>
       </div>
       <blockquote class="v4-meet__q"><p>{{ C.DOCTOR.quote }}</p></blockquote>
       <div class="v4-vis__cta">
@@ -64,6 +62,7 @@
 {% set zs = [] %}{% for n, c, dsc, tx, x, y in ZONES %}{% set nm = [] %}{% for s in tx %}{% set _ = nm.append(BY[s].name) %}{% endfor %}{% set _ = zs.append({'n': n, 'c': c, 'd': dsc, 'x': x, 'y': y, 'tx': nm, 'u': tx}) %}{% endfor %}
 {% set z0 = ZONES[0] %}
 <section class="v4-vision" aria-labelledby="vis-h">
+  <span class="v4-vis__dr v4-vis__yr" aria-hidden="true">11+ Years</span>
   <div class="v4-vis">
     <div class="v4-vis__media">
       <div class="v4-vis__stage">

@@ -1431,3 +1431,19 @@ html { scrollbar-color: auto; scrollbar-width: auto; }
 .v4-hero__cred { margin-top: .75rem; }
 @media (max-width: 700px) { .v4-hero__cred { margin-top: .55rem; } }
 .v4-gl__n sup, .v4-gl__row b sup { font: 500 .34em/1 "Jost", system-ui, sans-serif; color: #bfe6d6; vertical-align: 1.35em; margin-left: .06em; }
+
+/* ══ At a glance — the original three stats, evenly aligned ══ */
+.v4-meet__glance .v4-data { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; justify-content: stretch; }
+.v4-meet__glance .v4-data li { display: grid; grid-template-rows: auto auto; justify-items: center; align-content: start; gap: .6rem; padding: 0 .5rem; text-align: center; }
+.v4-meet__glance .v4-data li + li { border-left: 1px solid rgba(241, 244, 242, .2); }
+.v4-meet__glance .v4-data b { display: flex; align-items: flex-start; justify-content: center; height: 1em; line-height: 1; }
+.v4-meet__glance .v4-data b sup { font: 500 .42em/1 "Jost", system-ui, sans-serif; color: #bfe6d6; margin: .1em 0 0 .06em; vertical-align: 0; }
+.v4-meet__glance .v4-data span { display: block; max-width: 11em; min-height: 2.7em; line-height: 1.35; }
+
+/* ══ 11+ YEARS — outlined, written once across the Dr Faria → skin study join ══ */
+.v4-vision { --drs: clamp(3.2rem, 11vw, 11.5rem); }
+.v4-vis__yr { position: absolute; z-index: 4; left: 50%; top: -.52em; transform: translateX(-50%); pointer-events: none; white-space: nowrap;
+  font: 500 var(--drs)/.8 "Bodoni Moda", Georgia, serif; font-variation-settings: "opsz" 28; letter-spacing: .04em; text-transform: uppercase;
+  color: rgba(246, 244, 238, .1); -webkit-text-stroke: 1px rgba(246, 244, 238, .42); }
+.v4-meet { padding-bottom: calc(var(--yrs, clamp(3.2rem, 11vw, 11.5rem)) * .5 + clamp(2.2rem, 5vw, 4rem)); }
+.v4-meet__glance .v4-data b sup { font-weight: 600; }
