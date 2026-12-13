@@ -198,6 +198,14 @@ $$('.v4s-faq').forEach(f => f.addEventListener('click', e => { const b = e.targe
   new MutationObserver(deco).observe(foot, { childList: true, subtree: true });
 })();
 
+/* outlined wordmarks rise in once, when they come into view */
+(function words() {
+  const ws = $$('.v4s-clinics__dr, .v4-vis__yr'); if (!ws.length) return;
+  if (RM || !('IntersectionObserver' in window)) { ws.forEach(w => w.classList.add('is-in')); return; }
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
+  ws.forEach(w => io.observe(w));
+})();
+
 /* gallery page: 3D walk-through — slim panels angle towards the open photo in the middle */
 (function walk() {
   const st = $('.v4g-walk__stage'); if (!st) return; const ps = $$('.v4g-walk__p', st), num = $('[data-walk-n]'); let at = 0, timer = 0, hovering = false;
