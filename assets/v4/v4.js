@@ -310,6 +310,7 @@ $$('[data-campus-open]').forEach(f => f.addEventListener('click', () => { const 
   const st = $('.v4g-walk__stage'); if (!st) return; const ps = $$('.v4g-walk__p', st), num = $('[data-walk-n]'); let at = 0, timer = 0, hovering = false;
   const set = i => { at = (i + ps.length) % ps.length;
     ps.forEach((p, k) => { const d = k - at, a = Math.abs(d); p.classList.toggle('is-on', !d); p.style.setProperty('--d', d); p.style.setProperty('--a', Math.min(a, 8)); p.style.zIndex = 100 - a;
+      if (a <= 7) { const ig = p.firstElementChild; if (ig && ig.dataset.sm) { ig.src = ig.dataset.sm; delete ig.dataset.sm; } }
       if (!d) { const im = $('img', p); if (im.dataset.full && im.src.indexOf(im.dataset.full) < 0) { const pre = new Image(); pre.onload = () => { im.src = im.dataset.full; }; pre.src = im.dataset.full; } } });
     st.style.setProperty('--at', at); num && (num.textContent = String(at + 1).padStart(2, '0')); };
   const auto = () => { clearInterval(timer); if (RM) return; timer = setInterval(() => { if (!hovering && !d.hidden) set(at + 1); }, 4200); };

@@ -24,7 +24,7 @@
       </ul>
     </div>
     <div class="v4g-hero__art" aria-hidden="true">
-      <figure class="v4g-pr v4g-pr--a"><img src="{{ img('lib/glass-block-logo') }}" alt=""></figure>
+      <figure class="v4g-pr v4g-pr--a"><img src="{{ img('lib/nn-glass-reception') }}" alt=""></figure>
       <figure class="v4g-pr v4g-pr--b"><img src="{{ img('lib/green-kurta-moss-wall-dha') }}" alt=""></figure>
       <figure class="v4g-pr v4g-pr--c"><img src="{{ img('img/branch-door') }}" alt=""></figure>
       <span class="v4g-hero__tag"><i></i>DHA Phase 6 · North Nazimabad</span>
@@ -50,7 +50,7 @@
   </div>
   <div class="v4g-walk__stage" tabindex="0" aria-roledescription="3D gallery" aria-label="Walk through Evessé — use the arrow keys">
     <div class="v4g-walk__row">
-      {% for p, setn, c in WALK %}<button class="v4g-walk__p" type="button" data-i="{{ loop.index0 }}" aria-label="{{ c }}"><img src="{{ img(p, not loop.first) }}" data-full="{{ img(p) }}" alt="" loading="{{ 'eager' if loop.index < 5 else 'lazy' }}"><span class="v4g-walk__cap"><small>{{ setn }}</small><b>{{ c }}</b></span></button>{% endfor %}
+      {% for p, setn, c in WALK %}<button class="v4g-walk__p" type="button" data-i="{{ loop.index0 }}" aria-label="{{ c }}">{% if loop.index0 < 11 %}<img src="{{ img(p, not loop.first) }}" data-full="{{ img(p) }}" alt="" loading="{{ 'eager' if loop.index < 5 else 'lazy' }}">{% else %}<img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-sm="{{ img(p, True) }}" data-full="{{ img(p) }}" alt="" decoding="async">{% endif %}<span class="v4g-walk__cap"><small>{{ setn }}</small><b>{{ c }}</b></span></button>{% endfor %}
     </div>
   </div>
   <p class="v4g-walk__hint">Hover, swipe or tap a panel to open it</p>

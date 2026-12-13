@@ -25,9 +25,9 @@
   'injectables': ('img/dr-injector', 'Dr Faria preparing an injectable'),
   'lift': ('lib/hifu-with-patient-c', 'A HIFU lifting session'),
   'hair': ('img/hair-exam', 'Hair and scalp examination'),
-  'body': ('img/room-bed', 'The treatment suite'),
-  'wellness': ('lib/lumiere-room-door', 'The Lumière room'),
-  'surgical': ('lib/certificates-wall', 'Dr Faria’s certifications'),
+  'body': ('lib/dha-best-version-room', 'The treatment suite'),
+  'wellness': ('lib/dha-procedure-corridor', 'The Lumière room'),
+  'surgical': ('lib/dha-certificates-wall', 'Dr Faria’s certifications'),
 } %}
 
 {% macro arrow() %}<i class="v4-mbook__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i>{% endmacro %}
@@ -52,7 +52,7 @@
 <template id="tx-{{ t.slug }}">
   <div class="v4t-m__media">
     <figure class="v4t-m__ph v4t-m__ph--a"><img src="{{ img(t.img) }}" alt="{{ t.name }}"><figcaption>{{ t.card }}</figcaption></figure>
-    <figure class="v4t-m__ph v4t-m__ph--b"><img src="{{ img(pic[0] if pic[0] != t.img else 'lib/dha-reception-moss-wall-c', True) }}" alt="{{ pic[1] }}"><figcaption>{{ pic[1] }}</figcaption></figure>
+    <figure class="v4t-m__ph v4t-m__ph--b"><img src="{{ img(pic[0] if pic[0] != t.img else 'lib/dha-stone-wall-reception', True) }}" alt="{{ pic[1] }}"><figcaption>{{ pic[1] }}</figcaption></figure>
   </div>
   <div class="v4t-m__body">
     <span class="v4t-m__cat"><i class="v4t-card__ic">{{ i3('c-' ~ t.cat) }}</i>{{ CAT[t.cat][0] }}</span>

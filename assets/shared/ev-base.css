@@ -469,3 +469,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .ev-lb__list li.has-sub span { display: grid; gap: .1rem; } .ev-lb__list li.has-sub small { font-size: .74rem; opacity: .6; }
 .ev-lb__empty { padding: .8rem; font-size: .85rem; opacity: .7; cursor: default; }
 .ev-lb.is-up .ev-lb__list { top: auto; bottom: calc(100% + 6px); }
+.ev-fan__pg { display: flex; align-items: center; justify-content: center; gap: .8rem; margin-top: 1rem; }
+.ev-fan__pg[hidden] { display: none; }
+.ev-fan__pg button { width: 44px; height: 44px; display: grid; place-items: center; cursor: pointer; }
+.ev-fan__pg svg { width: 20px; height: 20px; }

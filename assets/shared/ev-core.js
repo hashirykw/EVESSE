@@ -391,23 +391,33 @@
     let list = [], gi = 0, cur = -1, lastFocus = null, liveIO = null;
     const src = p => (EV.assets || '') + p + '.webp', srcSm = p => (EV.assets || '') + p + '-sm.webp';
     SETS.forEach((s, i) => { const b = d.createElement('button'); b.type = 'button'; b.className = 'ev-fan__tab'; b.setAttribute('role', 'tab'); b.innerHTML = '<img src="' + srcSm(s.items[0][0]) + '" alt="" width="22" height="22">' + s.label + ' <small>' + s.items.length + '</small>'; b.addEventListener('click', () => show(i, true)); tabs.appendChild(b); });
+    const PER = 9; let pg = 0, pager = null;
+    function pagerUI(n) {
+      if (!pager) { pager = d.createElement('div'); pager.className = 'ev-fan__pg'; pager.innerHTML = '<button type="button" data-pg="-1" aria-label="Previous photos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span></span><button type="button" data-pg="1" aria-label="More photos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>'; fan.after(pager);
+        $$('[data-pg]', pager).forEach(b => b.addEventListener('click', () => { const pages = Math.ceil(list.length / PER); pg = (pg + +b.dataset.pg + pages) % pages; const ins = $$('.ev-fcard__in', fan); const go = () => { render(cur); deal(); }; if (window.gsap && !RM && ins.length) gsap.to(ins, { y: 90, opacity: 0, duration: .28, ease: 'power2.in', stagger: .02, onComplete: go }); else go(); })); }
+      const on = !touch() && n > PER; pager.hidden = !on;
+      if (on) $('span', pager).innerHTML = '<b>' + (pg * PER + 1) + '–' + Math.min(n, pg * PER + PER) + '</b> of ' + n;
+    }
     function render(i) {
-      const it = SETS[i].items, n = it.length; list = it; fan.innerHTML = '';
-      it.forEach(([p, cap], k) => {
-        const x = n === 1 ? 50 : 9 + k * (82 / (n - 1));
-        const c = d.createElement('button'); c.type = 'button'; c.className = 'ev-fcard'; c.style.cssText = '--x:' + x + '%;--r:' + ROT[k % 7] + 'deg;--y:' + LIFT[k % 7] + 'px;--z:' + (10 + k);
+      const all = SETS[i].items, N = all.length; list = all; fan.innerHTML = '';
+      const paged = !touch() && N > PER, off = paged ? pg * PER : 0, it = paged ? all.slice(off, off + PER) : all, n = it.length;
+      pagerUI(N);
+      it.forEach(([p, cap], kk) => {
+        const k = kk + off;
+        const x = n === 1 ? 50 : 9 + kk * (82 / (n - 1));
+        const c = d.createElement('button'); c.type = 'button'; c.className = 'ev-fcard'; c.style.cssText = '--x:' + x + '%;--r:' + ROT[kk % 7] + 'deg;--y:' + LIFT[kk % 7] + 'px;--z:' + (10 + kk);
         c.setAttribute('aria-label', 'Open photo: ' + cap); if (k % 2) c.classList.add('is-alt');
         c.innerHTML = '<span class="ev-fcard__in"><img src="' + srcSm(p) + '" alt="' + cap + '" loading="lazy"><span class="ev-fcard__frame" aria-hidden="true"></span><span class="ev-fcard__tag">' + cap + '</span></span>';
         c.addEventListener('click', () => openLB(k, c)); fan.appendChild(c);
       });
-      count && (count.textContent = it.length);
+      count && (count.textContent = N);
       $$('.ev-fan__tab', tabs).forEach((b, k) => b.setAttribute('aria-selected', k === i));
       if (liveIO) liveIO.disconnect();
       if (touch()) { liveIO = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('is-live', e.intersectionRatio > .6)), { root: fan, threshold: [.6] }); $$('.ev-fcard', fan).forEach(c => liveIO.observe(c)); }
     }
     function deal() { if (!window.gsap || RM) return; const ins = $$('.ev-fcard__in', fan), w = fan.clientWidth, deck = !touch(); gsap.fromTo(ins, { y: deck ? 170 : 0, x: (k, el) => deck ? (50 - parseFloat(el.parentNode.style.getPropertyValue('--x'))) / 100 * w : 0, rotation: k => deck ? -ROT[k % 7] * 2 : 0, opacity: 0 }, { y: 0, x: 0, rotation: 0, opacity: 1, duration: 1.15, ease: 'expo.out', stagger: .07, overwrite: true }); }
     function show(i, anim) {
-      if (i === cur) return; const go = () => { cur = i; render(i); if (anim) deal(); };
+      if (i === cur) return; const go = () => { cur = i; pg = 0; render(i); if (anim) deal(); };
       const ins = $$('.ev-fcard__in', fan);
       if (anim && window.gsap && !RM && ins.length) gsap.to(ins, { y: touch() ? 0 : 90, opacity: 0, duration: .3, ease: 'power2.in', stagger: .025, onComplete: go }); else go();
     }
