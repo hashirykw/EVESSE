@@ -1,0 +1,8 @@
+{% from 'partials/icons.html' import i %}
+{% from 'partials/icons3d.html' import i3 %}
+<nav class="ev-dock v4-dock" aria-label="Quick actions">
+  <button type="button" data-find-branch>{{ i3('phone') }}<span>Call</span></button>
+  <button type="button" data-find-branch>{{ i('wa') }}<span>WhatsApp</span></button>
+  <a class="is-main" href="{{ base }}book.html" data-cue="chime"><i class="v4-dock__cal">{{ i3('calendar') }}</i><span>Book</span></a>
+  <button type="button" data-chat>{{ i3('chat') }}<span>Chat</span></button>
+</nav>

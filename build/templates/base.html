@@ -33,7 +33,7 @@
 {% include 'partials/finder.html' %}
 {% include 'partials/lightbox.html' %}
 {% include 'partials/switcher.html' %}
-{% include 'partials/dock.html' %}
+{% include ['v' ~ v ~ '/dock.html', 'partials/dock.html'] %}
 <script src="{{ ver('/assets/vendor/lenis.min.js') }}" defer></script>
 <script src="{{ ver('/assets/vendor/gsap.min.js') }}" defer></script>
 <script src="{{ ver('/assets/vendor/ScrollTrigger.min.js') }}" defer></script>
