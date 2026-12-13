@@ -457,3 +457,4 @@ html { scrollbar-color: auto; scrollbar-width: auto; }
 @media (max-width: 700px) { .v4-mbook--hero { height: 52px; } .v4-mbook--hero .v4-mbook__cal { width: 40px; height: 40px; } .v4-ghost { height: 52px; } }
 .v4-h::before { inset: -55% -22% -45%; background: radial-gradient(closest-side, rgba(35, 41, 39, .72), rgba(35, 41, 39, .5) 50%, rgba(35, 41, 39, .18) 78%, rgba(35, 41, 39, 0) 100%); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
 .v4-h::before { background: radial-gradient(closest-side, rgba(35, 41, 39, .32), rgba(35, 41, 39, .2) 50%, rgba(35, 41, 39, .06) 78%, rgba(35, 41, 39, 0) 100%); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+.v4-h::before { background: radial-gradient(closest-side, rgba(35, 41, 39, .2), rgba(35, 41, 39, .12) 50%, rgba(35, 41, 39, .04) 78%, rgba(35, 41, 39, 0) 100%); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); }
