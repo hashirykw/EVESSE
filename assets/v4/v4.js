@@ -13,7 +13,6 @@ const snd = n => window.EVSound && window.EVSound.play(n);
   io.observe(h);
   if (!G) return;
   gsap.timeline({ defaults: { ease: 'expo.out' }, delay: .1 })
-    .from('.v4-box__vid', { scale: 1.1, duration: 2.4, ease: 'power2.out' }, 0)
     .from('.v4-eyebrow', { y: 18, opacity: 0, duration: 1 }, .5)
     .from('.v4-h__big', { yPercent: 35, opacity: 0, duration: 1.3 }, .6)
     .from('.v4-h__script', { y: 16, opacity: 0, duration: 1.1 }, .95)
@@ -26,7 +25,9 @@ if (G) gsap.from('.v4-foot__word', { opacity: 0, filter: 'blur(8px)', duration: 
 
 /* hero footage: on first load only, opens as a soft pixel mosaic of the clip (Surface's square blocks) that clears block by block */
 (function mosaic() {
-  const box = $('.v4-box'), vid = $('.v4-box__vid'); if (!box || !vid || RM) return;
+  const box = $('.v4-box'), vid = $('.v4-box__vid'); if (!box || !vid) return;
+  requestAnimationFrame(() => requestAnimationFrame(() => box.classList.add('is-in')));
+  if (RM) return;
   const cv = d.createElement('canvas'); cv.className = 'v4-mosaic'; cv.setAttribute('aria-hidden', 'true'); vid.after(cv);
   const ctx = cv.getContext('2d'), sm = d.createElement('canvas'), sx = sm.getContext('2d', { willReadFrequently: true });
   const poster = new Image(); poster.src = vid.getAttribute('poster');

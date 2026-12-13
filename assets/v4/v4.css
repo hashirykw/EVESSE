@@ -311,7 +311,7 @@ h1 em, h2 em, h3 em, .acc-word { font-style: normal; font-weight: 200; color: va
 .v4-dock__cal svg { width: 24px; height: 24px; }
 
 /* the mosaic canvas sits over the footage, under the words */
-.v4-mosaic { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; filter: blur(3px); transform: scale(1.02); }
+.v4-mosaic { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; filter: blur(3px); }
 
 /* menu: Book a consultation as a raised light key — calendar tile, two-line label, chevron that slides */
 .v4-mbook { display: flex; align-items: center; gap: .6rem; width: 100%; height: 48px; padding: 0 .45rem 0 .35rem; border-radius: 12px; color: #2f3634; text-align: left;
@@ -376,13 +376,17 @@ html { scrollbar-color: auto; scrollbar-width: auto; }
   .ev-nav__bar { position: relative; }
 }
 
-/* the frame dissolves into the sage paper at its edges instead of ending on a hard line */
-.v4-box { background: transparent; box-shadow: none; border-radius: 0; }
+/* the frame dissolves into the sage paper at its edges. On load the whole frame starts deeply faded and the fade
+   draws back to a thin edge while the pixel mosaic clears — the two reveal together */
+@property --fx { syntax: "<length-percentage>"; inherits: true; initial-value: 22px; }
+@property --ft { syntax: "<length-percentage>"; inherits: true; initial-value: 24px; }
+@property --fb { syntax: "<length-percentage>"; inherits: true; initial-value: 100px; }
+.v4-box { background: transparent; box-shadow: none; border-radius: 0; --fx: 49%; --ft: 46%; --fb: 52%; transition: --fx 1.9s cubic-bezier(.33, 0, .2, 1), --ft 1.9s cubic-bezier(.33, 0, .2, 1), --fb 1.9s cubic-bezier(.33, 0, .2, 1); }
+.v4-box.is-in { --fx: 22px; --ft: 24px; --fb: 100px; }
 .v4-box__vid, .v4-mosaic, .v4-box::before {
-  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 22px, #000 calc(100% - 22px), transparent 100%), linear-gradient(180deg, transparent 0, #000 24px, #000 calc(100% - 100px), transparent 100%);
-  -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent 0, #000 22px, #000 calc(100% - 22px), transparent 100%), linear-gradient(180deg, transparent 0, #000 24px, #000 calc(100% - 100px), transparent 100%); mask-composite: intersect; }
-@media (max-width: 700px) {
-  .v4-box__vid, .v4-mosaic, .v4-box::before {
-    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 13px, #000 calc(100% - 13px), transparent 100%), linear-gradient(180deg, transparent 0, #000 15px, #000 calc(100% - 64px), transparent 100%);
-    mask-image: linear-gradient(90deg, transparent 0, #000 13px, #000 calc(100% - 13px), transparent 100%), linear-gradient(180deg, transparent 0, #000 15px, #000 calc(100% - 64px), transparent 100%); }
-}
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 var(--fx), #000 calc(100% - var(--fx)), transparent 100%), linear-gradient(180deg, transparent 0, #000 var(--ft), #000 calc(100% - var(--fb)), transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent 0, #000 var(--fx), #000 calc(100% - var(--fx)), transparent 100%), linear-gradient(180deg, transparent 0, #000 var(--ft), #000 calc(100% - var(--fb)), transparent 100%);
+  mask-composite: intersect; }
+@media (max-width: 700px) { .v4-box.is-in { --fx: 13px; --ft: 15px; --fb: 64px; } }
+@media (prefers-reduced-motion: reduce) { .v4-box { transition: none; } }
