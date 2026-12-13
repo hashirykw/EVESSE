@@ -559,3 +559,5 @@ html { scrollbar-color: auto; scrollbar-width: auto; }
 
 .v4-line1 { margin: -.15rem 0 .25rem; font: 400 clamp(.82rem, 1vw, .95rem)/1.5 var(--hs); letter-spacing: .06em; color: rgba(246, 244, 238, .86); text-shadow: 0 1px 14px rgba(20, 26, 24, .35); }
 @media (max-width: 700px) { .v4-line1 { font-size: .78rem; max-width: 28ch; margin: -.1rem 0 .2rem; } }
+.v4-box__txt { gap: .6rem; }
+@media (max-width: 700px) { .v4-box__txt { gap: .45rem; } }
