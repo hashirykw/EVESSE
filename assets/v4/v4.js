@@ -174,6 +174,11 @@ $$('[data-scroll-to]').forEach(a => a.addEventListener('click', e => { const t =
   new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting && !on) { on = true; measure(); raf = requestAnimationFrame(tick); } else if (!en.isIntersecting && on) { on = false; cancelAnimationFrame(raf); } }), { rootMargin: '20% 0px' }).observe(sec);
 })();
 
+/* cookie bar: shows once, a moment after the page has settled; choice kept in this browser */
+(() => { const c = $('.v4-ck'); if (!c) return; let k = null; try { k = localStorage.getItem('ev-cookies'); } catch (e) {}
+  if (k) return; setTimeout(() => { c.hidden = false; requestAnimationFrame(() => requestAnimationFrame(() => c.classList.add('is-on'))); }, 1400);
+  $$('[data-ck]', c).forEach(b => b.addEventListener('click', () => { try { localStorage.setItem('ev-cookies', b.dataset.ck + '|' + Date.now()); } catch (e) {} c.classList.remove('is-on'); setTimeout(() => c.hidden = true, 500); })); })();
+
 /* FAQ: one answer open at a time */
 $$('.v4s-faq').forEach(f => f.addEventListener('click', e => { const b = e.target.closest('.ev-acc > button'); if (!b) return; const me = b.parentNode;
   $$('.ev-acc.is-open', f).forEach(a => { if (a === me) return; a.classList.remove('is-open'); $('button', a).setAttribute('aria-expanded', 'false'); $('.ev-acc__p', a).style.maxHeight = '0px'; }); }));
