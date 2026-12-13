@@ -983,3 +983,53 @@ html { scrollbar-color: auto; scrollbar-width: auto; }
   .v4s .v4-vis__cta > * { flex: 1 1 100%; }
 }
 .pg-home .v4-foot { margin-top: 0; }
+
+/* ═══ treatments, in eight words (approved from /lab/services) — sticky stacking cards, hollow words filling letter by letter ═══ */
+/* the stack: every card is sticky a few pixels lower than the last, so the earlier ones show as edges above it */
+.tw__list { width: 100%; }
+.tw__card { position: sticky; top: calc(var(--nav-h) + 1.4rem + var(--i) * 12px); height: min(640px, 74svh); margin-bottom: 22svh; border-radius: 26px; overflow: hidden; isolation: isolate;
+  display: grid; grid-template-rows: auto 1fr auto; padding: clamp(1.1rem, 2.4vw, 2rem) clamp(1.1rem, 2.8vw, 2.4rem);
+  background: #39413f; box-shadow: 0 -18px 50px -30px rgba(10, 14, 13, .7), 0 50px 90px -50px rgba(10, 14, 13, .9), inset 0 0 0 1px rgba(241, 244, 242, .2);
+  transform-origin: 50% 0; transition: transform .7s cubic-bezier(.16, 1, .3, 1); }
+.tw__card:last-child { margin-bottom: 8svh; }
+.tw__card.is-under { transform: scale(.965); }
+.tw__bg { position: absolute; inset: 0; z-index: -3; width: 100%; height: 100%; object-fit: cover; display: block; }
+/* a sage veil from the left keeps the word and copy readable; the photo shows clear on the right */
+.tw__veil { position: absolute; inset: 0; z-index: -2; background: linear-gradient(90deg, rgba(38, 46, 43, .9) 0%, rgba(38, 46, 43, .72) 36%, rgba(38, 46, 43, .22) 68%, rgba(38, 46, 43, .1) 100%),
+  linear-gradient(0deg, rgba(30, 36, 34, .55) 0%, rgba(30, 36, 34, 0) 42%); }
+.tw__shade { position: absolute; inset: 0; z-index: 5; background: #1c2220; opacity: 0; pointer-events: none; transition: opacity .7s cubic-bezier(.16, 1, .3, 1); }
+.tw__card.is-under .tw__shade { opacity: .42; }
+.tw__top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.tw__label { font: 700 .66rem/1 var(--f-sans); letter-spacing: .2em; text-transform: uppercase; color: #bfe6d6; }
+.tw__n { font: 700 .64rem/1 var(--f-sans); letter-spacing: .2em; font-variant-numeric: tabular-nums; color: rgba(241, 244, 242, .75); }
+
+/* the word: each letter is an outline with a solid copy wiped in from the left — letter by letter as the card arrives */
+.tw__word { align-self: center; margin: 0; display: flex; font: 600 clamp(4.2rem, 12.5vw, 11.5rem)/.82 var(--hd); font-variation-settings: "opsz" 18; text-transform: uppercase; letter-spacing: -.01em; }
+.tw__l { position: relative; display: inline-block; }
+.tw__l .o { color: transparent; -webkit-text-stroke: 1.5px rgba(246, 244, 238, .75); }
+.tw__l .f { position: absolute; left: 0; top: 0; color: #f6f4ee; clip-path: inset(0 100% 0 0); }
+.tw__dot .f { color: #bfe6d6; }
+
+.tw__foot { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 1.4rem; }
+.tw__copy { display: grid; gap: .45rem; max-width: 30rem; }
+.tw__copy b { font: 700 clamp(1rem, 1.3vw, 1.2rem)/1.3 var(--f-sans); color: #fff; }
+.tw__copy p { margin: 0; font: 500 .94rem/1.55 var(--f-sans); color: rgba(241, 244, 242, .84); }
+.tw__act { display: grid; justify-items: end; gap: .7rem; }
+.tw__chips { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .35rem; max-width: 30rem; }
+.tw__chips a { font: 700 .56rem/1 var(--f-sans); letter-spacing: .12em; text-transform: uppercase; padding: .55rem .7rem; border-radius: 999px; border: 1px solid rgba(241, 244, 242, .3); background: rgba(30, 36, 34, .4); }
+.tw__chips a:hover { background: #f1f4f2; color: #2f3634; }
+.tw__go { display: inline-flex; align-items: center; gap: .7rem; height: 46px; padding: 0 .5rem 0 1.1rem; border-radius: 999px; font: 700 .62rem/1 var(--f-sans); letter-spacing: .18em; text-transform: uppercase;
+  color: #2f3634; background: linear-gradient(180deg, #f8faf8, #dfe6e2); box-shadow: inset 0 1px 0 #fff, inset 0 -3px 0 rgba(47, 54, 52, .14), 0 10px 22px -14px rgba(10, 14, 13, .85); }
+.tw__go i { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; font-style: normal; border: 1px solid rgba(47, 54, 52, .25); transition: transform .35s cubic-bezier(.16, 1, .3, 1); }
+.tw__go:hover i { transform: translateX(3px); }
+
+@media (max-width: 760px) {
+  .tw__card { height: min(600px, 78svh); top: calc(var(--nav-h) + .8rem + var(--i) * 8px); border-radius: 20px; }
+  .tw__veil { background: linear-gradient(0deg, rgba(34, 41, 39, .94) 0%, rgba(34, 41, 39, .8) 40%, rgba(34, 41, 39, .2) 72%, rgba(34, 41, 39, .35) 100%); }
+  .tw__word { align-self: end; font-size: min(19vw, 6rem, calc((100vw - 68px) / (var(--len) * .76))); margin-bottom: .8rem; } /* longest words still fit the card */
+  .tw__foot { grid-template-columns: minmax(0, 1fr); gap: .9rem; }
+  .tw__act { justify-items: start; } .tw__chips { justify-content: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) { .tw__card, .tw__shade { transition: none; } }
+/* the home sections' glass cards keep their tint but skip the live blur — cheaper to repaint while scrolling, on every screen */
+.v4s-card { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(38, 45, 43, .6); }

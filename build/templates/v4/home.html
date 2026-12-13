@@ -102,28 +102,36 @@
 
 {# ═══ the rest of the home page, in the same sage-and-glass language as Dr Faria and the skin study ═══ #}
 
-{# signature treatments #}
-<section class="v4s v4s-tx" aria-labelledby="tx-h">
+{# treatments, in eight words — one card per major group, stacking as you scroll; each hollow word fills in letter by letter #}
+{% set WORDS = {
+  'skin': ('Glow', 'Skin that looks rested and lit from within.', 'img/skin-macro', '40% 50%'),
+  'concerns': ('Clear', 'Scars, pigment and pores — diagnosed, then treated.', 'lib/q-switch-laser-saba-hamid-c', '50% 30%'),
+  'injectables': ('Refine', 'Botox and fillers, placed by a dermatologist.', 'img/dr-injector', '35% 40%'),
+  'lift': ('Lift', 'Firmer, lifted skin — without surgery.', 'lib/hifu-with-patient-c', '60% 45%'),
+  'hair': ('Restore', 'Hair loss treated from its cause.', 'img/hair-exam', '40% 40%'),
+  'body': ('Sculpt', 'Fat reduction and contouring that shows.', 'img/room-bed', '55% 55%'),
+  'wellness': ('Renew', 'Private care, led by women doctors.', 'lib/lumiere-room-door', '50% 50%'),
+  'surgical': ('Reshape', 'Surgical refinement, planned with care.', 'img/dr-desk', '50% 28%'),
+} %}
+<section class="v4s tw" aria-labelledby="tw-h">
   <div class="v4s__in">
-    <header class="v4s__head">
-      <h2 id="tx-h" class="v4-h v4s__h"><span class="v4-h__script">signature</span><span class="v4-h__big">Treatments</span></h2>
-      <p class="v4s__lede">Every treatment at Evessé is chosen by a dermatologist for your skin — planned for brown skin from the start, never one-size-fits-all.</p>
-    </header>
-    <div class="v4s-tx__grid">
-      {% for s in C.SIGNATURE %}{% set t = BY[s] %}
-      <a class="v4s-card v4s-tx__card" href="{{ base }}treatments/{{ s }}.html">
-        <span class="v4s-tx__img"><img src="{{ img(t.img, True) }}" alt="" loading="lazy"></span>
-        <span class="v4s-tx__b"><small>{% for k, n, d in C.CATEGORIES if k == t.cat %}{{ n }}{% endfor %}</small><b>{{ t.name }}</b><span>{{ t.card }}</span></span>
-        <i class="v4s-tx__go" aria-hidden="true">{{ i('arrow') }}</i>
-      </a>
-      {% endfor %}
-    </div>
-    <ul class="v4s-cats" aria-label="Browse by category">
-      {% for k, n, d in C.CATEGORIES %}<li><a href="{{ base }}treatments.html#{{ k }}"><i aria-hidden="true">{{ i3('c-' ~ k) }}</i>{{ n }}</a></li>{% endfor %}
-    </ul>
-    <div class="v4-vis__cta v4s__cta">
-      <a class="v4-mbook v4-mbook--nav v4-mbook--hero" href="{{ base }}book.html" data-cue="plip"><i class="v4-mbook__cal">{{ i3('calendar') }}</i><span class="v4-mbook__t"><b>Book a consultation</b></span><i class="v4-mbook__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
+    <header class="v4s__head v4s__head--row">
+      <h2 id="tw-h" class="v4-h v4s__h"><span class="v4-h__script">everything we do,</span><span class="v4-h__big">In eight words.</span></h2>
       <a class="v4-mbook v4-mbook--nav v4-mbook--hero v4-mbook--glass" href="{{ base }}treatments.html"><i class="v4-mbook__cal">{{ i3('c-skin') }}</i><span class="v4-mbook__t"><b>All <em>{{ TX|length }}</em> treatments</b></span><i class="v4-mbook__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
+    </header>
+    <div class="tw__list">
+      {% for k, name, desc in C.CATEGORIES %}{% set w, tag, im, pos = WORDS[k] %}{% set txs = TX|selectattr('cat', 'equalto', k)|list %}
+      <article class="tw__card" style="--i:{{ loop.index0 }}">
+        <img class="tw__bg" src="{{ img(im) }}" alt="" style="object-position:{{ pos }}" loading="lazy" decoding="async">
+        <i class="tw__veil" aria-hidden="true"></i><i class="tw__shade" aria-hidden="true"></i>
+        <div class="tw__top"><span class="tw__label">{{ name }}</span><span class="tw__n">{{ '%02d'|format(loop.index) }} / {{ '%02d'|format(C.CATEGORIES|length) }}</span></div>
+        <h3 class="tw__word" style="--len:{{ w|length + 1 }}" aria-label="{{ w }}: {{ name }}">{% for ch in w|upper %}<span class="tw__l" aria-hidden="true"><span class="o">{{ ch }}</span><span class="f">{{ ch }}</span></span>{% endfor %}<span class="tw__l tw__dot" aria-hidden="true"><span class="o">.</span><span class="f">.</span></span></h3>
+        <div class="tw__foot">
+          <div class="tw__copy"><b>{{ tag }}</b><p>{{ desc }} {{ txs|length }} treatments, every plan made by Dr Faria.</p></div>
+          <div class="tw__act"><div class="tw__chips">{% for t in txs[:4] %}<a href="{{ base }}treatments/{{ t.slug }}.html">{{ t.name }}</a>{% endfor %}</div><a class="tw__go" href="{{ base }}treatments.html#{{ k }}">Explore {{ name|lower }}<i aria-hidden="true">→</i></a></div>
+        </div>
+      </article>
+      {% endfor %}
     </div>
   </div>
 </section>
