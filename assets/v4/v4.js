@@ -48,20 +48,66 @@ function count() {
 /* scroll cue: glide down to Dr Faria */
 $$('[data-scroll-to]').forEach(a => a.addEventListener('click', e => { const t = $(a.dataset.scrollTo); if (!t) return; e.preventDefault(); window.__lenis ? __lenis.scrollTo(t, { duration: 1.4 }) : t.scrollIntoView({ behavior: RM ? 'auto' : 'smooth' }); }));
 
-/* consultation panel: the scan lens follows the pointer; with no pointer it drifts slowly over the face */
+/* skin study: the lens lives only on her skin. It tours the face zone by zone on its own, follows the mouse (snapping to the
+   nearest skin when the pointer is over the backdrop), jumps where you tap, and the side card reads out the zone under it,
+   joined by a live wire. Everything is computed in the photo's own pixels (1536 × 1018), so it stays exact at any screen size. */
 (function lens() {
-  const v = $('.v4-vis'); if (!v) return; const xy = $('.v4-vis__xy', v);
-  let hover = false, tx = 0, ty = 0, x = 0, y = 0, raf = 0, t0 = performance.now(), on = false;
-  const set = (px, py) => { v.style.setProperty('--mx', px + 'px'); v.style.setProperty('--my', py + 'px'); if (xy) { const r = v.getBoundingClientRect(); xy.textContent = 'x ' + (px / r.width).toFixed(2) + ' · y ' + (py / r.height).toFixed(2); } };
-  const tick = now => {
-    raf = requestAnimationFrame(tick); const r = v.getBoundingClientRect(), mob = r.width < 900;
-    if (!hover) { const k = (now - t0) / 1000, faceW = mob ? r.width : r.width * .34, faceH = mob ? r.width * .62 : r.height; tx = faceW * (mob ? .42 : .82) + Math.sin(k * .45) * faceW * .16; ty = faceH * (mob ? .42 : .4) + Math.sin(k * .7 + 1) * faceH * .12; }
-    x += (tx - x) * (RM ? 1 : .12); y += (ty - y) * (RM ? 1 : .12); set(x, y);
+  const v = $('.v4-vis'), stage = $('.v4-vis__stage'), data = $('#v4-zones'); if (!v || !stage || !data) return;
+  const IW = 1536, IH = 1018, SKIN = [[470,97],[456,93],[441,104],[441,116],[435,119],[435,129],[430,130],[430,148],[424,153],[409,201],[404,233],[386,250],[385,268],[360,308],[367,355],[375,356],[376,391],[361,423],[338,424],[337,417],[330,415],[330,408],[323,405],[282,403],[277,397],[242,397],[232,392],[209,407],[206,418],[216,435],[247,468],[276,487],[280,513],[288,517],[299,555],[294,601],[288,602],[280,627],[273,629],[261,649],[250,715],[229,743],[143,821],[100,878],[99,888],[94,889],[92,900],[86,904],[68,942],[58,973],[58,1007],[53,1008],[53,1017],[725,1017],[693,940],[671,904],[651,884],[619,865],[581,850],[487,833],[476,825],[469,806],[471,712],[481,674],[509,606],[526,586],[542,577],[634,561],[650,551],[659,536],[660,524],[647,496],[647,472],[653,453],[647,444],[646,412],[636,399],[636,374],[654,358],[661,343],[650,325],[625,310],[593,282],[585,267],[584,247],[575,244],[575,213],[539,152],[503,117]];
+  const { base, zones: Z } = JSON.parse(data.textContent);
+  const card = $('.v4-zone', v), media = $('.v4-vis__media', v), wire = $('.v4-vis__wire', v);
+  const wPath = wire && $('path', wire), wDot = wire && $('.dot', wire), wRing = wire && $('.ring', wire);
+  const el = { name: $('.v4-zone__name', card), c: $('.v4-zone__c', card), d: $('.v4-zone__d', card), tx: $('.v4-zone__tx', card), i: $('.v4-zone__i', card), xy: $('.v4-zone__xy', card) };
+  const pad = n => String(n).padStart(2, '0');
+
+  const inside = (x, y) => { let o = false; for (let i = 0, j = SKIN.length - 1; i < SKIN.length; j = i++) { const [xi, yi] = SKIN[i], [xj, yj] = SKIN[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) o = !o; } return o; };
+  const nearest = (x, y) => { let best = null, bd = Infinity; for (let i = 0, j = SKIN.length - 1; i < SKIN.length; j = i++) { const [ax, ay] = SKIN[j], [bx, by] = SKIN[i], dx = bx - ax, dy = by - ay; const t = Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy || 1))); const px = ax + t * dx, py = ay + t * dy, d = (px - x) ** 2 + (py - y) ** 2; if (d < bd) { bd = d; best = [px, py]; } } return best; };
+  const zoneAt = (x, y) => { let k = 0, bd = Infinity; Z.forEach((z, i) => { const d = (z.x - x) ** 2 + (z.y - y) ** 2; if (d < bd) { bd = d; k = i; } }); return k; };
+  /* keep a point on skin: if it falls on the backdrop or hair, take the closest skin edge and step a little inwards */
+  const clamp = (x, y) => { x = Math.max(0, Math.min(IW, x)); y = Math.max(0, Math.min(IH, y)); if (inside(x, y)) return [x, y];
+    const [px, py] = nearest(x, y), z = Z[zoneAt(px, py)], dx = z.x - px, dy = z.y - py, l = Math.hypot(dx, dy) || 1, s = Math.min(26, l);
+    return [px + dx / l * s, py + dy / l * s]; };
+
+  let S = { w: 1, h: 1, l: 0, t: 0 }; /* stage box, relative to the panel */
+  const measure = () => { const r = stage.getBoundingClientRect(), p = v.getBoundingClientRect(); S = { w: r.width, h: r.height, l: r.left - p.left, t: r.top - p.top }; v.style.setProperty('--lr', Math.round(S.w * .062) + 'px'); };
+  new ResizeObserver(measure).observe(media); measure();
+
+  let zi = 0, cur = 0, mode = 'tour', until = 0, tTour = performance.now();
+  let tx = Z[0].x, ty = Z[0].y, x = tx, y = ty, raf = 0, on = false;
+  const show = k => {
+    if (k === cur) return; cur = k; const z = Z[k];
+    el.name.textContent = z.n; el.c.textContent = z.c; el.d.textContent = z.d; el.i.textContent = pad(k + 1) + ' / ' + pad(Z.length);
+    el.tx.innerHTML = z.u.map((s, i) => '<a href="' + base + 'treatments/' + s + '.html">' + z.tx[i] + '</a>').join('');
+    card.classList.remove('is-swap'); void card.offsetWidth; card.classList.add('is-swap');
   };
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !on) { on = true; raf = requestAnimationFrame(tick); } else if (!e.isIntersecting && on) { on = false; cancelAnimationFrame(raf); } }));
-  io.observe(v);
-  v.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const r = v.getBoundingClientRect(); hover = true; tx = e.clientX - r.left; ty = e.clientY - r.top; });
-  v.addEventListener('pointerleave', () => { hover = false; t0 = performance.now(); });
+  const goZone = (k, hold) => { zi = (k + Z.length) % Z.length; tx = Z[zi].x; ty = Z[zi].y; tTour = performance.now(); if (hold) { mode = 'pin'; until = performance.now() + hold; card.setAttribute('aria-live', 'polite'); } };
+
+  const tick = now => {
+    raf = requestAnimationFrame(tick);
+    if (mode === 'pin' && now > until) { mode = 'tour'; card.removeAttribute('aria-live'); zi = zoneAt(x, y); tTour = now; }
+    if (mode === 'tour') {
+      if (!RM && now - tTour > 3400) goZone(zi + 1);
+      const k = now / 1000, z = Z[zi]; [tx, ty] = clamp(z.x + Math.sin(k * .9) * 16, z.y + Math.cos(k * .7) * 12);
+    }
+    const e = RM ? 1 : (mode === 'hover' ? .2 : .06); x += (tx - x) * e; y += (ty - y) * e;
+    const sx = x / IW * S.w, sy = y / IH * S.h;
+    v.style.setProperty('--mx', sx.toFixed(1) + 'px'); v.style.setProperty('--my', sy.toFixed(1) + 'px');
+    el.xy.textContent = 'x ' + (x / IW).toFixed(2) + ' · y ' + (y / IH).toFixed(2);
+    show(zoneAt(x, y));
+    if (wire && wire.getBoundingClientRect().width && getComputedStyle(wire).display !== 'none') {
+      const p = v.getBoundingClientRect(), c = card.getBoundingClientRect();
+      const ax = S.l + sx, ay = S.t + sy, bx = c.left - p.left, by = Math.max(c.top - p.top + 28, Math.min(c.bottom - p.top - 28, ay)), kx = bx - 48;
+      wPath.setAttribute('d', 'M' + ax.toFixed(1) + ' ' + ay.toFixed(1) + 'L' + kx.toFixed(1) + ' ' + ay.toFixed(1) + 'L' + bx.toFixed(1) + ' ' + by.toFixed(1));
+      [wDot, wRing].forEach(cc => { cc.setAttribute('cx', ax.toFixed(1)); cc.setAttribute('cy', ay.toFixed(1)); });
+    }
+  };
+  new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !on) { on = true; measure(); raf = requestAnimationFrame(tick); } else if (!e.isIntersecting && on) { on = false; cancelAnimationFrame(raf); } })).observe(v);
+
+  const toImg = e => { const r = stage.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * IW, (e.clientY - r.top) / r.height * IH]; };
+  media.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; mode = 'hover'; [tx, ty] = clamp(...toImg(e)); });
+  media.addEventListener('pointerleave', e => { if (e.pointerType !== 'mouse') return; mode = 'tour'; zi = zoneAt(x, y); tTour = performance.now(); });
+  media.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') return; [tx, ty] = clamp(...toImg(e)); mode = 'pin'; until = performance.now() + 6000; });
+  $$('[data-zone]', card).forEach(b => b.addEventListener('click', () => { goZone(cur + +b.dataset.zone, 8000); }));
 })();
 
 /* clinic tour modal */
