@@ -552,3 +552,7 @@ html { scrollbar-color: auto; scrollbar-width: auto; }
 }
 @media (max-width: 700px) { .v4-box__txt { position: static; } .v4-box__txt > .v4-scroll { position: absolute; } }
 @media (max-width: 700px) { .v4-box__txt > .v4-scroll { width: 200px; margin-left: -100px; white-space: nowrap; } }
+/* tighter pairing of headline and Book key */
+.v4-box__txt { gap: 1rem; }
+.v4-cta { margin-top: 0; }
+@media (max-width: 700px) { .v4-box__txt { gap: .7rem; } .v4-cta { margin-top: 0; } }
