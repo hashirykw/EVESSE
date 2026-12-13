@@ -138,21 +138,45 @@
   }
 
   /* ───────── themed listbox (replaces native select) ───────── */
-  function listbox(host, items, onPick, placeholder) {
-    host.classList.add('ev-lb'); host.innerHTML = '';
+  function listbox(host, items, onPick, placeholder, opt) {
+    opt = opt || {}; host.classList.add('ev-lb'); host.innerHTML = '';
     const b = d.createElement('button'); b.type = 'button'; b.className = 'ev-lb__btn'; b.setAttribute('aria-haspopup', 'listbox'); b.setAttribute('aria-expanded', 'false'); b.innerHTML = '<span>' + placeholder + '</span><i aria-hidden="true"></i>';
-    const ul = d.createElement('ul'); ul.className = 'ev-lb__list'; ul.setAttribute('role', 'listbox'); ul.tabIndex = -1;
-    items.forEach(([label, val], i) => { const li = d.createElement('li'); li.setAttribute('role', 'option'); li.tabIndex = -1; li.dataset.val = val; li.textContent = label; ul.appendChild(li); });
-    host.append(b, ul);
-    const open = v => { host.classList.toggle('is-open', v); b.setAttribute('aria-expanded', v); if (v) (ul.querySelector('[aria-selected="true"]') || ul.firstChild).focus(); };
+    const ul = d.createElement('ul'); ul.setAttribute('role', 'listbox'); ul.tabIndex = -1;
+    let pop = ul, q = null, empty = null, lastGrp = null;
+    if (opt.search) {
+      pop = d.createElement('div'); pop.className = 'ev-lb__list ev-lb__list--x'; ul.className = 'ev-lb__opts';
+      const qw = d.createElement('label'); qw.className = 'ev-lb__q'; qw.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+      q = d.createElement('input'); q.type = 'search'; q.placeholder = opt.search; q.setAttribute('aria-label', opt.search); q.autocomplete = 'off'; qw.appendChild(q); pop.append(qw, ul);
+    } else ul.className = 'ev-lb__list';
+    items.forEach(([label, val, sub, grp]) => {
+      if (grp && grp !== lastGrp) { const g = d.createElement('li'); g.className = 'ev-lb__grp'; g.setAttribute('role', 'presentation'); g.textContent = grp; ul.appendChild(g); lastGrp = grp; }
+      const li = d.createElement('li'); li.setAttribute('role', 'option'); li.tabIndex = -1; li.dataset.val = val; li.dataset.label = label;
+      if (sub) { li.classList.add('has-sub'); li.innerHTML = '<span><b></b><small></small></span>'; li.querySelector('b').textContent = label; li.querySelector('small').textContent = sub; } else li.textContent = label;
+      if (!grp && lastGrp === null && opt.search) li.classList.add('is-lead');
+      ul.appendChild(li);
+    });
+    if (q) { empty = d.createElement('li'); empty.className = 'ev-lb__empty'; empty.setAttribute('role', 'presentation'); empty.textContent = 'No match — pick a consultation and Dr Faria will advise.'; empty.hidden = true; ul.appendChild(empty); }
+    host.append(b, pop);
+    const opts = () => [...ul.querySelectorAll('li[role="option"]:not([hidden])')];
+    const filter = () => { const t = q.value.trim().toLowerCase(); let n = 0;
+      ul.querySelectorAll('li[role="option"]').forEach(li => { const hit = !t || li.dataset.label.toLowerCase().includes(t) || li.classList.contains('is-lead'); li.hidden = !hit; if (hit && !li.classList.contains('is-lead')) n++; });
+      ul.querySelectorAll('.ev-lb__grp').forEach(g => { let x = g.nextElementSibling, any = false; while (x && !x.classList.contains('ev-lb__grp')) { if (x.getAttribute('role') === 'option' && !x.hidden) any = true; x = x.nextElementSibling; } g.hidden = !any; });
+      empty.hidden = n > 0 || !t; };
+    const open = v => {
+      if (v) { const r = host.getBoundingClientRect(), below = innerHeight - r.bottom; host.classList.toggle('is-up', below < 330 && r.top > below); }
+      host.classList.toggle('is-open', v); b.setAttribute('aria-expanded', v);
+      if (v) { if (q) { q.value = ''; filter(); } setTimeout(() => { if (q) { q.focus({ preventScroll: true }); const sel = ul.querySelector('[aria-selected="true"]'); sel && (ul.scrollTop = Math.max(0, sel.offsetTop - 60)); } else (ul.querySelector('[aria-selected="true"]') || opts()[0]).focus({ preventScroll: true }); }, 60); }
+    };
     b.addEventListener('click', () => open(!host.classList.contains('is-open')));
-    ul.addEventListener('click', e => { const li = e.target.closest('li'); if (!li) return; pick(li); });
+    ul.addEventListener('click', e => { const li = e.target.closest('li[role="option"]'); if (!li) return; pick(li); });
+    q && q.addEventListener('input', filter);
+    q && q.addEventListener('keydown', e => { if (e.key === 'ArrowDown') { e.preventDefault(); const o = opts(); (o.find(x => !x.classList.contains('is-lead')) || o[0]).focus(); } else if (e.key === 'Enter') { e.preventDefault(); const o = opts().filter(x => !x.classList.contains('is-lead')); o[0] && pick(o[0]); } else if (e.key === 'Escape') { open(false); b.focus(); } });
     ul.addEventListener('keydown', e => {
-      const items = [...ul.children], i = items.indexOf(d.activeElement);
-      if (e.key === 'ArrowDown') { e.preventDefault(); (items[i + 1] || items[0]).focus(); } else if (e.key === 'ArrowUp') { e.preventDefault(); (items[i - 1] || items.at(-1)).focus(); }
+      const list = opts(), i = list.indexOf(d.activeElement);
+      if (e.key === 'ArrowDown') { e.preventDefault(); (list[i + 1] || list[0]).focus(); } else if (e.key === 'ArrowUp') { e.preventDefault(); if (i <= 0 && q) q.focus(); else (list[i - 1] || list.at(-1)).focus(); }
       else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(d.activeElement); } else if (e.key === 'Escape') { open(false); b.focus(); }
     });
-    function pick(li) { [...ul.children].forEach(x => x.removeAttribute('aria-selected')); li.setAttribute('aria-selected', 'true'); $('span', b).textContent = li.textContent; open(false); b.focus(); onPick(li.dataset.val, li.textContent); }
+    function pick(li) { ul.querySelectorAll('li[role="option"]').forEach(x => x.removeAttribute('aria-selected')); li.setAttribute('aria-selected', 'true'); $('span', b).textContent = li.dataset.label; open(false); b.focus(); onPick(li.dataset.val, li.dataset.label); }
     d.addEventListener('click', e => { if (!host.contains(e.target)) open(false); });
     return host;
   }
@@ -335,11 +359,11 @@
   /* ───────── book form → WhatsApp ───────── */
   $$('.ev-book').forEach(f => {
     const br = $('.ev-book__branch', f), tr = $('.ev-book__tx', f); let branch = BR[0] && BR[0].id, tx = '';
-    br && listbox(br, BR.map(b => [b.name, b.id]), v => branch = v, 'Choose a clinic');
-    tr && listbox(tr, [['Not sure — consultation', 'Consultation']].concat((EV.treatments || []).map(t => [t.name, t.name])), (v) => tx = v, 'Choose a treatment');
+    br && listbox(br, BR.map(b => [b.name, b.id, b.label]), v => branch = v, 'Choose a clinic');
+    tr && listbox(tr, [['Not sure — book a consultation', 'Consultation', 'Dr Faria will advise the right plan']].concat((EV.treatments || []).map(t => [t.name, t.name, '', (EV.cats || {})[t.cat] || ''])), (v) => tx = v, 'Choose a treatment', { search: 'Search ' + (EV.treatments || []).length + ' treatments' });
     const q = new URLSearchParams(location.search).get('t'), qt = (EV.treatments || []).find(t => t.slug === q);
-    if (qt && tr) { tx = qt.name; $('.ev-lb__btn span', tr).textContent = qt.name; const li = $$('li', tr).find(l => l.dataset.val === qt.name); li && li.setAttribute('aria-selected', 'true'); }
-    if (br) { $('.ev-lb__btn span', br).textContent = BR[0].name; $('li', br).setAttribute('aria-selected', 'true'); }
+    if (qt && tr) { tx = qt.name; $('.ev-lb__btn span', tr).textContent = qt.name; const li = $$('li[role="option"]', tr).find(l => l.dataset.val === qt.name); li && li.setAttribute('aria-selected', 'true'); }
+    if (br) { $('.ev-lb__btn span', br).textContent = BR[0].name; $('li[role="option"]', br).setAttribute('aria-selected', 'true'); }
     f.addEventListener('submit', e => {
       e.preventDefault(); const n = f.elements.name.value.trim(), p = f.elements.phone.value.trim();
       if (!n || p.replace(/\D/g, '').length < 10) { f.classList.add('is-invalid'); (n ? f.elements.phone : f.elements.name).focus(); return; }

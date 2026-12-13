@@ -183,6 +183,38 @@ $$('[data-scroll-to]').forEach(a => a.addEventListener('click', e => { const t =
 $$('.v4s-faq').forEach(f => f.addEventListener('click', e => { const b = e.target.closest('.ev-acc > button'); if (!b) return; const me = b.parentNode;
   $$('.ev-acc.is-open', f).forEach(a => { if (a === me) return; a.classList.remove('is-open'); $('button', a).setAttribute('aria-expanded', 'false'); $('.ev-acc__p', a).style.maxHeight = '0px'; }); }));
 
+/* campus popup: each clinic's photos, details and actions */
+(function campus() {
+  const m = $('.v4-cm'), E = window.EV || {}; if (!m) return;
+  const img = $('.v4-cm__img', m), cap = $('.v4-cm__cap span', m), num = $('.v4-cm__n', m), th = $('.v4-cm__thumbs', m);
+  let list = [], at = 0, last = null;
+  const src = (p, sm) => (E.assets || '/assets/') + p + (sm ? '-sm' : '') + '.webp';
+  const show = i => { at = (i + list.length) % list.length; const [p, c] = list[at];
+    img.classList.remove('is-in'); const pre = new Image(); pre.onload = pre.onerror = () => { img.src = pre.src; img.alt = c; requestAnimationFrame(() => img.classList.add('is-in')); }; pre.src = src(p);
+    cap.textContent = c; num.textContent = String(at + 1).padStart(2, '0') + ' / ' + String(list.length).padStart(2, '0');
+    $$('button', th).forEach((b, k) => { b.setAttribute('aria-selected', k === at); if (k === at) b.scrollIntoView({ block: 'nearest', inline: 'center' }); }); };
+  const open = (id, from) => {
+    const b = (E.branches || []).find(x => x.id === id), set = (E.gallery || []).find(g => g.key === id), card = $('#' + id + '.v4s-clinic'); if (!b || !set) return;
+    last = from; list = set.items; th.innerHTML = '';
+    list.forEach(([p, c], k) => { const t = d.createElement('button'); t.type = 'button'; t.setAttribute('role', 'tab'); t.setAttribute('aria-label', c); t.innerHTML = '<img src="' + src(p, 1) + '" alt="" loading="lazy">'; t.addEventListener('click', () => show(k)); th.appendChild(t); });
+    $('.v4-cm__tag span', m).textContent = b.label; $('#cm-t', m).innerHTML = '<small>Evessé</small>' + b.name;
+    $('.v4-cm__addr', m).textContent = b.addr; $('.v4-cm__note', m).textContent = b.note;
+    $('.v4-cm__tel', m).innerHTML = b.phones.map(p => '<a href="tel:' + p.replace(/\D/g, '') + '">' + p + '</a>').join('');
+    const act = card && $('.v4s-clinic__act', card); $('.v4-cm__act', m).innerHTML = act ? act.innerHTML : '';
+    m.hidden = false; requestAnimationFrame(() => m.classList.add('is-open')); show(0); snd('chime');
+    window.__lenis && __lenis.stop(); $('.v4-cm__x', m).focus({ preventScroll: true });
+  };
+  const close = () => { m.classList.remove('is-open'); setTimeout(() => { m.hidden = true; }, 380); window.__lenis && __lenis.start(); last && last.focus({ preventScroll: true }); };
+  $$('.v4s-clinic').forEach(c => c.addEventListener('click', e => { if (e.target.closest('.v4s-clinic__act a, .v4s-clinic__tel a')) return; open(c.id, $('.v4s-clinic__view', c)); }));
+  $('.v4-cm__x', m).addEventListener('click', close);
+  $('.v4-cm__nav--p', m).addEventListener('click', () => show(at - 1)); $('.v4-cm__nav--n', m).addEventListener('click', () => show(at + 1));
+  m.addEventListener('click', e => { if (e.target === m) close(); });
+  d.addEventListener('keydown', e => { if (m.hidden) return; if (e.key === 'Escape') close(); else if (e.key === 'ArrowRight') show(at + 1); else if (e.key === 'ArrowLeft') show(at - 1); });
+  let x0 = null; const st = $('.v4-cm__stage', m);
+  st.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+  st.addEventListener('touchend', e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) show(at + (dx < 0 ? 1 : -1)); x0 = null; });
+})();
+
 /* clinic tour modal */
 (function vmodal() {
   const m = $('.v4-vmodal'); if (!m) return; const vid = $('video', m), t = $('.v4-vmodal__t', m); let last = null;

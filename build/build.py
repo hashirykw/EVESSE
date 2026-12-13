@@ -43,6 +43,7 @@ def ev_data(v, base):
     return {
         'base': base, 'assets': '/assets/',
         'branches': C.BRANCHES, 'areas': C.AREAS,
+        'cats': {k: n for k, n, _ in C.CATEGORIES},
         'treatments': [{'slug': t['slug'], 'name': t['name'], 'cat': t['cat']} for t in TX],
         'gallery': [{'label': lab, 'key': key, 'items': [[p, cap] for p, cap in items]} for lab, key, items in C.GALLERY],
         'chat': {

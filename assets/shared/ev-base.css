@@ -459,3 +459,13 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .ev-menu a.ev-menu__l { justify-content: flex-start; align-items: center; gap: .75rem; }
 .ev-menu a.ev-menu__l > svg { width: 19px; height: 19px; flex: none; opacity: .65; }
 .ev-menu a.ev-menu__l small { margin-left: auto; }
+/* listbox extras: groups, sub-lines, search (shared) */
+.ev-lb__list--x { display: flex; flex-direction: column; overflow: hidden; max-height: 360px; padding: 0; }
+.ev-lb__opts { overflow: auto; padding: 5px; list-style: none; margin: 0; }
+.ev-lb__q { display: flex; align-items: center; gap: .5rem; padding: .55rem .8rem; border-bottom: 1px solid var(--pop-line); }
+.ev-lb__q svg { width: 16px; height: 16px; opacity: .6; flex: none; }
+.ev-lb__q input { flex: 1; min-width: 0; background: none; border: 0; outline: none; color: inherit; font: inherit; }
+.ev-lb__grp { padding: .7rem .7rem .3rem; font-size: .66rem; letter-spacing: .16em; text-transform: uppercase; opacity: .6; cursor: default; }
+.ev-lb__list li.has-sub span { display: grid; gap: .1rem; } .ev-lb__list li.has-sub small { font-size: .74rem; opacity: .6; }
+.ev-lb__empty { padding: .8rem; font-size: .85rem; opacity: .7; cursor: default; }
+.ev-lb.is-up .ev-lb__list { top: auto; bottom: calc(100% + 6px); }
