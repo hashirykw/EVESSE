@@ -23,7 +23,11 @@ const snd = n => window.EVSound && window.EVSound.play(n);
 if (G) gsap.from('.v4-foot__word', { opacity: 0, filter: 'blur(8px)', duration: 1.6, ease: 'power2.out', scrollTrigger: { trigger: '.v4-foot', start: 'top 80%' } });
 
 /* stats count up from zero */
-const STATS = $$('.v4-data b').map(b => { const m = b.textContent.trim().match(/^(\d+)(.*)$/); if (!m) return null; b.style.minWidth = (b.textContent.trim().length * .62) + 'em'; if (!RM) b.textContent = '0' + m[2]; return { b, end: +m[1], tail: m[2] }; }).filter(Boolean);
+const STATS = $$('.v4-data b').map(b => {
+  /* only the leading number counts up; anything after it (K, the styled +) stays as it is */
+  const t = b.firstChild; if (!t || t.nodeType !== 3) return null; const m = t.nodeValue.trim().match(/^(\d+)(.*)$/); if (!m) return null;
+  const n = d.createElement('span'); n.className = 'v4-data__n'; n.style.minWidth = t.nodeValue.trim().length + 'ch'; n.textContent = RM ? t.nodeValue.trim() : '0' + m[2]; b.replaceChild(n, t);
+  return { b: n, end: +m[1], tail: m[2] }; }).filter(Boolean);
 function count() {
   if (RM) return;
   if (count.ran) return; count.ran = true;
