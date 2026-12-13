@@ -171,7 +171,7 @@ h1 em, h2 em, h3 em, .acc-word { font-style: normal; font-weight: 200; color: va
 .b3d { position: relative; width: 38px; height: 40px; display: grid; place-items: center; background: none; border: 0; transition: transform .45s var(--ease); }
 .b3d svg { width: 32px; height: 32px; overflow: visible; transition: transform .6s var(--ease); }
 .b3d:hover { transform: translateY(-2px); } .b3d:hover .hd-draw { animation: hd-draw .9s var(--ease) both; }
-.b3d svg { color: #e9eeeb; } .hd-draw { stroke-dasharray: 1; stroke-dashoffset: 0; } @keyframes hd-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.b3d svg { color: #eef2ef; } .hd-draw { stroke-dasharray: 1; stroke-dashoffset: 0; } @keyframes hd-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @media (prefers-reduced-motion: reduce) { .b3d:hover .hd-draw { animation: none; } }
 .b3d:active { transform: translateY(1px); }
 .b3d:not(.b3d--tilt):hover svg { transform: scale(1.08) rotate(-4deg); }
@@ -200,8 +200,8 @@ h1 em, h2 em, h3 em, .acc-word { font-style: normal; font-weight: 200; color: va
 @media (max-width: 1080px) { .ev-nav__bar { grid-template-columns: auto 1fr auto; } .v4-logo { order: 0; width: 46px; height: 46px; } .ev-nav__act { gap: .35rem; } .ev-nav__act .v4-book, .ev-nav__act .ev-snd3 { display: none; } .b3d { width: 34px; height: 38px; } .b3d svg { width: 28px; height: 28px; } }
 
 /* hero: the clinic footage full screen, the words over it bottom-left */
-.v4-hero { position: relative; padding: calc(var(--nav-h) + 18px) var(--gut) 22px; background: linear-gradient(180deg, #4b5552 0%, #4b5552 70%, var(--scene) 100%); }
-.v4-box { position: relative; min-height: calc(100svh - var(--nav-h) - 40px); border-radius: 26px; display: grid; align-items: end; overflow: hidden; isolation: isolate; background: #2f3634; box-shadow: 0 60px 120px -40px rgba(0,0,0,.8), 0 0 0 1px rgba(201, 211, 205, .2); }
+.v4-hero { position: relative; padding: calc(var(--nav-h) + 12px) clamp(10px, 1.1vw, 18px) 14px; background: linear-gradient(180deg, #4b5552 0%, #4b5552 70%, var(--scene) 100%); }
+.v4-box { position: relative; min-height: calc(100svh - var(--nav-h) - 26px); border-radius: 26px; display: grid; align-items: end; overflow: hidden; isolation: isolate; background: #2f3634; box-shadow: 0 60px 120px -40px rgba(0,0,0,.8), 0 0 0 1px rgba(201, 211, 205, .2); }
 .v4-box__vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
 .v4-box::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(180deg, rgba(35, 41, 39, .6) 0%, rgba(35, 41, 39, 0) 24%), linear-gradient(90deg, rgba(35, 41, 39, .94) 0%, rgba(35, 41, 39, .82) 30%, rgba(35, 41, 39, .4) 52%, rgba(35, 41, 39, 0) 72%), linear-gradient(0deg, rgba(35, 41, 39, .85) 0%, rgba(35, 41, 39, 0) 42%), rgba(35, 41, 39, .12); }
 .v4-box__txt { position: relative; display: grid; justify-items: start; gap: 1.15rem; max-width: 720px; padding: 3rem clamp(1.6rem, 5vw, 4.5rem) clamp(1.8rem, 4.5vw, 3.4rem); color: var(--cream); font-family: var(--f-ral); text-shadow: 0 2px 24px rgba(0,0,0,.35); }
@@ -222,7 +222,7 @@ h1 em, h2 em, h3 em, .acc-word { font-style: normal; font-weight: 200; color: va
 .v4-data b { font-family: var(--f-bodoni); font-weight: 300; font-size: clamp(1.7rem, 2.4vw, 2.3rem); line-height: 1; color: var(--gold); }
 .v4-data span { font-size: .6rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: rgba(244, 239, 228, .68); }
 /* DHA tour card, sitting on the seam */
-.v4-reel { position: absolute; right: clamp(1.4rem, 3vw, 2.6rem); bottom: clamp(2rem, 5vw, 3.6rem); z-index: 3; width: clamp(104px, 8.6vw, 144px); aspect-ratio: 9 / 16; border-radius: 14px; overflow: hidden; border: 1px solid rgba(201, 211, 205, .6); box-shadow: 0 30px 50px -20px rgba(0,0,0,.75); transition: transform .6s var(--ease), border-color .4s; cursor: pointer; }
+.v4-reel { position: absolute; right: clamp(5.6rem, 7vw, 7rem); bottom: clamp(2rem, 5vw, 3.6rem); z-index: 3; width: clamp(104px, 8.6vw, 144px); aspect-ratio: 9 / 16; border-radius: 14px; overflow: hidden; border: 1px solid rgba(201, 211, 205, .6); box-shadow: 0 30px 50px -20px rgba(0,0,0,.75); transition: transform .6s var(--ease), border-color .4s; cursor: pointer; }
 .v4-reel:hover { transform: translateY(-6px) rotate(-1.5deg); border-color: #eef2ef; }
 .v4-reel video { width: 100%; height: 100%; object-fit: cover; display: block; }
 .v4-reel__lab { position: absolute; inset: auto 0 0; padding: 2.2rem .6rem .6rem; display: grid; gap: .1rem; text-align: left; color: #f4efe4; font-family: var(--f-ral); background: linear-gradient(transparent, rgba(20, 25, 23, .88)); }
