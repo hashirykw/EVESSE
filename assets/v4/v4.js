@@ -183,9 +183,12 @@ $$('[data-scroll-to]').forEach(a => a.addEventListener('click', e => { const t =
   if (k) return; setTimeout(() => { c.hidden = false; requestAnimationFrame(() => requestAnimationFrame(() => c.classList.add('is-on'))); }, 1400);
   $$('[data-ck]', c).forEach(b => b.addEventListener('click', () => { try { localStorage.setItem('ev-cookies', b.dataset.ck + '|' + Date.now()); } catch (e) {} c.classList.remove('is-on'); setTimeout(() => c.hidden = true, 500); })); })();
 
-/* FAQ: one answer open at a time */
-$$('.v4s-faq').forEach(f => f.addEventListener('click', e => { const b = e.target.closest('.ev-acc > button'); if (!b) return; const me = b.parentNode;
-  $$('.ev-acc.is-open', f).forEach(a => { if (a === me) return; a.classList.remove('is-open'); $('button', a).setAttribute('aria-expanded', 'false'); $('.ev-acc__p', a).style.maxHeight = '0px'; }); }));
+/* every accordion on the site opens one item at a time */
+d.addEventListener('click', e => { const b = e.target.closest('.ev-acc > button'); if (!b) return; const me = b.parentNode, box = me.parentNode;
+  [...box.children].forEach(a => { if (a === me || !a.classList || !a.classList.contains('is-open')) return; a.classList.remove('is-open'); const bt = $('button', a), p = $('.ev-acc__p', a); bt && bt.setAttribute('aria-expanded', 'false'); p && (p.style.maxHeight = '0px'); }); });
+/* <details> lists (treatment popups and pages): opening one closes its siblings */
+d.addEventListener('toggle', e => { const dt = e.target; if (!(dt instanceof HTMLDetailsElement) || !dt.open) return;
+  [...dt.parentNode.children].forEach(x => { if (x !== dt && x.tagName === 'DETAILS' && x.open) x.open = false; }); }, true);
 
 /* concierge chat: answer options become menu rows (icon tile, label, arrow), like the Treatments dropdown */
 (function chatRows() {
