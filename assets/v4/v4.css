@@ -1033,3 +1033,43 @@ html { scrollbar-color: auto; scrollbar-width: auto; }
 @media (prefers-reduced-motion: reduce) { .tw__card, .tw__shade { transition: none; } }
 /* the home sections' glass cards keep their tint but skip the live blur — cheaper to repaint while scrolling, on every screen */
 .v4s-card { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(38, 45, 43, .6); }
+
+/* ── compact footer (about 30% of the old height): brand · links · both clinics in one band, base line underneath ── */
+.v4-ft { margin-top: 0; padding: clamp(1.4rem, 2.6vw, 2.2rem) 0 clamp(1rem, 1.6vw, 1.4rem); }
+.v4-ft .v4-foot__stage { display: none; }
+.v4-ft__row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: clamp(1rem, 3vw, 3rem); padding-bottom: clamp(.9rem, 1.6vw, 1.3rem); border-bottom: 1px solid rgba(241, 244, 242, .16); }
+.v4-ft__brand { display: grid; gap: .1rem; color: #f6f4ee; }
+.v4-ft__brand b { font: 400 clamp(2rem, 2.8vw, 2.6rem)/1 "Allura", cursive; color: #e9c48a; }
+.v4-ft__brand small { font: 700 .54rem/1 var(--f-sans); letter-spacing: .2em; text-transform: uppercase; color: rgba(241, 244, 242, .6); }
+.v4-ft__links { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem 1.4rem; }
+.v4-ft__links a { font: 700 .62rem/1.6 var(--f-sans); letter-spacing: .16em; text-transform: uppercase; color: rgba(246, 244, 238, .86); transition: color .25s; }
+.v4-ft__links a:hover { color: #bfe6d6; }
+.v4-ft__br { display: grid; gap: .45rem; }
+.v4-ft__br p { margin: 0; display: flex; align-items: center; gap: .55rem; font: 500 .82rem/1 var(--f-sans); color: rgba(241, 244, 242, .84); }
+.v4-ft__br b { font: 700 .58rem/1 var(--f-sans); letter-spacing: .16em; text-transform: uppercase; color: #bfe6d6; min-width: 9.2rem; }
+.v4-ft__br a:not(.v4-ft__ic) { color: inherit; font-variant-numeric: tabular-nums; }
+.v4-ft__ic { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; color: #fff; transition: transform .25s; }
+.v4-ft__ic svg { width: 15px; height: 15px; }
+.v4-ft__ic--wa { background: #25D366; }
+.v4-ft__ic--map { background: #EA4335; }
+.v4-ft__ic:hover, .v4-ft__so:hover { transform: translateY(-2px); }
+.v4-ft__base { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .7rem 1.4rem; padding-top: clamp(.8rem, 1.4vw, 1.1rem); font: 500 .74rem/1.5 var(--f-sans); color: rgba(241, 244, 242, .66); }
+.v4-ft__base a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+/* socials in their own brand colours */
+.v4-ft__social { display: flex; gap: .45rem; }
+.v4-ft__so { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 10px; color: #fff; text-decoration: none !important; transition: transform .25s; box-shadow: 0 6px 14px -8px rgba(0, 0, 0, .6); }
+.v4-ft__so svg { width: 19px; height: 19px; }
+.v4-ft__so--ig { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%); }
+.v4-ft__so--tt { background: #010101; }
+.v4-ft__so--tt svg { filter: drop-shadow(-1.4px -1px 0 #25F4EE) drop-shadow(1.4px 1px 0 #FE2C55); }
+.v4-ft__so--fb { background: #1877F2; }
+.v4-ft__so--yt { background: #fff; }
+.v4-ft__so--yt svg { width: 24px; height: 24px; }
+.v4-ft__credit { margin: 0; padding: .45rem .75rem; }
+@media (max-width: 1100px) { .v4-ft__row { grid-template-columns: auto minmax(0, 1fr); } .v4-ft__br { grid-column: 1 / -1; grid-template-columns: repeat(2, auto); justify-content: start; gap: .5rem 2rem; } .v4-ft__links { justify-content: flex-end; } }
+@media (max-width: 640px) {
+  .v4-ft__row { grid-template-columns: minmax(0, 1fr); gap: .9rem; }
+  .v4-ft__links { justify-content: flex-start; gap: .3rem 1rem; }
+  .v4-ft__br { grid-template-columns: minmax(0, 1fr); }
+  .v4-ft__base { font-size: .68rem; }
+}
