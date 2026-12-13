@@ -438,3 +438,21 @@ html { scrollbar-color: auto; scrollbar-width: auto; }
   .v4-data span { font-size: .5rem; letter-spacing: .14em; line-height: 1.4; }
   .v4-box::before { background: linear-gradient(180deg, rgba(35, 41, 39, .2) 0%, rgba(35, 41, 39, .4) 38%, rgba(35, 41, 39, .82) 100%); }
 }
+
+/* a soft, feathered veil behind the headline — frosted sage that fades out to nothing at its edges */
+.v4-h { position: relative; isolation: isolate; }
+.v4-h::before { content: ""; position: absolute; z-index: -1; inset: -38% -14% -30%; pointer-events: none; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(35, 41, 39, .62), rgba(35, 41, 39, .38) 55%, rgba(35, 41, 39, 0) 100%);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  -webkit-mask-image: radial-gradient(closest-side, #000 45%, transparent 100%); mask-image: radial-gradient(closest-side, #000 45%, transparent 100%); }
+@media (max-width: 700px) { .v4-h::before { inset: -45% -10% -35%; } }
+
+/* hero Book: the same key as the navbar and menu, sized for the hero */
+.v4-mbook--hero { width: auto; height: 56px; padding: 0 .55rem 0 .42rem; gap: .8rem; text-shadow: none; }
+.v4-mbook--hero .v4-mbook__cal { width: 44px; height: 44px; border-radius: 11px; }
+.v4-mbook--hero .v4-mbook__cal svg { width: 28px; height: 28px; }
+.v4-mbook--hero .v4-mbook__t b { font-family: var(--hs); font-size: .68rem; letter-spacing: .18em; white-space: nowrap; }
+.v4-mbook--hero .v4-mbook__go { width: 32px; height: 32px; }
+.v4-ghost { height: 56px; }
+@media (max-width: 700px) { .v4-mbook--hero { height: 52px; } .v4-mbook--hero .v4-mbook__cal { width: 40px; height: 40px; } .v4-ghost { height: 52px; } }
+.v4-h::before { inset: -55% -22% -45%; background: radial-gradient(closest-side, rgba(35, 41, 39, .72), rgba(35, 41, 39, .5) 50%, rgba(35, 41, 39, .18) 78%, rgba(35, 41, 39, 0) 100%); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
