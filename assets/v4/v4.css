@@ -2575,3 +2575,33 @@ body.pg-book::before { content: none; }
 .v4dk-c { transform: translate3d(var(--px, 0px), calc(var(--p) * -24px), calc(var(--p) * -80px)) rotate(var(--rz)); height: 560px; }
 .v4dk-deck { height: 650px; }
 @media (max-width: 900px) { .v4dk-c { height: 515px; } .v4dk-deck { height: 590px; } }
+
+/* phones: the scroll-progress line starts after the round logo, so it never cuts through it */
+@media (max-width: 1080px) { .ev-nav__prog { left: calc(14px + 58px + 14px); } }
+
+/* phones: the "Today" card under Dr Faria's photo — aligned to the photo, roles in clean sentence case rows */
+@media (max-width: 900px) {
+  .v4s-jr__ph2 { bottom: 42%; width: 30%; }
+  .v4s-jr__today { margin: -3.4rem 12px 0; padding: .95rem 1rem .5rem; }
+  .v4s-jr__today ul { margin-top: .7rem; gap: 0; }
+  .v4s-jr__today li { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: .6rem; align-items: start; padding: .62rem 0; border-top: 1px solid rgba(241, 244, 242, .12);
+    font: 500 .9rem/1.38 "Jost", system-ui, sans-serif; letter-spacing: .01em; text-transform: none; color: #f6f8f7; }
+  .v4s-jr__today li:first-child { border-top: 0; }
+  .v4s-jr__today svg { width: 16px; height: 16px; margin-top: .14em; }
+}
+/* review cards: bigger photo, a short excerpt of each review */
+.v4dk-c__in { grid-template-rows: 300px minmax(0, 1fr); }
+.v4dk-c__in::after { top: 300px; }
+.v4dk-c__b p { font-size: 1.42rem; line-height: 1.36; }
+.v4dk-c.is-long .v4dk-c__b p { font-size: 1.26rem; }
+@media (max-width: 900px) {
+  .v4dk-c__in { grid-template-rows: 235px minmax(0, 1fr); } .v4dk-c__in::after { top: 235px; }
+  .v4dk-c__b p { font-size: 1.16rem; } .v4dk-c.is-long .v4dk-c__b p { font-size: 1.04rem; line-height: 1.38; }
+}
+.v4dk-c { height: 590px; } .v4dk-deck { height: 680px; }
+.v4dk-c__in { grid-template-rows: 285px minmax(0, 1fr); } .v4dk-c__in::after { top: 285px; }
+@media (max-width: 900px) { .v4dk-c { height: 530px; } .v4dk-deck { height: 605px; } .v4dk-c__in { grid-template-rows: 235px minmax(0, 1fr); } .v4dk-c__in::after { top: 235px; } }
+@media (max-width: 900px) {
+  .v4s-jr__ph2 { bottom: auto; top: 8%; }
+  .v4s-jr__today { background: linear-gradient(180deg, rgba(74, 85, 81, .94), rgba(44, 52, 50, .96)) !important; -webkit-backdrop-filter: none; backdrop-filter: none; }
+}

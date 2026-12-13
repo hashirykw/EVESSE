@@ -26,8 +26,8 @@
 
       {# the deck #}
       <div class="v4dk-deck" data-dk-deck aria-roledescription="carousel" aria-label="Patient reviews" tabindex="0">
-        {% for r in C.REVIEWS %}{% set br = (C.GOOGLE.branches|selectattr('id', 'equalto', r.b)|first) %}{% set parts = r.q.split(r.h, 1) %}
-        <article class="v4dk-c{% if r.q|length > 200 %} is-long{% endif %}" data-i="{{ loop.index0 }}" role="group" aria-roledescription="slide" aria-label="{{ loop.index }} of {{ loop.length }}: {{ r.n }}">
+        {% for r in C.REVIEWS %}{% set br = (C.GOOGLE.branches|selectattr('id', 'equalto', r.b)|first) %}{% set parts = r.s.split(r.h, 1) %}
+        <article class="v4dk-c{% if r.s|length > 95 %} is-long{% endif %}" data-i="{{ loop.index0 }}" role="group" aria-roledescription="slide" aria-label="{{ loop.index }} of {{ loop.length }}: {{ r.n }}">
           <div class="v4dk-c__in">
             <figure class="v4dk-c__ph"><img src="{{ img(r.p, True) }}" alt="Inside Evessé {{ br.name }}" loading="lazy" decoding="async" draggable="false">
               <span class="v4dk-c__no">{{ '%02d' % loop.index }}</span>
