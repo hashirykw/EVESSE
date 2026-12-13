@@ -384,3 +384,87 @@ $$('[data-campus-open]').forEach(f => f.addEventListener('click', () => { const 
   d.addEventListener('keydown', e => { if (e.key === 'Escape' && !m.hidden) close(); });
 })();
 
+
+/* ───── motion, after the reference: headings write in word by word (faint → solid), card and photo groups fly in
+   one after another and settle, icon tiles pop. Layout and design are untouched — this only animates what is there.
+   Anything already on screen when the page opens is left alone, so text never blinks on load. ───── */
+(function motion() {
+  if (RM || !('IntersectionObserver' in window)) return;
+  const vh = innerHeight, inView = el => el.getBoundingClientRect().top < vh * .98;
+  const SKIP = '.v4-hero, .ev-nav, .v4-foot, .ev-chat, template, .v4t-m, .v4-cm, .ev-dock, [data-rv], .tw';
+  d.documentElement.classList.add('mo');
+
+  /* 1 · words */
+  const split = (el, step) => {
+    const w = d.createTreeWalker(el, NodeFilter.SHOW_TEXT, { acceptNode: n => n.nodeValue.trim() ? 1 : 2 }), nodes = [];
+    while (w.nextNode()) nodes.push(w.currentNode);
+    let i = 0;
+    nodes.forEach(n => {
+      const f = d.createDocumentFragment();
+      n.nodeValue.split(/(\s+)/).forEach(p => {
+        if (!p) return;
+        if (/^\s+$/.test(p)) { f.appendChild(d.createTextNode(p)); return; }
+        const s = d.createElement('span'); s.className = 'mw'; s.textContent = p;
+        s.style.setProperty('--wd', Math.min(i++ * step, 1100) + 'ms'); f.appendChild(s);
+      });
+      n.parentNode.replaceChild(f, n);
+    });
+  };
+  const wio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-w'); wio.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
+  [['.v4s__h, .v4k-info__h, .v4c-story__h, .v4c-seal__h, .v4b-cl__b h3, .v4s-form__h', 80], ['.v4s__lede, .v4c-story__b4 > p, .v4k-detail .v4k-info > p', 16]].forEach(([sel, step]) => {
+    $$(sel).forEach(el => { if (el.closest(SKIP) || el.dataset.mo || inView(el)) return; el.dataset.mo = 1; el.classList.add('mo-w'); split(el, step); wio.observe(el); });
+  });
+
+  /* 2 · cards and photos fly in, one after another */
+  const GROUPS = '.v4s-cel, .v4s-cel__wall, .v4s-media__list, .v4s-clinics__grid, .v4t-grid, .v4t1-grid, .v4t-areas__grid, .v4t-steps, .v4m-grid, .v4m-topics__grid, .v4k-mosaic, .v4c-story__pics, .v4b-direct__grid, .v4b-steps, .v4g-stats, .v4g-hero__art, .v4x-promo__art, .v4a-art, .v4s-faq';
+  const fio = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return; fio.unobserve(e.target);
+    const kids = [...e.target.children].filter(k => k.classList.contains('mo-f'));
+    kids.forEach((k, i) => {
+      k.style.setProperty('--fd', Math.min(i * 90, 900) + 'ms');
+      k.classList.add('is-f');
+      k.addEventListener('animationend', () => k.classList.remove('mo-f', 'is-f'), { once: true });
+    });
+  }), { rootMargin: '0px 0px -8% 0px' });
+  $$(GROUPS).forEach(g => {
+    if (g.closest(SKIP) || inView(g)) return;
+    [...g.children].forEach((k, i) => { if (k.matches('template, script, [hidden]')) return; k.classList.add('mo-f'); k.style.setProperty('--fx', (i % 2 ? -1 : 1) * 34 + 'px'); });
+    fio.observe(g);
+  });
+})();
+
+/* reviews spotlight: one review at a time — words write in, photo crossfades, auto-advances (paused on hover,
+   when off screen or when the tab is hidden), arrows, reviewer tiles, swipe and arrow keys */
+(function reviews() {
+  const st = $('[data-rv-stage]'); if (!st) return;
+  const sec = st.closest('.v4rv'), slides = $$('.v4rv-slide', st), pics = $$('.v4rv-pic', st), faces = $$('.v4rv-face', sec), n = slides.length;
+  const cnt = $('.v4rv-cnt b', st), bar = $('.v4rv-bar', st), DUR = 7000;
+  let at = 0, timer = 0, vis = false, hover = false;
+  bar.style.setProperty('--dur', DUR + 'ms');
+  slides.forEach(s => {
+    const p = $('p', s), words = p.textContent.split(/(\s+)/); p.textContent = '';
+    let i = 0; words.forEach(w => { if (!w) return; if (/^\s+$/.test(w)) { p.appendChild(d.createTextNode(w)); return; } const sp = d.createElement('span'); sp.className = 'mw'; sp.textContent = w; sp.style.setProperty('--wd', Math.min(i++ * 26, 900) + 'ms'); p.appendChild(sp); });
+  });
+  const run = () => { clearTimeout(timer); bar.classList.remove('is-run'); if (RM || !vis) return; void bar.offsetWidth; bar.classList.add('is-run'); if (!hover) timer = setTimeout(() => go(at + 1), DUR); };
+  function go(i, write = true) {
+    at = (i + n) % n;
+    slides.forEach((s, k) => { const on = k === at; s.classList.toggle('is-on', on); s.setAttribute('aria-hidden', on ? 'false' : 'true'); if (on && write) { s.classList.remove('is-w'); void s.offsetWidth; s.classList.add('is-w'); } });
+    pics.forEach((p, k) => p.classList.toggle('is-on', k === at));
+    faces.forEach((f, k) => { f.classList.toggle('is-on', k === at); f.setAttribute('aria-selected', k === at); });
+    const fa = faces[at]; if (fa && fa.parentNode.scrollWidth > fa.parentNode.clientWidth) fa.parentNode.scrollTo({ left: fa.offsetLeft - fa.parentNode.clientWidth / 2 + fa.offsetWidth / 2, behavior: 'smooth' });
+    cnt.textContent = String(at + 1).padStart(2, '0');
+    run();
+  }
+  $$('[data-rv]', st).forEach(b => b.addEventListener('click', () => go(at + +b.dataset.rv)));
+  faces.forEach((f, k) => f.addEventListener('click', () => go(k)));
+  st.addEventListener('mouseenter', () => { hover = true; clearTimeout(timer); });
+  st.addEventListener('mouseleave', () => { hover = false; run(); });
+  st.addEventListener('keydown', e => { if (e.key === 'ArrowRight') go(at + 1); if (e.key === 'ArrowLeft') go(at - 1); });
+  let x0 = null; st.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+  st.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 45) go(at + (dx < 0 ? 1 : -1)); }, { passive: true });
+  const startInView = st.getBoundingClientRect().top < innerHeight;
+  let first = !startInView;
+  if (first && !RM) slides[0].classList.remove('is-w');
+  new IntersectionObserver(es => { vis = es[0].isIntersecting; if (vis && first) { first = false; go(0); } else run(); }, { threshold: .35 }).observe(st);
+  d.addEventListener('visibilitychange', () => { if (d.hidden) clearTimeout(timer); else run(); });
+})();
