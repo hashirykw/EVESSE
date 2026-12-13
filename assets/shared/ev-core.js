@@ -138,30 +138,73 @@
   }
 
   /* ───────── themed listbox (replaces native select) ───────── */
+  /* fuzzy matching for the treatment search: forgives typos, knows a few everyday words */
+  const norm = x => (x || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/₂/g, '2').replace(/[^a-z0-9]+/g, ' ').trim();
+  function lev(a, b) { if (a === b) return 0; const m = a.length, n = b.length; if (!m) return n; if (!n) return m; let prev = Array.from({ length: n + 1 }, (_, j) => j);
+    for (let i = 1; i <= m; i++) { const cur = [i]; for (let j = 1; j <= n; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); prev = cur; } return prev[n]; }
+  const SYN = { wrinkle: 'botox', wrinkles: 'botox', lines: 'botox', 'anti aging': 'botox', antiaging: 'botox', glow: 'hydrafacial', facial: 'hydrafacial', whitening: 'pigmentation', fairness: 'pigmentation', melasma: 'pigmentation', freckles: 'pigmentation', acne: 'acne scar', pimples: 'acne scar', scars: 'acne scar', scar: 'acne scar', baldness: 'hair transplant', 'hair fall': 'hair transplant', hairfall: 'hair transplant', fat: 'coolsculpting', belly: 'coolsculpting', tummy: 'coolsculpting', weight: 'weight management', lips: 'lip fillers', lip: 'lip fillers', nose: 'rhinoplasty', eyelid: 'eyelid surgery', eyes: 'eyelid surgery', 'under eye': 'dark circles', tight: 'hifu', tightening: 'hifu', sagging: 'hifu', jawline: 'fillers', chin: 'fillers', 'hair removal': 'laser hair removal', waxing: 'laser hair removal', pores: 'pore refining', drip: 'iv wellness', iv: 'iv wellness', ears: 'otoplasty', lipo: 'liposuction' };
+  function fscore(q, it) {
+    if (!q) return { s: 0 }; const L = it.n, W = it.w;
+    if (L.startsWith(q)) return { s: 1000 - L.length, hit: true };
+    if (W.some(w => w.startsWith(q))) return { s: 900 - L.length, hit: true };
+    if (L.includes(q)) return { s: 820 - L.indexOf(q), hit: true };
+    if (it.k.includes(q)) return { s: 700 };
+    if (it.g.includes(q)) return { s: 520 };
+    const qs = q.replace(/ /g, ''), tol = qs.length <= 3 ? 0 : qs.length <= 5 ? 1 : 2; let best = 99;
+    W.concat([L.replace(/ /g, '')]).forEach(w => { best = Math.min(best, lev(qs, w), lev(qs, w.slice(0, qs.length)) + .5, lev(qs, w.slice(0, qs.length + 1)) + .5); });
+    if (best <= tol + .5) return { s: 680 - best * 60, fz: true };
+    let i = 0; for (const c of qs) { i = L.indexOf(c, i); if (i < 0) break; i++; } if (i > 0 && qs.length >= 4) return { s: 260, fz: true };
+    return { s: 0 };
+  }
+  const esc = x => x.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   function listbox(host, items, onPick, placeholder, opt) {
     opt = opt || {}; host.classList.add('ev-lb'); host.innerHTML = '';
     const b = d.createElement('button'); b.type = 'button'; b.className = 'ev-lb__btn'; b.setAttribute('aria-haspopup', 'listbox'); b.setAttribute('aria-expanded', 'false'); b.innerHTML = '<span>' + placeholder + '</span><i aria-hidden="true"></i>';
     const ul = d.createElement('ul'); ul.setAttribute('role', 'listbox'); ul.tabIndex = -1;
-    let pop = ul, q = null, empty = null, lastGrp = null;
+    let pop = ul, q = null, empty = null, dym = null, quick = null, lastGrp = null;
     if (opt.search) {
       pop = d.createElement('div'); pop.className = 'ev-lb__list ev-lb__list--x'; ul.className = 'ev-lb__opts';
       const qw = d.createElement('label'); qw.className = 'ev-lb__q'; qw.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
-      q = d.createElement('input'); q.type = 'search'; q.placeholder = opt.search; q.setAttribute('aria-label', opt.search); q.autocomplete = 'off'; qw.appendChild(q); pop.append(qw, ul);
+      q = d.createElement('input'); q.type = 'search'; q.placeholder = opt.search; q.setAttribute('aria-label', opt.search); q.autocomplete = 'off'; q.spellcheck = false; qw.appendChild(q);
+      const hint = d.createElement('span'); hint.className = 'ev-lb__hint'; hint.textContent = 'Typos are fine'; qw.appendChild(hint);
+      pop.append(qw);
+      if (opt.popular && opt.popular.length) { quick = d.createElement('div'); quick.className = 'ev-lb__quick'; quick.innerHTML = '<small>Most booked</small><div></div>'; pop.append(quick); }
+      pop.append(ul);
     } else ul.className = 'ev-lb__list';
-    items.forEach(([label, val, sub, grp]) => {
+    const meta = [];
+    items.forEach(([label, val, sub, grp, kw]) => {
       if (grp && grp !== lastGrp) { const g = d.createElement('li'); g.className = 'ev-lb__grp'; g.setAttribute('role', 'presentation'); g.textContent = grp; ul.appendChild(g); lastGrp = grp; }
       const li = d.createElement('li'); li.setAttribute('role', 'option'); li.tabIndex = -1; li.dataset.val = val; li.dataset.label = label;
       if (sub) { li.classList.add('has-sub'); li.innerHTML = '<span><b></b><small></small></span>'; li.querySelector('b').textContent = label; li.querySelector('small').textContent = sub; } else li.textContent = label;
       if (!grp && lastGrp === null && opt.search) li.classList.add('is-lead');
-      ul.appendChild(li);
+      ul.appendChild(li); const n = norm(label); meta.push({ li, label, grp: grp || '', n, w: n.split(' '), g: norm(grp), k: norm(kw), plain: !sub });
     });
-    if (q) { empty = d.createElement('li'); empty.className = 'ev-lb__empty'; empty.setAttribute('role', 'presentation'); empty.textContent = 'No match — pick a consultation and Dr Faria will advise.'; empty.hidden = true; ul.appendChild(empty); }
+    if (q) {
+      empty = d.createElement('li'); empty.className = 'ev-lb__empty'; empty.setAttribute('role', 'presentation'); empty.textContent = 'Nothing close to that — choose a consultation and Dr Faria will advise.'; empty.hidden = true; ul.appendChild(empty);
+      dym = d.createElement('li'); dym.className = 'ev-lb__dym'; dym.setAttribute('role', 'presentation'); dym.hidden = true; ul.insertBefore(dym, ul.firstChild);
+      dym.addEventListener('click', () => { const t = dym._li; t && pick(t); });
+      if (quick) { const box = quick.querySelector('div'); opt.popular.forEach(nm => { const m = meta.find(x => x.label === nm); if (!m) return; const t = d.createElement('button'); t.type = 'button'; t.textContent = nm.replace(/ \(.*\)/, ''); t.addEventListener('click', () => pick(m.li)); box.appendChild(t); }); }
+    }
     host.append(b, pop);
     const opts = () => [...ul.querySelectorAll('li[role="option"]:not([hidden])')];
-    const filter = () => { const t = q.value.trim().toLowerCase(); let n = 0;
-      ul.querySelectorAll('li[role="option"]').forEach(li => { const hit = !t || li.dataset.label.toLowerCase().includes(t) || li.classList.contains('is-lead'); li.hidden = !hit; if (hit && !li.classList.contains('is-lead')) n++; });
-      ul.querySelectorAll('.ev-lb__grp').forEach(g => { let x = g.nextElementSibling, any = false; while (x && !x.classList.contains('ev-lb__grp')) { if (x.getAttribute('role') === 'option' && !x.hidden) any = true; x = x.nextElementSibling; } g.hidden = !any; });
-      empty.hidden = n > 0 || !t; };
+    const filter = () => {
+      const raw = q.value, t = norm(raw); host.classList.toggle('is-q', !!t); quick && (quick.hidden = !!t);
+      ul.querySelectorAll('.ev-lb__grp').forEach(g => g.hidden = !!t);
+      let n = 0, top = null, topExact = false;
+      const syn = SYN[t] ? norm(SYN[t]) : null;
+      meta.forEach(m => {
+        if (m.li.classList.contains('is-lead')) { m.li.hidden = false; m.li.style.order = t ? 900 : ''; return; }
+        if (!t) { m.li.hidden = false; m.li.style.order = ''; if (m.plain) m.li.textContent = m.label; return; }
+        let r = fscore(t, m); if (syn) { const r2 = fscore(syn, m); if (r2.s > r.s) r = { s: r2.s - 1, syn: true }; }
+        m.li.hidden = r.s <= 0; m.li.style.order = r.s > 0 ? String(1000 - Math.round(r.s)) : '';
+        if (r.s > 0) { n++; if (!top || r.s > top.s) { top = { s: r.s, m, r }; } if (r.hit) topExact = true;
+          if (m.plain) { const i = m.n === norm(m.label) && r.hit ? m.label.toLowerCase().indexOf(raw.trim().toLowerCase()) : -1;
+            m.li.innerHTML = (i >= 0 ? esc(m.label.slice(0, i)) + '<mark>' + esc(m.label.slice(i, i + raw.trim().length)) + '</mark>' + esc(m.label.slice(i + raw.trim().length)) : esc(m.label)) + (m.grp ? '<small class="ev-lb__cat">' + esc(m.grp) + '</small>' : ''); } }
+      });
+      empty.hidden = n > 0 || !t;
+      if (t && top && !topExact) { dym.hidden = false; dym._li = top.m.li; dym.innerHTML = '<span>' + (top.r.syn ? 'Best match' : 'Did you mean') + '</span><b>' + esc(top.m.label) + '</b><i aria-hidden="true">↵</i>'; dym.style.order = '-1'; }
+      else { dym.hidden = true; dym._li = null; }
+    };
     const open = v => {
       if (v) { const r = host.getBoundingClientRect(), below = innerHeight - r.bottom; host.classList.toggle('is-up', below < 330 && r.top > below); }
       host.classList.toggle('is-open', v); b.setAttribute('aria-expanded', v);
@@ -170,9 +213,10 @@
     b.addEventListener('click', () => open(!host.classList.contains('is-open')));
     ul.addEventListener('click', e => { const li = e.target.closest('li[role="option"]'); if (!li) return; pick(li); });
     q && q.addEventListener('input', filter);
-    q && q.addEventListener('keydown', e => { if (e.key === 'ArrowDown') { e.preventDefault(); const o = opts(); (o.find(x => !x.classList.contains('is-lead')) || o[0]).focus(); } else if (e.key === 'Enter') { e.preventDefault(); const o = opts().filter(x => !x.classList.contains('is-lead')); o[0] && pick(o[0]); } else if (e.key === 'Escape') { open(false); b.focus(); } });
+    const ranked = () => opts().filter(x => !x.classList.contains('is-lead')).sort((x, y) => (+x.style.order || 0) - (+y.style.order || 0));
+    q && q.addEventListener('keydown', e => { if (e.key === 'ArrowDown') { e.preventDefault(); const o = q.value ? ranked() : opts(); (o[0] || opts()[0]).focus(); } else if (e.key === 'Enter') { e.preventDefault(); const o = ranked(); (dym && dym._li) ? pick(dym._li) : o[0] && pick(o[0]); } else if (e.key === 'Escape') { open(false); b.focus(); } });
     ul.addEventListener('keydown', e => {
-      const list = opts(), i = list.indexOf(d.activeElement);
+      const list = q && q.value ? ranked().concat(opts().filter(x => x.classList.contains('is-lead'))) : opts(), i = list.indexOf(d.activeElement);
       if (e.key === 'ArrowDown') { e.preventDefault(); (list[i + 1] || list[0]).focus(); } else if (e.key === 'ArrowUp') { e.preventDefault(); if (i <= 0 && q) q.focus(); else (list[i - 1] || list.at(-1)).focus(); }
       else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(d.activeElement); } else if (e.key === 'Escape') { open(false); b.focus(); }
     });
@@ -360,7 +404,7 @@
   $$('.ev-book').forEach(f => {
     const br = $('.ev-book__branch', f), tr = $('.ev-book__tx', f); let branch = BR[0] && BR[0].id, tx = '';
     br && listbox(br, BR.map(b => [b.name, b.id, b.label]), v => branch = v, 'Choose a clinic');
-    tr && listbox(tr, [['Not sure — book a consultation', 'Consultation', 'Dr Faria will advise the right plan']].concat((EV.treatments || []).map(t => [t.name, t.name, '', (EV.cats || {})[t.cat] || ''])), (v) => tx = v, 'Choose a treatment', { search: 'Search ' + (EV.treatments || []).length + ' treatments' });
+    tr && listbox(tr, [['Not sure — book a consultation', 'Consultation', 'Dr Faria will advise the right plan']].concat((EV.treatments || []).map(t => [t.name, t.name, '', (EV.cats || {})[t.cat] || '', t.slug.replace(/-/g, ' ')])), (v) => tx = v, 'Choose a treatment', { search: 'Type a treatment or concern', popular: ['HydraFacial', 'Botox', 'HIFU Skin Tightening', 'Laser Hair Removal'] });
     const q = new URLSearchParams(location.search).get('t'), qt = (EV.treatments || []).find(t => t.slug === q);
     if (qt && tr) { tx = qt.name; $('.ev-lb__btn span', tr).textContent = qt.name; const li = $$('li[role="option"]', tr).find(l => l.dataset.val === qt.name); li && li.setAttribute('aria-selected', 'true'); }
     if (br) { $('.ev-lb__btn span', br).textContent = BR[0].name; $('li[role="option"]', br).setAttribute('aria-selected', 'true'); }

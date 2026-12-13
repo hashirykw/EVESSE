@@ -187,6 +187,15 @@ $$('[data-scroll-to]').forEach(a => a.addEventListener('click', e => { const t =
 $$('.v4s-faq').forEach(f => f.addEventListener('click', e => { const b = e.target.closest('.ev-acc > button'); if (!b) return; const me = b.parentNode;
   $$('.ev-acc.is-open', f).forEach(a => { if (a === me) return; a.classList.remove('is-open'); $('button', a).setAttribute('aria-expanded', 'false'); $('.ev-acc__p', a).style.maxHeight = '0px'; }); }));
 
+/* her journey: the path fills and the steps light up as you scroll */
+(function journey() {
+  const ol = $('.v4s-jr__line'); if (!ol) return; const lis = $$('li', ol); let on = false, raf = 0;
+  const tick = () => { raf = 0; const r = ol.getBoundingClientRect(), mid = innerHeight * .62; const p = Math.max(0, Math.min(1, (mid - r.top) / r.height));
+    ol.style.setProperty('--p', p.toFixed(3)); lis.forEach(li => { const b = li.getBoundingClientRect(); li.classList.toggle('is-on', b.top + 28 < mid); }); };
+  const req = () => { if (!raf) raf = requestAnimationFrame(tick); };
+  new IntersectionObserver(es => { on = es[0].isIntersecting; if (on) { req(); addEventListener('scroll', req, { passive: true }); } else removeEventListener('scroll', req); }, { rootMargin: '100px 0px' }).observe(ol);
+})();
+
 /* campus popup: each clinic's photos, details and actions */
 (function campus() {
   const m = $('.v4-cm'), E = window.EV || {}; if (!m) return;

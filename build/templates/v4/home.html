@@ -140,17 +140,23 @@
 
 {# her journey #}
 <section class="v4s v4s-path" aria-labelledby="path-h">
-  <div class="v4s__in v4s-path__in">
-    <header class="v4s__head">
-      <h2 id="path-h" class="v4-h v4s__h"><span class="v4-h__script">her</span><span class="v4-h__big">Journey</span></h2>
-      <p class="v4s__lede">From Dow Medical College to two clinics of her own — {{ C.DOCTOR.years }} years in dermatology, and still teaching the next generation.</p>
-    </header>
-    <ol class="v4s-path__line">
-      {% for place, what in C.DOCTOR.timeline %}<li><i aria-hidden="true">{{ '%02d'|format(loop.index) }}</i><b>{{ place }}</b><span>{{ what }}</span></li>{% endfor %}
-    </ol>
-    <div class="v4s-card v4s-path__now">
-      <div class="v4-zone__top"><span class="v4-zone__live"><i aria-hidden="true"></i>Today</span><span class="v4-meet__since">Karachi · Pakistan</span></div>
-      <ul>{% for r in C.DOCTOR.roles %}<li>{{ r }}</li>{% endfor %}</ul>
+  <div class="v4s__in v4s-jr">
+    <div class="v4s-jr__media" data-rv>
+      <figure class="v4s-jr__ph"><img src="{{ img('lib/green-kurta-moss-wall-dha') }}" alt="Dr Faria Khan at Evessé DHA Phase 6" loading="lazy"></figure>
+      <figure class="v4s-jr__ph2"><img src="{{ img('lib/certificates-wall', True) }}" alt="Dr Faria Khan's certificates at Evessé" loading="lazy"></figure>
+      <div class="v4s-jr__today">
+        <div class="v4-zone__top"><span class="v4-zone__live"><i aria-hidden="true"></i>Today</span><span class="v4-meet__since">Karachi · Pakistan</span></div>
+        <ul>{% for r in C.DOCTOR.roles %}<li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.4l2.8 2.8 6.2-6.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>{{ r }}</li>{% endfor %}</ul>
+      </div>
+    </div>
+    <div class="v4s-jr__txt">
+      <header class="v4s__head">
+        <h2 id="path-h" class="v4-h v4s__h"><span class="v4-h__script">her</span><span class="v4-h__big">Journey</span></h2>
+        <p class="v4s__lede">From Dow Medical College to two clinics of her own — {{ C.DOCTOR.years }} years in dermatology, and still teaching the next generation.</p>
+      </header>
+      <ol class="v4s-jr__line" style="--n:{{ C.DOCTOR.timeline|length }}">
+        {% for place, what in C.DOCTOR.timeline %}<li{% if loop.last %} class="is-now"{% endif %}><i aria-hidden="true">{{ '%02d'|format(loop.index) }}</i><div><b>{{ place }}</b><span>{{ what }}</span></div></li>{% endfor %}
+      </ol>
     </div>
   </div>
 </section>
@@ -159,16 +165,31 @@
 <section class="v4s v4s-celebs" aria-labelledby="cel-h">
   <div class="v4s__in">
     <header class="v4s__head v4s__head--row">
-      <h2 id="cel-h" class="v4-h v4s__h"><span class="v4-h__script">faces who trust</span><span class="v4-h__big">Evessé</span></h2>
-      <a class="v4-mbook v4-mbook--nav v4-mbook--hero v4-mbook--glass" href="{{ base }}celebrities.html"><i class="v4-mbook__cal">{{ i3('star') }}</i><span class="v4-mbook__t"><b>Celebrity portfolio</b></span><i class="v4-mbook__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
+      <div>
+        <h2 id="cel-h" class="v4-h v4s__h"><span class="v4-h__script">faces you might know</span><span class="v4-h__big">Trust Evessé</span></h2>
+        <p class="v4s__lede">Actresses and familiar faces from Pakistani screens choose Dr Faria for their skin — and share the results with their followers.</p>
+      </div>
+      <a class="v4-mbook v4-mbook--nav v4-mbook--hero v4-mbook--glass v4s-celebs__top" href="{{ base }}celebrities.html"><i class="v4-mbook__cal">{{ i3('star') }}</i><span class="v4-mbook__t"><b>Full celebrity portfolio</b></span><i class="v4-mbook__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
     </header>
-    <div class="v4s-celebs__grid">
-      {% for name, role, im, note in C.CELEBS if im %}
-      <figure class="v4s-print"><span class="v4s-print__img"><img src="{{ img(im) }}" alt="{{ name }} at Evessé" loading="lazy"><em class="v4s-print__role">{{ role }}</em><span class="v4s-print__no">0{{ loop.index }}</span></span>
-        <figcaption><b>{{ name }}</b><span>{{ note }}</span></figcaption></figure>
+    <div class="v4s-cel">
+      {% set ns = namespace(k=0) %}
+      {% for name, role, im, note in C.CELEBS if im %}{% set ns.k = ns.k + 1 %}
+      <figure class="v4s-cel__c{% if loop.first %} v4s-cel__c--big{% endif %}">
+        <img src="{{ img(im) }}" alt="{{ name }} at Evessé" loading="lazy">
+        <span class="v4s-cel__role">{{ role }}</span><span class="v4s-cel__no">0{{ ns.k }}</span>
+        <figcaption class="v4s-cel__cap"><small>Trusts Evessé</small><b>{{ name }}</b><span>{{ note }}</span></figcaption>
+      </figure>
       {% endfor %}
-      <figure class="v4s-print"><span class="v4s-print__img"><img src="{{ img('lib/launch-backdrop-red-carpet') }}" alt="Evessé North Nazimabad launch night" loading="lazy"><em class="v4s-print__role">Event</em><span class="v4s-print__no">04</span></span>
-        <figcaption><b>Launch night</b><span>North Nazimabad opening · October 2026</span></figcaption></figure>
+      <figure class="v4s-cel__c">
+        <img src="{{ img('lib/launch-backdrop-red-carpet') }}" alt="Evessé North Nazimabad launch night" loading="lazy">
+        <span class="v4s-cel__role">Event</span><span class="v4s-cel__no">0{{ ns.k + 1 }}</span>
+        <figcaption class="v4s-cel__cap"><small>Opening night</small><b>Launch night</b><span>North Nazimabad · October 2026</span></figcaption>
+      </figure>
+      <a class="v4s-cel__more" href="{{ base }}celebrities.html">
+        <span class="v4s-cel__stack" aria-hidden="true">{% for name, role, im, note in C.CELEBS if im %}<img src="{{ img(im, True) }}" alt="">{% endfor %}</span>
+        <b>See every face</b><span>The full celebrity portfolio — sessions, testimonials and events</span>
+        <i class="v4s-cel__go">{{ i3('star') }}<em>Open portfolio</em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i>
+      </a>
     </div>
   </div>
 </section>
@@ -181,7 +202,7 @@
       <a class="v4-mbook v4-mbook--nav v4-mbook--hero v4-mbook--glass" href="{{ base }}media.html"><i class="v4-mbook__cal">{{ i3('tv') }}</i><span class="v4-mbook__t"><b>All media</b></span><i class="v4-mbook__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
     </header>
     <ul class="v4s-media__list">
-      {% for outlet, kind, line, im in C.MEDIA %}<li class="v4s-card"><small>{{ kind }}</small><b>{{ outlet }}</b><span>{{ line }}</span></li>{% endfor %}
+      {% for outlet, kind, line, im in C.MEDIA %}<li class="v4s-card v4s-mc"><i class="v4s-mc__ic">{{ i3('chat' if 'odcast' in kind or 'nterview' in kind else ('tv' if 'TV' in outlet or 'News' in outlet or 'show' in kind or 'segment' in kind or 'talk' in kind else 'star')) }}</i><div><small>{{ kind }}</small><b>{{ outlet }}</b><span>{{ line }}</span></div><em class="v4s-mc__n">{{ '%02d'|format(loop.index) }}</em></li>{% endfor %}
     </ul>
   </div>
 </section>
@@ -200,14 +221,14 @@
     <div class="v4s-clinics__grid">
       {% for b in C.BRANCHES %}
       <article class="v4s-clinic" id="{{ b.id }}">
-        <figure class="v4s-clinic__img"><img src="{{ img(b.home_img or b.img) }}" alt="Evessé {{ b.name }}" loading="lazy"><figcaption class="v4s-clinic__tag"><i aria-hidden="true"></i>{{ b.label }}</figcaption>
-          <button class="v4s-clinic__view" type="button" data-campus="{{ b.id }}" aria-label="See inside Evessé {{ b.name }}"><i>{{ i3('camera') }}</i><span>View campus</span></button></figure>
-        <div class="v4s-clinic__b">
-          <h3><small>Evessé</small>{{ b.name }}</h3>
-          <p class="v4s-clinic__addr">{{ b.addr }}</p>
-          <p class="v4s-clinic__tel">{% for p in b.phones %}<a href="tel:{{ p|tel }}">{{ p }}</a>{% endfor %}</p>
-          <p class="v4s-clinic__note">{{ b.note }}</p>
-        </div>
+        <figure class="v4s-clinic__img"><img src="{{ img(b.home_img or b.img) }}" alt="Evessé {{ b.name }}" loading="lazy">
+          <span class="v4s-clinic__tag"><i aria-hidden="true"></i>{{ b.label }}</span>
+          <button class="v4s-clinic__view" type="button" data-campus="{{ b.id }}" aria-label="See inside Evessé {{ b.name }}"><i>{{ i3('camera') }}</i><span>View campus</span></button>
+          <figcaption class="v4s-clinic__b">
+            <h3><small>Evessé</small>{{ b.name }}</h3>
+            <p class="v4s-clinic__area">{{ b.area }}</p>
+          </figcaption>
+        </figure>
         <div class="v4s-clinic__act">
           <a class="v4s-key v4s-key--on" href="https://wa.me/{{ b.wa }}?text={{ ('Hello Evessé, I would like to book a consultation at the ' ~ b.name ~ ' clinic.')|urlencode }}" target="_blank" rel="noopener"><i>{{ i3('wa') }}</i><span>WhatsApp</span></a>
           <a class="v4s-key" href="tel:{{ b.tel }}"><i>{{ i3('phone') }}</i><span>Call</span></a>

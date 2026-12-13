@@ -44,7 +44,7 @@ BRANCHES = [
         "map": "https://www.google.com/maps/search/?api=1&query=Evesse+Aesthetic+Clinic+Bukhari+Commercial+Phase+6+DHA+Karachi",
         # approximate area point (Bukhari Commercial) used only to compare distances — replace with the exact pin
         "lat": 24.7957, "lng": 67.0634,
-        "img": "lib/dha-reception-moss-wall-c", "home_img": "lib/glass-block-logo", "img2": "lib/gold-sign-moss-wall",
+        "img": "lib/dha-reception-moss-wall-c", "home_img": "lib/glass-block-logo", "area": "Bukhari Commercial · DHA Phase 6", "img2": "lib/gold-sign-moss-wall",
         "note": "Moss wall, backlit gold script, walnut reception, laser suite and skincare pharmacy.",
         "hours": None,  # TODO confirm
     },
@@ -56,7 +56,7 @@ BRANCHES = [
         "wa": "923335974283",
         "map": "https://www.google.com/maps/search/?api=1&query=Evesse+Aesthetic+Clinic+Block+H+North+Nazimabad+Karachi",
         "lat": 24.9387, "lng": 67.0421,
-        "img": "img/branch-door", "img2": "img/branch-night",
+        "area": "Five Star Roundabout · North Nazimabad", "img": "img/branch-door", "img2": "img/branch-night",
         "note": "Same doctor, same standard — candle-warm gold, stone and walnut, closer to home.",
         "hours": None,  # TODO confirm
     },
