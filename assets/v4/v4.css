@@ -599,3 +599,8 @@ html { scrollbar-color: auto; scrollbar-width: auto; }
 .v4-scroll--m:hover { color: #fff; transform: translateY(2px); }
 @media (prefers-reduced-motion: reduce) { .v4-scroll__line::after, .v4-scroll--m .v4-scroll__dot { animation: none; } }
 @media (max-width: 700px) { .v4-box__txt > .v4-scroll.v4-scroll--m { width: 200px; height: auto; margin-left: -100px; bottom: 6.2rem; } .v4-scroll__line { height: 22px; } .v4-scroll__t { font-size: .5rem; } }
+/* scroll cue pinned near the foot of the frame */
+.v4-box__txt { position: static; }
+.v4-box__txt > .v4-scroll.v4-scroll--m { position: absolute; left: 50%; bottom: 1.4rem; width: 220px; margin: 0 0 0 -110px; }
+@media (max-width: 700px) { .v4-box__txt > .v4-scroll.v4-scroll--m { bottom: 5.5rem; } }
+@media (min-width: 701px) { .v4-box__txt { padding-bottom: clamp(9.5rem, 17vh, 12rem); } }
