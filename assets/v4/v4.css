@@ -267,3 +267,8 @@ h1 em, h2 em, h3 em, .acc-word { font-style: normal; font-weight: 200; color: va
 .v4-dd__card span { position: absolute; inset: auto 0 0; display: grid; gap: .25rem; padding: 3rem 1rem 1rem; background: linear-gradient(transparent, rgba(30, 36, 34, .82)); color: #f3f5f3; }
 .v4-dd__card b { font-weight: 500; font-size: 1.02rem; line-height: 1.25; }
 .v4-dd__card small { font-size: .76rem; opacity: .8; }
+
+/* the navbar is one full-width band in the logo's sage grey on every V4 page, at the top and while scrolling */
+.ev-nav { padding: 10px clamp(10px, 1.1vw, 18px); background: #4b5552; pointer-events: auto; transition: transform .55s var(--ease), padding .4s var(--ease), box-shadow .4s; }
+.ev-nav.is-scrolled { padding-block: 4px; box-shadow: 0 14px 30px -20px rgba(0, 0, 0, .65), 0 1px 0 rgba(255, 255, 255, .06); }
+.ev-nav.is-scrolled .ev-nav__bar { background: transparent; border-color: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
