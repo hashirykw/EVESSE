@@ -643,12 +643,12 @@ html { scrollbar-color: auto; scrollbar-width: auto; }
   padding: 0; background: #7d8a82; color: #f6f4ee; }
 .v4-vis { --mx: 0px; --my: 0px; --lr: 90px; position: relative; height: max(100svh, 600px); overflow: hidden; isolation: isolate; }
 .v4-vis__media { position: absolute; inset: 0; overflow: hidden; container-type: size; touch-action: pan-y; }
-.v4-vis__stage { position: absolute; top: 0; left: calc(-100cqh * .137525); width: max(calc(100cqw + 100cqh * .137525), calc(100cqh * 3.09234)); aspect-ratio: 3148 / 1018; }
-/* fit to height: head to shoulders always on screen. The photo's backdrop is extended 140 px on the left and mirrored out on the right;
+.v4-vis__stage { position: absolute; top: 0; left: calc(-100cqh * .114007); width: max(calc(100cqw + 100cqh * .114007), calc(100cqh * 2.56352)); aspect-ratio: 3148 / 1228; }
+/* fit to height: head to shoulders always on screen, with clear air above her head. The photo's backdrop is extended 210 px above, 140 px on the left and mirrored out on the right;
    laptops (3:2 and wider) show the left strip, which moves her to the right; tablets and phones hide it */
 @media (min-width: 901px) and (min-aspect-ratio: 3 / 2) { .v4-vis__stage { left: 0; } }
 .v4-vis__img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.v4-vis__skin { position: absolute; left: 4.4473%; top: 0; bottom: 0; width: 48.7929%; clip-path: var(--skin); pointer-events: none; } /* the original 1536 px of the photo */
+.v4-vis__skin { position: absolute; left: 4.4473%; top: 17.101%; height: 82.899%; width: 48.7929%; clip-path: var(--skin); pointer-events: none; } /* the original 1536 px of the photo */
 .v4-vis__scan { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: .72; mix-blend-mode: luminosity;
   filter: grayscale(.6) contrast(1.25) brightness(.96) sepia(.3) hue-rotate(115deg) saturate(1.4);
   -webkit-mask-image: radial-gradient(circle var(--lr) at var(--mx) var(--my), #000 0 62%, transparent 100%); mask-image: radial-gradient(circle var(--lr) at var(--mx) var(--my), #000 0 62%, transparent 100%); }
@@ -731,8 +731,8 @@ html { scrollbar-color: auto; scrollbar-width: auto; }
 /* phones and small tablets: the face in a tall frame on top (full face, backdrop cropped away), the study card beneath */
 @media (max-width: 900px) {
   .v4-vis { height: auto; overflow: visible; }
-  .v4-vis__media { position: relative; inset: auto; aspect-ratio: 760 / 1018; max-height: 82svh; width: 100%; }
-  .v4-vis__stage { width: calc(100cqh * 3.09234); }
+  .v4-vis__media { position: relative; inset: auto; aspect-ratio: 760 / 1228; max-height: 82svh; width: 100%; }
+  .v4-vis__stage { width: calc(100cqh * 2.56352); }
   .v4-vis__wire { display: none; }
   .v4-zone__xy { display: none; }
   .v4-vis__bar { top: calc(var(--nav-h) + .9rem); font-size: .52rem; } .v4-vis__bar span i:not(:first-child) { display: none; }

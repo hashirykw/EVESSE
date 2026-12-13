@@ -53,7 +53,7 @@ $$('[data-scroll-to]').forEach(a => a.addEventListener('click', e => { const t =
    joined by a live wire. Everything is computed in the photo's own pixels (1536 × 1018), so it stays exact at any screen size. */
 (function lens() {
   const v = $('.v4-vis'), stage = $('.v4-vis__stage'), data = $('#v4-zones'); if (!v || !stage || !data) return;
-  const IW = 1536, IH = 1018, PAD = 140 /* backdrop added left of the photo */, SKIN = [[470,97],[456,93],[441,104],[441,116],[435,119],[435,129],[430,130],[430,148],[424,153],[409,201],[404,233],[386,250],[385,268],[360,308],[367,355],[375,356],[376,391],[361,423],[338,424],[337,417],[330,415],[330,408],[323,405],[282,403],[277,397],[242,397],[232,392],[209,407],[206,418],[216,435],[247,468],[276,487],[280,513],[288,517],[299,555],[294,601],[288,602],[280,627],[273,629],[261,649],[250,715],[229,743],[143,821],[100,878],[99,888],[94,889],[92,900],[86,904],[68,942],[58,973],[58,1007],[53,1008],[53,1017],[725,1017],[693,940],[671,904],[651,884],[619,865],[581,850],[487,833],[476,825],[469,806],[471,712],[481,674],[509,606],[526,586],[542,577],[634,561],[650,551],[659,536],[660,524],[647,496],[647,472],[653,453],[647,444],[646,412],[636,399],[636,374],[654,358],[661,343],[650,325],[625,310],[593,282],[585,267],[584,247],[575,244],[575,213],[539,152],[503,117]];
+  const IW = 1536, IH = 1018, PAD = 140, TOP = 210 /* backdrop added left of and above the photo */, SKIN = [[470,97],[456,93],[441,104],[441,116],[435,119],[435,129],[430,130],[430,148],[424,153],[409,201],[404,233],[386,250],[385,268],[360,308],[367,355],[375,356],[376,391],[361,423],[338,424],[337,417],[330,415],[330,408],[323,405],[282,403],[277,397],[242,397],[232,392],[209,407],[206,418],[216,435],[247,468],[276,487],[280,513],[288,517],[299,555],[294,601],[288,602],[280,627],[273,629],[261,649],[250,715],[229,743],[143,821],[100,878],[99,888],[94,889],[92,900],[86,904],[68,942],[58,973],[58,1007],[53,1008],[53,1017],[725,1017],[693,940],[671,904],[651,884],[619,865],[581,850],[487,833],[476,825],[469,806],[471,712],[481,674],[509,606],[526,586],[542,577],[634,561],[650,551],[659,536],[660,524],[647,496],[647,472],[653,453],[647,444],[646,412],[636,399],[636,374],[654,358],[661,343],[650,325],[625,310],[593,282],[585,267],[584,247],[575,244],[575,213],[539,152],[503,117]];
   const { base, zones: Z } = JSON.parse(data.textContent);
   const card = $('.v4-zone', v), media = $('.v4-vis__media', v), wire = $('.v4-vis__wire', v);
   const wPath = wire && $('path', wire), wDot = wire && $('.dot', wire), wRing = wire && $('.ring', wire);
@@ -69,7 +69,7 @@ $$('[data-scroll-to]').forEach(a => a.addEventListener('click', e => { const t =
     return [px + dx / l * s, py + dy / l * s]; };
 
   let S = { k: 1, l: 0, t: 0 }; /* photo-pixel scale and stage offset, relative to the panel */
-  const measure = () => { const r = stage.getBoundingClientRect(), p = v.getBoundingClientRect(); S = { k: r.height / IH, l: r.left - p.left, t: r.top - p.top }; v.style.setProperty('--lr', Math.round(S.k * IW * .062) + 'px'); };
+  const measure = () => { const r = stage.getBoundingClientRect(), p = v.getBoundingClientRect(); S = { k: r.height / (IH + TOP), l: r.left - p.left, t: r.top - p.top }; v.style.setProperty('--lr', Math.round(S.k * IW * .062) + 'px'); };
   new ResizeObserver(measure).observe(media); measure();
 
   let zi = 0, cur = 0, mode = 'tour', until = 0, tTour = performance.now();
@@ -96,14 +96,14 @@ $$('[data-scroll-to]').forEach(a => a.addEventListener('click', e => { const t =
     show(zoneAt(x, y));
     if (wire && wire.getBoundingClientRect().width && getComputedStyle(wire).display !== 'none') {
       const p = v.getBoundingClientRect(), c = card.getBoundingClientRect();
-      const ax = S.l + PAD * S.k + sx, ay = S.t + sy, bx = c.left - p.left, by = Math.max(c.top - p.top + 28, Math.min(c.bottom - p.top - 28, ay)), kx = bx - 48;
+      const ax = S.l + PAD * S.k + sx, ay = S.t + TOP * S.k + sy, bx = c.left - p.left, by = Math.max(c.top - p.top + 28, Math.min(c.bottom - p.top - 28, ay)), kx = bx - 48;
       wPath.setAttribute('d', 'M' + ax.toFixed(1) + ' ' + ay.toFixed(1) + 'L' + kx.toFixed(1) + ' ' + ay.toFixed(1) + 'L' + bx.toFixed(1) + ' ' + by.toFixed(1));
       [wDot, wRing].forEach(cc => { cc.setAttribute('cx', ax.toFixed(1)); cc.setAttribute('cy', ay.toFixed(1)); });
     }
   };
   new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !on) { on = true; measure(); raf = requestAnimationFrame(tick); } else if (!e.isIntersecting && on) { on = false; cancelAnimationFrame(raf); } })).observe(v);
 
-  const toImg = e => { const r = stage.getBoundingClientRect(), k = r.height / IH; return [(e.clientX - r.left) / k - PAD, (e.clientY - r.top) / k]; };
+  const toImg = e => { const r = stage.getBoundingClientRect(), k = r.height / (IH + TOP); return [(e.clientX - r.left) / k - PAD, (e.clientY - r.top) / k - TOP]; };
   media.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; mode = 'hover'; [tx, ty] = clamp(...toImg(e)); });
   media.addEventListener('pointerleave', e => { if (e.pointerType !== 'mouse') return; mode = 'tour'; zi = zoneAt(x, y); tTour = performance.now(); });
   media.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') return; [tx, ty] = clamp(...toImg(e)); mode = 'pin'; until = performance.now() + 6000; });
