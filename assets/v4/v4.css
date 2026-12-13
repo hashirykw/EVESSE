@@ -217,7 +217,7 @@ h1 em, h2 em, h3 em, .acc-word { font-style: normal; font-weight: 200; color: va
 @media (max-width: 1080px) { .ev-nav__bar { grid-template-columns: auto 1fr auto; } .v4-logo { order: 0; width: 58px; height: 58px; } .ev-nav__act { gap: .35rem; } .ev-nav__act .v4-book, .ev-nav__act .ev-snd3 { display: none; } .b3d { width: 34px; height: 38px; } .b3d svg { width: 28px; height: 28px; } }
 
 /* hero: the clinic footage full screen, the words over it bottom-left */
-.v4-hero { position: relative; padding: calc(var(--nav-h) + 20px) clamp(5px, .55vw, 9px) 7px; background: #4b5552 url("/assets/gen/v4-sage-paper.webp") center top / max(1600px, 100vw) auto fixed; }
+.v4-hero { position: relative; padding: calc(var(--nav-h) + 20px) clamp(5px, .55vw, 9px) 7px; background: #4b5552 url("/assets/gen/v4-sage-paper.webp") center top / max(1600px, 100vw) auto; }
 .v4-box { position: relative; min-height: calc(100svh - var(--nav-h) - 27px); border-radius: 26px; display: grid; align-items: end; overflow: hidden; isolation: isolate; background: #2f3634; box-shadow: 0 60px 120px -40px rgba(0,0,0,.8), 0 0 0 1px rgba(201, 211, 205, .2); }
 .v4-box__vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
 .v4-box::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(90deg, rgba(47, 54, 52, .62) 0%, rgba(47, 54, 52, .38) 36%, rgba(47, 54, 52, .04) 66%), linear-gradient(0deg, rgba(47, 54, 52, .5) 0%, rgba(47, 54, 52, 0) 42%), rgba(228, 233, 230, .2); }
@@ -270,7 +270,7 @@ h1 em, h2 em, h3 em, .acc-word { font-style: normal; font-weight: 200; color: va
 .v4-dd__card small { font-size: .76rem; opacity: .8; }
 
 /* the navbar is one full-width band in the logo's sage grey — V3's petal paper re-toned to sage, fixed to the viewport so band and hero edge read as one sheet — on every V4 page, at the top and while scrolling */
-.ev-nav { padding: 10px clamp(10px, 1.1vw, 18px); background: #4b5552 url("/assets/gen/v4-sage-paper.webp") center top / max(1600px, 100vw) auto fixed; pointer-events: auto; transition: transform .55s var(--ease), padding .4s var(--ease), box-shadow .4s; }
+.ev-nav { padding: 10px clamp(10px, 1.1vw, 18px); background: #4b5552 url("/assets/gen/v4-sage-paper.webp") center top / max(1600px, 100vw) auto; pointer-events: auto; transition: transform .55s var(--ease), padding .4s var(--ease), box-shadow .4s; }
 .ev-nav.is-scrolled { padding-block: 4px; box-shadow: 0 14px 30px -20px rgba(0, 0, 0, .65), 0 1px 0 rgba(255, 255, 255, .06); }
 .ev-nav.is-scrolled .ev-nav__bar { background: transparent; border-color: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
 
@@ -507,7 +507,7 @@ html { scrollbar-color: auto; scrollbar-width: auto; }
 /* second section: Dr Faria — portrait, one line, three numbers, one button. Same sage paper as the hero, then it settles into the page */
 .v4-meet { --hd: "Bodoni Moda", "Playfair Display", Georgia, serif; --hs: "Raleway", "Jost", system-ui, sans-serif; --hx: "Saint Delafield", "Allura", cursive;
   padding: clamp(3.5rem, 8vw, 7rem) var(--gut) clamp(4rem, 9vw, 8rem); color: #f6f4ee;
-  background: linear-gradient(180deg, rgba(20, 10, 7, 0) 70%, var(--scene) 100%), #4b5552 url("/assets/gen/v4-sage-paper.webp") center top / max(1600px, 100vw) auto fixed; }
+  background: linear-gradient(180deg, rgba(20, 10, 7, 0) 70%, var(--scene) 100%), #4b5552 url("/assets/gen/v4-sage-paper.webp") center top / max(1600px, 100vw) auto; }
 .v4-meet__in { max-width: 1120px; margin-inline: auto; display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(2rem, 6vw, 5.5rem); align-items: center; }
 .v4-meet__img { margin: 0; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 4px;
   -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 18px, #000 calc(100% - 18px), transparent 100%), linear-gradient(180deg, transparent 0, #000 18px, #000 calc(100% - 60px), transparent 100%); -webkit-mask-composite: source-in;
@@ -635,7 +635,7 @@ html { scrollbar-color: auto; scrollbar-width: auto; }
 }
 
 /* sage runs unbroken from hero through Dr Faria into the consultation panel, then settles into the page */
-.v4-meet { background: #4b5552 url("/assets/gen/v4-sage-paper.webp") center top / max(1600px, 100vw) auto fixed; }
+.v4-meet { background: #4b5552 url("/assets/gen/v4-sage-paper.webp") center top / max(1600px, 100vw) auto; }
 .v4-meet::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: clamp(160px, 26vh, 300px); z-index: 0; pointer-events: none; background: linear-gradient(180deg, rgba(104, 118, 108, 0), rgba(104, 118, 108, .55) 55%, #68766c); }
 
 /* ── "every plan begins with a consultation" — a full-screen skin study.
@@ -833,3 +833,153 @@ html { scrollbar-color: auto; scrollbar-width: auto; }
   .v4-vis__h .v4-h__script, .v4-vis__h .v4-h__big { text-shadow: 0 1px 2px rgba(30, 36, 34, .4), 0 4px 24px rgba(30, 36, 34, .45); }
 }
 @media (max-width: 900px) { .v4-vis__bar span { display: none; } } /* phones: only "Evessé · Skin study", over her hair — nothing on her face */
+
+/* ── smooth scrolling on phones: no fixed backgrounds (above), and no live blur behind panels while scrolling — the glass keeps its tint ── */
+@media (max-width: 900px), (hover: none) {
+  .v4-vision *, .v4-meet *, .v4s, .v4s * { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  .v4-zone, .v4-meet__glance { background: rgba(38, 45, 43, .62); }
+}
+
+/* ═══ home page, sections after the skin study — one sage-paper surface, glass cards, Bodoni names, Jost labels, script accents ═══ */
+.v4s { --hd: "Bodoni Moda", "Playfair Display", Georgia, serif; --hx: "Saint Delafield", "Allura", cursive; position: relative; color: #f1f4f2;
+  background: #4b5552 url("/assets/gen/v4-sage-paper.webp") center top / max(1600px, 100vw) auto; padding: clamp(3.5rem, 8vw, 7rem) var(--gut); }
+.v4s + .v4s { padding-top: clamp(1rem, 3vw, 2.5rem); }
+.v4s__in { max-width: 1240px; margin-inline: auto; display: grid; gap: clamp(1.6rem, 3.4vw, 2.6rem); }
+.v4s__head { display: grid; gap: 1rem; max-width: 46rem; }
+.v4s__head--row { max-width: none; grid-template-columns: 1fr auto; align-items: end; }
+.v4s__h { justify-items: start; line-height: .86; }
+.v4s__h .v4-h__script { font-family: var(--hx); font-weight: 400; font-size: clamp(2rem, 3.4vw, 3.2rem); line-height: .9; margin: 0 0 -.12em .1em; color: #eef2ef; letter-spacing: 0; }
+.v4s__h .v4-h__big { font-family: var(--hd); font-variation-settings: "opsz" 18; font-weight: 600; text-transform: uppercase; white-space: normal; font-size: clamp(2.4rem, 5vw, 4.6rem); letter-spacing: -.02em; color: #f6f4ee; text-shadow: 0 2px 26px rgba(30, 36, 34, .3); }
+.v4s__lede { margin: 0; font: 500 clamp(1rem, 1.2vw, 1.12rem)/1.6 var(--f-sans); color: rgba(246, 244, 238, .86); max-width: 40rem; }
+.v4s__cta { margin-top: .4rem; }
+.v4s-card { border-radius: 16px; color: #f1f4f2; background: rgba(38, 45, 43, .5); border: 1px solid rgba(241, 244, 242, .2);
+  box-shadow: 0 24px 50px -30px rgba(14, 18, 17, .8), inset 0 1px 0 rgba(255, 255, 255, .08); -webkit-backdrop-filter: blur(12px) saturate(1.1); backdrop-filter: blur(12px) saturate(1.1); }
+.v4s em { font-family: var(--hd); font-style: normal; }
+
+/* treatments */
+.v4s-tx__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.8rem, 1.4vw, 1.2rem); }
+.v4s-tx__card { position: relative; display: grid; grid-template-rows: auto 1fr; overflow: hidden; transition: transform .45s cubic-bezier(.16, 1, .3, 1), border-color .3s; }
+.v4s-tx__card:hover { transform: translateY(-4px); border-color: rgba(241, 244, 242, .38); }
+.v4s-tx__img { display: block; aspect-ratio: 4 / 3; overflow: hidden; }
+.v4s-tx__img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .8s cubic-bezier(.16, 1, .3, 1); }
+.v4s-tx__card:hover .v4s-tx__img img { transform: scale(1.05); }
+.v4s-tx__b { display: grid; gap: .4rem; align-content: start; padding: 1rem 1.1rem 1.2rem; }
+.v4s-tx__b small { font: 700 .58rem/1 var(--f-sans); letter-spacing: .18em; text-transform: uppercase; color: #bfe6d6; }
+.v4s-tx__b b { font: 600 clamp(1.15rem, 1.5vw, 1.4rem)/1.1 var(--hd); font-variation-settings: "opsz" 18; text-transform: uppercase; letter-spacing: -.005em; color: #fff; }
+.v4s-tx__b span { font: 500 .9rem/1.5 var(--f-sans); color: rgba(241, 244, 242, .78); }
+.v4s-tx__go { position: absolute; right: .8rem; top: .8rem; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; color: #2f3634; background: rgba(248, 250, 248, .92); }
+.v4s-tx__go svg { width: 15px; height: 15px; }
+.v4s-cats { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
+.v4s-cats a { display: inline-flex; align-items: center; gap: .5rem; height: 40px; padding: 0 1rem 0 .4rem; border-radius: 999px; font: 700 .62rem/1 var(--f-sans); letter-spacing: .16em; text-transform: uppercase; color: #f1f4f2;
+  border: 1px solid rgba(241, 244, 242, .26); background: rgba(241, 244, 242, .06); transition: background .3s, color .3s; }
+.v4s-cats a i { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; background: rgba(241, 244, 242, .12); }
+.v4s-cats a i svg { width: 19px; height: 19px; }
+.v4s-cats a:hover { background: #f1f4f2; color: #2f3634; }
+
+/* journey */
+.v4s-path__in { grid-template-columns: minmax(0, 1fr); }
+.v4s-path__line { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; margin: 0; padding: 0; list-style: none; border-top: 1px solid rgba(241, 244, 242, .24); }
+.v4s-path__line li { position: relative; display: grid; gap: .5rem; align-content: start; padding: 1.6rem 1.2rem 0 0; }
+.v4s-path__line li::before { content: ""; position: absolute; left: 0; top: -6px; width: 11px; height: 11px; border-radius: 50%; background: #bfe6d6; box-shadow: 0 0 0 5px rgba(191, 230, 214, .16); }
+.v4s-path__line i { font: 700 .6rem/1 var(--f-sans); font-style: normal; letter-spacing: .18em; color: #bfe6d6; }
+.v4s-path__line b { font: 600 clamp(1.15rem, 1.6vw, 1.45rem)/1.1 var(--hd); font-variation-settings: "opsz" 18; text-transform: uppercase; color: #fff; }
+.v4s-path__line span { font: 500 .9rem/1.5 var(--f-sans); color: rgba(241, 244, 242, .8); }
+.v4s-path__now { display: grid; gap: .9rem; padding: 1rem 1.2rem 1.2rem; max-width: 46rem; }
+.v4s-path__now ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem 1.4rem; }
+.v4s-path__now li { font: 700 .66rem/1.45 var(--f-sans); letter-spacing: .14em; text-transform: uppercase; color: #f6f4ee; padding-left: 1rem; position: relative; }
+.v4s-path__now li::before { content: ""; position: absolute; left: 0; top: .5em; width: 5px; height: 5px; border-radius: 50%; background: #bfe6d6; }
+
+/* celebrities — framed prints like Dr Faria's portrait */
+.v4s-celebs__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 1.6rem); }
+.v4s-print { margin: 0; display: grid; gap: .9rem; }
+.v4s-print__img { display: block; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 16px; box-shadow: 0 40px 70px -42px rgba(10, 14, 13, .85), 0 0 0 1px rgba(241, 244, 242, .24); }
+.v4s-print__img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .9s cubic-bezier(.16, 1, .3, 1); }
+.v4s-print:hover .v4s-print__img img { transform: scale(1.04); }
+.v4s-print figcaption { display: grid; gap: .3rem; padding-top: .8rem; border-top: 1px solid rgba(241, 244, 242, .22); }
+.v4s-print b { font: 600 1.15rem/1.1 var(--hd); font-variation-settings: "opsz" 18; text-transform: uppercase; color: #fff; }
+.v4s-print span { font: 700 .58rem/1.45 var(--f-sans); letter-spacing: .16em; text-transform: uppercase; color: #bfe6d6; }
+
+/* media */
+.v4s-media__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; margin: 0; padding: 0; list-style: none; }
+.v4s-media__list li { display: grid; grid-template-columns: 10rem 1fr; grid-template-rows: auto auto; column-gap: 1.2rem; row-gap: .25rem; padding: 1rem 1.2rem; align-items: baseline; }
+.v4s-media__list small { grid-column: 1; grid-row: 2; font: 700 .56rem/1.3 var(--f-sans); letter-spacing: .16em; text-transform: uppercase; color: #bfe6d6; }
+.v4s-media__list b { grid-column: 1; grid-row: 1; font: 600 1.1rem/1.15 var(--hd); font-variation-settings: "opsz" 18; text-transform: uppercase; color: #fff; }
+.v4s-media__list span { grid-column: 2; grid-row: 1 / span 2; align-self: center; font: 500 .92rem/1.5 var(--f-sans); color: rgba(241, 244, 242, .84); }
+
+/* gallery: the shared fan, set on the sage paper */
+.v4s-gal { padding: clamp(1rem, 3vw, 2.5rem) 0 0; }
+.v4s-gal .ev-fansec { background: none; }
+.v4s-gal .h-lg { font-family: var(--hd); font-variation-settings: "opsz" 18; font-weight: 600; text-transform: uppercase; color: #f6f4ee; }
+.v4s-gal .h-lg em { font-style: normal; color: #bfe6d6; }
+.v4s-gal .eyebrow { font-weight: 700; color: #bfe6d6; }
+
+/* clinics */
+.v4s-clinics__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 2.4vw, 2rem); }
+.v4s-clinic { position: relative; display: grid; }
+.v4s-clinic__img { display: block; aspect-ratio: 16 / 11; overflow: hidden; border-radius: 18px; box-shadow: 0 40px 70px -42px rgba(10, 14, 13, .85), 0 0 0 1px rgba(241, 244, 242, .24); }
+.v4s-clinic__img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.v4s-clinic__b { position: relative; margin: -4.5rem 1.2rem 0; display: grid; gap: .7rem; padding: 1rem 1.2rem 1.2rem; }
+.v4s-clinic__b .v4-meet__since a { color: inherit; }
+.v4s-clinic__b h3 { margin: 0; font: 600 clamp(1.3rem, 1.9vw, 1.7rem)/1.05 var(--hd); font-variation-settings: "opsz" 18; text-transform: uppercase; color: #fff; }
+.v4s-clinic__b p { margin: 0; font: 500 .92rem/1.5 var(--f-sans); color: rgba(241, 244, 242, .86); }
+.v4s-clinic__note { color: rgba(241, 244, 242, .66) !important; font-size: .86rem !important; }
+.v4s-clinic__act { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .2rem; }
+.v4s-pill { display: inline-flex; align-items: center; gap: .45rem; height: 36px; padding: 0 .95rem; border-radius: 999px; font: 700 .6rem/1 var(--f-sans); letter-spacing: .14em; text-transform: uppercase; color: #f1f4f2;
+  border: 1px solid rgba(241, 244, 242, .28); background: rgba(241, 244, 242, .06); transition: background .3s, color .3s; }
+.v4s-pill svg { width: 15px; height: 15px; }
+.v4s-pill:hover, .v4s-pill--on { background: #f1f4f2; color: #2f3634; border-color: #f1f4f2; }
+
+/* FAQ + contact form */
+.v4s-contact__in { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: clamp(2rem, 5vw, 4.5rem); }
+.v4s-faq { display: grid; gap: .6rem; }
+.v4s-faq .v4s__h { margin-bottom: .8rem; }
+.v4s-acc { border-bottom: 1px solid rgba(241, 244, 242, .2); }
+.v4s-acc > button { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 0; text-align: left; color: #f6f4ee; background: none; border: 0; cursor: pointer;
+  font: 700 .74rem/1.4 var(--f-sans); letter-spacing: .14em; text-transform: uppercase; }
+.v4s-acc > button i { position: relative; width: 26px; height: 26px; flex: none; border-radius: 50%; border: 1px solid rgba(241, 244, 242, .3); }
+.v4s-acc > button i::before, .v4s-acc > button i::after { content: ""; position: absolute; left: 50%; top: 50%; width: 10px; height: 1.5px; background: currentColor; transform: translate(-50%, -50%); transition: transform .35s; }
+.v4s-acc > button i::after { transform: translate(-50%, -50%) rotate(90deg); }
+.v4s-acc.is-open > button i::after { transform: translate(-50%, -50%) rotate(0); }
+.v4s-acc .ev-acc__p { max-height: 0; overflow: hidden; transition: max-height .45s cubic-bezier(.16, 1, .3, 1); }
+.v4s-acc .ev-acc__p p { margin: 0 0 1.1rem; font: 500 .95rem/1.6 var(--f-sans); color: rgba(241, 244, 242, .84); }
+.v4s-form { display: grid; gap: 1rem; padding: 1.1rem 1.3rem 1.4rem; }
+.v4s-form__h { margin: .2rem 0 0; font: 600 clamp(1.5rem, 2.3vw, 2.1rem)/1.05 var(--hd); font-variation-settings: "opsz" 18; text-transform: uppercase; color: #fff; }
+.v4s-form__p, .v4s-form__fine { margin: 0; font: 500 .92rem/1.5 var(--f-sans); color: rgba(241, 244, 242, .8); }
+.v4s-form__fine { font-size: .78rem; color: rgba(241, 244, 242, .6); }
+.v4s-form .ev-book__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
+.v4s-form .ev-field { display: grid; gap: .4rem; }
+.v4s-form .ev-field.full { grid-column: 1 / -1; }
+.v4s-form label { font: 700 .58rem/1 var(--f-sans); letter-spacing: .18em; text-transform: uppercase; color: #bfe6d6; }
+.v4s-form input, .v4s-form textarea, .v4s-form .ev-lb__btn { width: 100%; min-height: 46px; padding: .7rem .9rem; border-radius: 12px; font: 500 .95rem/1.3 var(--f-sans); color: #f6f4ee;
+  background: rgba(241, 244, 242, .07); border: 1px solid rgba(241, 244, 242, .24); }
+.v4s-form textarea { resize: vertical; min-height: 92px; }
+.v4s-form input::placeholder { color: rgba(241, 244, 242, .45); }
+.v4s-form input:focus, .v4s-form textarea:focus { outline: none; border-color: #bfe6d6; box-shadow: 0 0 0 3px rgba(191, 230, 214, .18); }
+.v4s-form.is-invalid input:invalid { border-color: #f0b4a8; }
+.v4s-form__send { width: 100%; justify-content: flex-start; }
+.v4s-form .ev-book__ok { margin: 0; font: 600 .9rem/1.5 var(--f-sans); color: #bfe6d6; }
+
+/* the footer on the home page joins the sage */
+.pg-home .v4-foot { background: #3f4846 url("/assets/gen/v4-sage-paper.webp") center top / max(1600px, 100vw) auto; }
+
+@media (max-width: 1080px) {
+  .v4s-tx__grid, .v4s-celebs__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .v4s-path__line { grid-template-columns: 1fr; border-top: 0; border-left: 1px solid rgba(241, 244, 242, .24); margin-left: 6px; }
+  .v4s-path__line li { padding: 0 0 1.6rem 1.4rem; } .v4s-path__line li::before { left: -6px; top: .1rem; }
+}
+@media (max-width: 860px) {
+  .v4s__head--row { grid-template-columns: 1fr; align-items: start; }
+  .v4s-media__list, .v4s-clinics__grid, .v4s-contact__in { grid-template-columns: minmax(0, 1fr); }
+  .v4s-media__list li { grid-template-columns: 1fr; } .v4s-media__list span { grid-column: 1; grid-row: auto; }
+  .v4s-path__now ul { grid-template-columns: 1fr; }
+  .v4s-form .ev-book__grid { grid-template-columns: minmax(0, 1fr); }
+  .v4s-clinic__b { margin: -3rem .7rem 0; }
+}
+@media (max-width: 520px) {
+  .v4s-tx__grid { grid-template-columns: minmax(0, 1fr); }
+  .v4s-tx__card { grid-template-columns: 38% 1fr; grid-template-rows: auto; }
+  .v4s-tx__img { aspect-ratio: auto; height: 100%; } .v4s-tx__go { display: none; }
+  .v4s-celebs__grid { gap: .8rem; }
+  .v4s .v4-vis__cta > * { flex: 1 1 100%; }
+}
+.pg-home .v4-foot { margin-top: 0; }

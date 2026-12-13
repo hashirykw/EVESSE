@@ -100,53 +100,139 @@
   <script type="application/json" id="v4-zones">{"base": {{ base|tojson }}, "zones": {{ zs|tojson }}}</script>
 </section>
 
-{# treatments as objects on the walnut plinth #}
-<section class="sec v4-objects">
-  <div class="wrap stack-lg">
-    <div class="ev-fan__bar"><div class="stack-sm" data-rv><span class="eyebrow">Treatments</span><h2 class="h-lg">One object, one <em>outcome.</em></h2></div><a class="ev-link" href="{{ base }}treatments.html">All {{ TX|length }} treatments</a></div>
-    <div class="v4-objgrid">
-      {% for s, im, label in [('hifu','gen/s4-hifu','Lifting'),('q-switch-laser','gen/s4-laser','Laser'),('profhilo','gen/s1-serum-scene','Skin quality')] %}{% set t = BY[s] %}
-      <a class="v4-obj" href="{{ base }}treatments/{{ s }}.html" data-rv="{{ loop.index0 * 100 }}">
-        <span class="v4-obj__img"><img src="{{ img(im, True) }}" alt="" loading="lazy"></span>
-        <span class="v4-obj__b"><small>{{ label }}</small><b>{{ t.name }}</b><span>{{ t.card }}</span></span>
+{# ═══ the rest of the home page, in the same sage-and-glass language as Dr Faria and the skin study ═══ #}
+
+{# signature treatments #}
+<section class="v4s v4s-tx" aria-labelledby="tx-h">
+  <div class="v4s__in">
+    <header class="v4s__head">
+      <h2 id="tx-h" class="v4-h v4s__h"><span class="v4-h__script">signature</span><span class="v4-h__big">Treatments</span></h2>
+      <p class="v4s__lede">Every treatment at Evessé is chosen by a dermatologist for your skin — planned for brown skin from the start, never one-size-fits-all.</p>
+    </header>
+    <div class="v4s-tx__grid">
+      {% for s in C.SIGNATURE %}{% set t = BY[s] %}
+      <a class="v4s-card v4s-tx__card" href="{{ base }}treatments/{{ s }}.html">
+        <span class="v4s-tx__img"><img src="{{ img(t.img, True) }}" alt="" loading="lazy"></span>
+        <span class="v4s-tx__b"><small>{% for k, n, d in C.CATEGORIES if k == t.cat %}{{ n }}{% endfor %}</small><b>{{ t.name }}</b><span>{{ t.card }}</span></span>
+        <i class="v4s-tx__go" aria-hidden="true">{{ i('arrow') }}</i>
       </a>
       {% endfor %}
     </div>
-    <ul class="v4-catlist">
-      {% for k, n, dsc in C.CATEGORIES %}<li><a href="{{ base }}treatments.html#{{ k }}"><span>{{ '%02d'|format(loop.index) }}</span><b>{{ n }}</b><small>{{ dsc }}</small><i>{{ i('arrow') }}</i></a></li>{% endfor %}
+    <ul class="v4s-cats" aria-label="Browse by category">
+      {% for k, n, d in C.CATEGORIES %}<li><a href="{{ base }}treatments.html#{{ k }}"><i aria-hidden="true">{{ i3('c-' ~ k) }}</i>{{ n }}</a></li>{% endfor %}
+    </ul>
+    <div class="v4-vis__cta v4s__cta">
+      <a class="v4-mbook v4-mbook--nav v4-mbook--hero" href="{{ base }}book.html" data-cue="plip"><i class="v4-mbook__cal">{{ i3('calendar') }}</i><span class="v4-mbook__t"><b>Book a consultation</b></span><i class="v4-mbook__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
+      <a class="v4-mbook v4-mbook--nav v4-mbook--hero v4-mbook--glass" href="{{ base }}treatments.html"><i class="v4-mbook__cal">{{ i3('c-skin') }}</i><span class="v4-mbook__t"><b>All <em>{{ TX|length }}</em> treatments</b></span><i class="v4-mbook__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
+    </div>
+  </div>
+</section>
+
+{# her journey #}
+<section class="v4s v4s-path" aria-labelledby="path-h">
+  <div class="v4s__in v4s-path__in">
+    <header class="v4s__head">
+      <h2 id="path-h" class="v4-h v4s__h"><span class="v4-h__script">her</span><span class="v4-h__big">Journey</span></h2>
+      <p class="v4s__lede">From Dow Medical College to two clinics of her own — {{ C.DOCTOR.years }} years in dermatology, and still teaching the next generation.</p>
+    </header>
+    <ol class="v4s-path__line">
+      {% for place, what in C.DOCTOR.timeline %}<li><i aria-hidden="true">{{ '%02d'|format(loop.index) }}</i><b>{{ place }}</b><span>{{ what }}</span></li>{% endfor %}
+    </ol>
+    <div class="v4s-card v4s-path__now">
+      <div class="v4-zone__top"><span class="v4-zone__live"><i aria-hidden="true"></i>Today</span><span class="v4-meet__since">Karachi · Pakistan</span></div>
+      <ul>{% for r in C.DOCTOR.roles %}<li>{{ r }}</li>{% endfor %}</ul>
+    </div>
+  </div>
+</section>
+
+{# celebrities #}
+<section class="v4s v4s-celebs" aria-labelledby="cel-h">
+  <div class="v4s__in">
+    <header class="v4s__head v4s__head--row">
+      <h2 id="cel-h" class="v4-h v4s__h"><span class="v4-h__script">faces who trust</span><span class="v4-h__big">Evessé</span></h2>
+      <a class="v4-mbook v4-mbook--nav v4-mbook--hero v4-mbook--glass" href="{{ base }}celebrities.html"><i class="v4-mbook__cal">{{ i3('star') }}</i><span class="v4-mbook__t"><b>Celebrity portfolio</b></span><i class="v4-mbook__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
+    </header>
+    <div class="v4s-celebs__grid">
+      {% for name, role, im, note in C.CELEBS if im %}
+      <figure class="v4s-print"><span class="v4s-print__img"><img src="{{ img(im, True) }}" alt="{{ name }} at Evessé" loading="lazy"></span>
+        <figcaption><b>{{ name }}</b><span>{{ note }}</span></figcaption></figure>
+      {% endfor %}
+      <figure class="v4s-print"><span class="v4s-print__img"><img src="{{ img('lib/launch-backdrop-red-carpet', True) }}" alt="Evessé North Nazimabad launch night" loading="lazy"></span>
+        <figcaption><b>Launch night</b><span>North Nazimabad opening · October 2026</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+{# as seen on #}
+<section class="v4s v4s-media" aria-labelledby="med-h">
+  <div class="v4s__in">
+    <header class="v4s__head v4s__head--row">
+      <h2 id="med-h" class="v4-h v4s__h"><span class="v4-h__script">as seen on</span><span class="v4-h__big">TV &amp; Talks</span></h2>
+      <a class="v4-mbook v4-mbook--nav v4-mbook--hero v4-mbook--glass" href="{{ base }}media.html"><i class="v4-mbook__cal">{{ i3('tv') }}</i><span class="v4-mbook__t"><b>All media</b></span><i class="v4-mbook__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
+    </header>
+    <ul class="v4s-media__list">
+      {% for outlet, kind, line, im in C.MEDIA %}<li class="v4s-card"><small>{{ kind }}</small><b>{{ outlet }}</b><span>{{ line }}</span></li>{% endfor %}
     </ul>
   </div>
 </section>
 
+{# gallery #}
+<div class="v4s v4s-gal">{{ fan('Inside <em>Evessé</em>', 'Gallery', base) }}</div>
 
-{# celebrities rise in a sticky stack #}
-<section class="sec v4-celebs">
-  <div class="wrap stack-lg">
-    <div class="ev-fan__bar"><div class="stack-sm" data-rv><span class="eyebrow">Celebrities</span><h2 class="h-lg">Faces who <em>trust</em> Evessé</h2></div><a class="ev-link" href="{{ base }}celebrities.html">Celebrity portfolio</a></div>
-    <div class="ev-stack">
-      {% for name, role, im, note in C.CELEBS if im %}
-      <div class="ev-stack__card"><div class="ev-stack__in v4-celeb">
-        <img src="{{ img(im) }}" alt="{{ name }} at Evessé" loading="lazy">
-        <div class="v4-celeb__b"><span class="eyebrow">{{ role }}</span><h3>{{ name }}</h3><p>{{ note }}</p></div>
-      </div></div>
+{# the two clinics #}
+<section class="v4s v4s-clinics" aria-labelledby="cl-h">
+  <div class="v4s__in">
+    <header class="v4s__head v4s__head--row">
+      <h2 id="cl-h" class="v4-h v4s__h"><span class="v4-h__script">visit us in</span><span class="v4-h__big">Karachi</span></h2>
+      <button class="v4-mbook v4-mbook--nav v4-mbook--hero v4-mbook--glass" type="button" data-find-branch><i class="v4-mbook__cal">{{ i3('pin') }}</i><span class="v4-mbook__t"><b>Find my nearest</b></span><i class="v4-mbook__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></button>
+    </header>
+    <div class="v4s-clinics__grid">
+      {% for b in C.BRANCHES %}
+      <article class="v4s-clinic" id="{{ b.id }}">
+        <span class="v4s-clinic__img"><img src="{{ img(b.img, True) }}" alt="Evessé {{ b.name }}" loading="lazy"></span>
+        <div class="v4s-card v4s-clinic__b">
+          <div class="v4-zone__top"><span class="v4-zone__live"><i aria-hidden="true"></i>{{ b.label }}</span><span class="v4-meet__since">{% for p in b.phones %}<a href="tel:{{ p|tel }}">{{ p }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</span></div>
+          <h3>Evessé {{ b.name }}</h3>
+          <p>{{ b.addr }}</p>
+          <p class="v4s-clinic__note">{{ b.note }}</p>
+          <div class="v4s-clinic__act">
+            <a class="v4s-pill v4s-pill--on" href="https://wa.me/{{ b.wa }}?text={{ ('Hello Evessé, I would like to book a consultation at the ' ~ b.name ~ ' clinic.')|urlencode }}" target="_blank" rel="noopener">{{ i('wa') }} WhatsApp</a>
+            <a class="v4s-pill" href="tel:{{ b.tel }}">{{ i('phone') }} Call</a>
+            <a class="v4s-pill" href="{{ b.map }}" target="_blank" rel="noopener">{{ i('pin') }} Directions</a>
+          </div>
+        </div>
+      </article>
       {% endfor %}
-      <div class="ev-stack__card"><div class="ev-stack__in v4-celeb">
-        <img src="{{ img('lib/launch-backdrop-red-carpet') }}" alt="Evessé launch night" loading="lazy">
-        <div class="v4-celeb__b"><span class="eyebrow">Launch night</span><h3>North Nazimabad opening</h3><p>October 2026 — guests, press and friends of the clinic.</p></div>
-      </div></div>
     </div>
   </div>
 </section>
 
-{{ fan('Inside <em>Evessé</em>', 'Gallery', base) }}
-
-<section class="sec sec--tight">
-  <div class="wrap stack-lg">
-    <div class="ev-fan__bar"><div class="stack-sm" data-rv><span class="eyebrow">Two clinics</span><h2 class="h-lg">Lit for <em>you.</em></h2></div><button class="ev-btn ev-btn--light" type="button" data-find-branch>{{ i('pin') }} Find my nearest</button></div>
-    {{ branches(C.BRANCHES) }}
+{# questions + contact form #}
+<section class="v4s v4s-contact" id="contact" aria-labelledby="ct-h">
+  <div class="v4s__in v4s-contact__in">
+    <div class="v4s-faq">
+      <h2 class="v4-h v4s__h"><span class="v4-h__script">good to</span><span class="v4-h__big">Know</span></h2>
+      {% for q, a in C.FAQS %}
+      <div class="ev-acc v4s-acc"><button type="button" aria-expanded="false"><span>{{ q }}</span><i aria-hidden="true"></i></button><div class="ev-acc__p"><p>{{ a }}</p></div></div>
+      {% endfor %}
+    </div>
+    <form class="ev-book v4s-card v4s-form" novalidate aria-labelledby="ct-h">
+      <div class="v4-zone__top"><span class="v4-zone__live"><i aria-hidden="true"></i>Contact us</span><span class="v4-meet__since">Replies on WhatsApp</span></div>
+      <h2 id="ct-h" class="v4s-form__h">Tell us what you'd like to change</h2>
+      <p class="v4s-form__p">Dr Faria's team will reply with a personalised plan and the next available time.</p>
+      <div class="ev-book__grid">
+        <div class="ev-field"><label for="ct-n">Full name</label><input id="ct-n" name="name" required autocomplete="name"></div>
+        <div class="ev-field"><label for="ct-p">Phone / WhatsApp</label><input id="ct-p" name="phone" type="tel" required autocomplete="tel" placeholder="03XX XXXXXXX"></div>
+        <div class="ev-field"><label>Clinic</label><div class="ev-book__branch"></div></div>
+        <div class="ev-field"><label>Treatment</label><div class="ev-book__tx"></div></div>
+        <div class="ev-field full"><label for="ct-m">Message (optional)</label><textarea id="ct-m" name="note" rows="3"></textarea></div>
+      </div>
+      <button class="v4-mbook v4-mbook--nav v4-mbook--hero v4s-form__send" type="submit" data-cue="plip"><i class="v4-mbook__cal">{{ i('wa') }}</i><span class="v4-mbook__t"><b>Send on WhatsApp</b></span><i class="v4-mbook__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></button>
+      <p class="ev-book__ok" hidden>Your message is ready in WhatsApp — press send and the team will reply.</p>
+      <p class="v4s-form__fine">We use your details only to arrange your visit.</p>
+    </form>
   </div>
 </section>
-{{ cta(v, base) }}
 <div class="v4-vmodal" hidden role="dialog" aria-modal="true" aria-label="Clinic tour">
   <div class="v4-vmodal__box">
     <button class="ev-ico v4-vmodal__x" type="button" aria-label="Close">{{ i('close') }}</button>

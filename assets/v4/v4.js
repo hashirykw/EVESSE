@@ -121,17 +121,27 @@ $$('[data-scroll-to]').forEach(a => a.addEventListener('click', e => { const t =
   media.addEventListener('pointerleave', e => { if (e.pointerType !== 'mouse') return; box = null; mode = 'tour'; zi = zoneAt(x, y); tTour = performance.now(); });
   addEventListener('scroll', () => { box = null; }, { passive: true });
 
-  /* touch: a finger that lands on her skin (or on the lens) grabs the lens and drags it; anywhere else the page scrolls as normal */
-  let drag = false;
+  /* touch never blocks scrolling: a finger that lands ON the lens drags it; a quick tap on her skin moves the lens there;
+     any other swipe — on her face included — scrolls the page as normal */
+  let drag = false, t0 = null;
   const lift = () => { if (!drag) return; drag = false; v.classList.remove('is-drag'); mode = 'pin'; until = performance.now() + 5000; };
   media.addEventListener('touchstart', e => {
-    if (e.touches.length !== 1) return lift();
+    if (e.touches.length !== 1) { t0 = null; return lift(); }
     box = null; const t = e.touches[0], [ix, iy] = toImg(t.clientX, t.clientY), rImg = S.lr / S.k;
-    if (!inside(ix, iy) && Math.hypot(ix - x, iy - y) > rImg * 1.2) return;
+    t0 = { x: t.clientX, y: t.clientY, at: performance.now(), ix, iy };
+    if (Math.hypot(ix - x, iy - y) > rImg * 1.1) return;               // not on the lens: let the page scroll
     e.preventDefault(); drag = true; v.classList.add('is-drag'); mode = 'drag'; [tx, ty] = clamp(ix, iy);
   }, { passive: false });
   media.addEventListener('touchmove', e => { if (!drag) return; e.preventDefault(); const t = e.touches[0]; [tx, ty] = clamp(...toImg(t.clientX, t.clientY)); }, { passive: false });
-  media.addEventListener('touchend', lift); media.addEventListener('touchcancel', lift);
+  media.addEventListener('touchend', e => {
+    if (drag) return lift();
+    const t = e.changedTouches[0];
+    if (t0 && t && Math.hypot(t.clientX - t0.x, t.clientY - t0.y) < 10 && performance.now() - t0.at < 350 && inside(t0.ix, t0.iy)) {
+      [tx, ty] = clamp(t0.ix, t0.iy); mode = 'pin'; until = performance.now() + 6000;
+    }
+    t0 = null;
+  }, { passive: true });
+  media.addEventListener('touchcancel', () => { t0 = null; lift(); });
   $$('[data-zone]', card).forEach(b => b.addEventListener('click', () => goZone(cur + +b.dataset.zone, 8000)));
 })();
 
