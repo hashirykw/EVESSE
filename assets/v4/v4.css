@@ -1395,3 +1395,5 @@ html { scrollbar-color: auto; scrollbar-width: auto; }
 .v4s-gal { z-index: auto; }
 .v4s-clinics__dr { z-index: 2; }
 .v4s-clinics .v4s__in { z-index: 3; }
+.v4s-clinics__dr { top: calc(var(--drs) * -.66); }
+@media (max-width: 760px) { .v4s-clinics { padding-top: calc(var(--drs) * .9); } .v4s-clinics__dr { top: calc(var(--drs) * -.5); } }
