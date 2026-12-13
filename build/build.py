@@ -89,7 +89,7 @@ def build_variant(v):
     for tpl, out, key, title, desc in PAGES:
         t = env.get_template('v%s/%s' % (v, tpl)) if os.path.exists(os.path.join(ROOT, 'build/templates/v%s/%s' % (v, tpl))) else env.get_template('pages/' + tpl)
         write('v%s/%s' % (v, out), t.render(page=key, path=out, title=title, desc=desc, **ctx))
-    tt = env.get_template('pages/treatment.html')
+    tt = env.get_template('v%s/treatment.html' % v) if os.path.exists(os.path.join(ROOT, 'build/templates/v%s/treatment.html' % v)) else env.get_template('pages/treatment.html')
     for i, t in enumerate(TX):
         related = [x for x in TX if x['cat'] == t['cat'] and x['slug'] != t['slug']][:3]
         if len(related) < 3:

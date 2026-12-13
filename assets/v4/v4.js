@@ -206,6 +206,52 @@ $$('.v4s-faq').forEach(f => f.addEventListener('click', e => { const b = e.targe
   ws.forEach(w => io.observe(w));
 })();
 
+/* treatments page: speciality + area filters, forgiving search, and a details popup per treatment */
+(function treatments() {
+  const cards = $$('.v4t-card'); if (!cards.length) return;
+  const F = window.EVFuzzy, q = $('.v4t-q input'), qx = $('.v4t-q__x'), dym = $('.v4t-dym'), count = $('[data-tcount]'), groups = $$('.v4t-group'), empty = $('.v4t-empty'), areaOn = $('.v4t-areaon');
+  const catBtns = $$('[data-tcat]'), meta = cards.map(c => { const n = F ? F.norm(c.dataset.name) : c.dataset.name.toLowerCase(); return { c, n, w: n.split(' '), g: F ? F.norm($('.v4t-card__cat', c).textContent) : '', k: F ? F.norm(c.dataset.kw) : c.dataset.kw.toLowerCase() }; });
+  let cat = 'all', area = '', areaName = '';
+  const apply = () => {
+    const t = F && q ? F.norm(q.value) : ''; let shown = 0, best = null, exact = false; const syn = t && F && F.SYN[t] ? F.norm(F.SYN[t]) : null;
+    meta.forEach(m => { let ok = (cat === 'all' || m.c.dataset.cat === cat) && (!area || (' ' + m.c.dataset.areas + ' ').includes(' ' + area + ' '));
+      let sc = 0; if (ok && t) { let r = F.fscore(t, m); if (syn) { const r2 = F.fscore(syn, m); if (r2.s > r.s) r = r2; } sc = r.s; ok = sc > 0; if (ok && (!best || sc > best.s)) best = { s: sc, m }; if (r.hit) exact = true; }
+      m.c.hidden = !ok; m.c.style.order = t && ok ? String(1000 - Math.round(sc)) : ''; if (ok) shown++; });
+    groups.forEach(g => { const n = $$('.v4t-card', g).filter(c => !c.hidden).length; g.hidden = !n; const sm = $('.v4t-group__h > small', g); sm && (sm.textContent = n); });
+    count.textContent = shown; empty.hidden = shown > 0; qx && (qx.hidden = !q.value);
+    if (dym) { if (t && best && !exact) { dym.hidden = false; dym.innerHTML = 'Did you mean <button type="button">' + best.m.c.dataset.name + '</button>?'; $('button', dym).onclick = () => openTx(best.m.c.dataset.slug, best.m.c); } else dym.hidden = true; }
+  };
+  catBtns.forEach(b => b.addEventListener('click', () => { cat = b.dataset.tcat; catBtns.forEach(x => x.setAttribute('aria-pressed', x === b)); apply(); snd('tap'); }));
+  q && q.addEventListener('input', apply);
+  q && q.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); const v = cards.filter(c => !c.hidden).sort((a, b) => (+a.style.order || 0) - (+b.style.order || 0)); v[0] && openTx(v[0].dataset.slug, v[0]); } });
+  qx && qx.addEventListener('click', () => { q.value = ''; apply(); q.focus(); });
+  const setArea = (k, n) => { area = k; areaName = n; $$('.v4t-area').forEach(a => a.setAttribute('aria-pressed', a.dataset.area === k)); if (areaOn) { areaOn.hidden = !k; $('b', areaOn).textContent = n; } cat = 'all'; catBtns.forEach(x => x.setAttribute('aria-pressed', x.dataset.tcat === 'all')); apply(); };
+  $$('.v4t-area').forEach(a => a.addEventListener('click', () => { setArea(a.dataset.area, $('b', a).textContent); snd('tap'); const tgt = $('#catalogue'); window.__lenis ? __lenis.scrollTo(tgt, { offset: -70 }) : tgt.scrollIntoView({ behavior: 'smooth' }); }));
+  $('[data-area-clear]') && $('[data-area-clear]').addEventListener('click', () => setArea('', ''));
+
+  /* popup */
+  const m = $('.v4t-m'), box = m && $('.v4t-m__in', m), pos = m && $('.v4t-m__pos', m); let cur = null, last = null;
+  const visible = () => cards.filter(c => !c.hidden);
+  function openTx(slug, from) {
+    const tp = $('#tx-' + slug); if (!tp || !m) return; cur = slug; if (from) last = from;
+    box.innerHTML = ''; box.appendChild(tp.content.cloneNode(true)); box.scrollTop = 0;
+    const v = visible(), i = v.findIndex(c => c.dataset.slug === slug); pos.textContent = i >= 0 ? String(i + 1).padStart(2, '0') + ' / ' + String(v.length).padStart(2, '0') : '';
+    if (m.hidden) { m.hidden = false; requestAnimationFrame(() => m.classList.add('is-open')); window.__lenis && __lenis.stop(); snd('chime'); }
+    try { history.replaceState(null, '', '#' + slug); } catch (e) {}
+    $('.v4t-m__x', m).focus({ preventScroll: true });
+  }
+  const close = () => { m.classList.remove('is-open'); setTimeout(() => { m.hidden = true; box.innerHTML = ''; }, 380); window.__lenis && __lenis.start(); try { history.replaceState(null, '', location.pathname); } catch (e) {} last && last.focus({ preventScroll: true }); };
+  const step = d => { const v = visible(); if (!v.length) return; let i = v.findIndex(c => c.dataset.slug === cur); i = (i + d + v.length) % v.length; openTx(v[i].dataset.slug); };
+  cards.forEach(c => { $('.v4t-card__open', c).addEventListener('click', () => openTx(c.dataset.slug, $('.v4t-card__open', c))); $('.v4t-card__go', c).addEventListener('click', () => openTx(c.dataset.slug, $('.v4t-card__open', c))); });
+  if (m) {
+    $('.v4t-m__x', m).addEventListener('click', close);
+    $$('[data-txnav]', m).forEach(b => b.addEventListener('click', () => step(+b.dataset.txnav)));
+    m.addEventListener('click', e => { if (e.target === m) close(); });
+    d.addEventListener('keydown', e => { if (m.hidden) return; if (e.key === 'Escape') close(); else if (e.key === 'ArrowRight' && !/input|textarea/i.test(e.target.tagName)) step(1); else if (e.key === 'ArrowLeft' && !/input|textarea/i.test(e.target.tagName)) step(-1); });
+    const h = decodeURIComponent(location.hash.slice(1)); if (h && $('#tx-' + h)) setTimeout(() => openTx(h), 300);
+  }
+})();
+
 /* gallery page: 3D walk-through — slim panels angle towards the open photo in the middle */
 (function walk() {
   const st = $('.v4g-walk__stage'); if (!st) return; const ps = $$('.v4g-walk__p', st), num = $('[data-walk-n]'); let at = 0, timer = 0, hovering = false;

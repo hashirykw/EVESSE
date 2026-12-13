@@ -225,6 +225,7 @@
     return host;
   }
   window.EVListbox = listbox;
+  window.EVFuzzy = { norm, fscore, SYN };
 
   /* ───────── branch finder ───────── */
   const BR = EV.branches || [];

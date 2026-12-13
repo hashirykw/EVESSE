@@ -1863,3 +1863,197 @@ body.pg-home::before, body.pg-gallery::before { content: none; }
 .v4g-walk .v4g-dr { top: calc(var(--drs) * .06) !important; }
 @media (max-width: 760px) { .v4g-walk { padding-top: calc(var(--drs) * 1.15) !important; } }
 @media (max-width: 760px) { .v4s-clinics { padding-top: calc(var(--drs) * 1.3) !important; } .v4g-walk { padding-top: calc(var(--drs) * 1.4) !important; } }
+
+/* ════════ TREATMENTS PAGE ════════ */
+body.pg-treatments, body.pg-treatment { background: #4b5552 url("/assets/gen/v4-sage-paper.webp") center top / max(1600px, 100vw) auto repeat; }
+body.pg-treatments::before, body.pg-treatment::before { content: none; }
+.pg-treatments main, .pg-treatments .v4s, .pg-treatments .v4-foot, .pg-treatment main, .pg-treatment .v4s, .pg-treatment .v4-foot { background: none !important; }
+.pg-treatments .v4-foot, .pg-treatment .v4-foot { margin-top: 0; }
+/* areas */
+.v4t-areas { --drs: clamp(3.4rem, 11vw, 11.5rem); padding-top: calc(var(--drs) * 1) !important; }
+.v4t-areas > .v4s__in { position: relative; z-index: 3; }
+.v4t-dr { top: calc(var(--drs) * .06) !important; z-index: 2; }
+.v4t-areas__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .55rem; }
+.v4t-area { display: grid; grid-template-columns: 40px minmax(0, 1fr) 16px; grid-template-rows: auto auto; column-gap: .75rem; align-items: center; padding: .75rem .85rem; border-radius: 15px; cursor: pointer; text-align: left; color: #f1f4f2;
+  background: linear-gradient(180deg, rgba(241, 244, 242, .1), rgba(241, 244, 242, .035)); border: 1px solid rgba(241, 244, 242, .2); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .1); transition: transform .45s cubic-bezier(.16, 1, .3, 1), background .3s, border-color .3s, color .3s; }
+.v4t-area__ic { grid-row: 1 / span 2; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 11px; background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .12); }
+.v4t-area__ic svg { width: 26px; height: 26px; overflow: visible; transition: transform .6s cubic-bezier(.16, 1, .3, 1); }
+.v4t-area b { font: 400 1rem/1.2 "Jost", system-ui, sans-serif; color: #fff; }
+.v4t-area small { font: 700 .52rem/1.2 "Jost", system-ui, sans-serif; letter-spacing: .16em; text-transform: uppercase; color: rgba(191, 230, 214, .8); }
+.v4t-area__go { grid-row: 1 / span 2; grid-column: 3; width: 15px; height: 15px; opacity: .4; transition: transform .4s, opacity .3s; }
+.v4t-area:hover { transform: translateY(-3px); border-color: rgba(191, 230, 214, .45); background: linear-gradient(180deg, rgba(241, 244, 242, .15), rgba(241, 244, 242, .06)); }
+.v4t-area:hover .v4t-area__go { opacity: 1; transform: translateX(3px); }
+@media (hover: hover) { .v4t-area:hover .v4t-area__ic svg { transform: scale(1.08) rotate(-4deg); } .v4t-area:hover .hd-draw { animation: hd-draw2 .9s cubic-bezier(.16, 1, .3, 1) both; } }
+.v4t-area[aria-pressed="true"] { background: linear-gradient(180deg, #f8faf8, #dfe6e2); border-color: rgba(255, 255, 255, .7); color: #2f3634; }
+.v4t-area[aria-pressed="true"] b { color: #2f3634; } .v4t-area[aria-pressed="true"] small { color: #56615d; } .v4t-area[aria-pressed="true"] .v4t-area__ic { background: rgba(47, 54, 52, .07); border-color: rgba(47, 54, 52, .12); }
+/* catalogue bar */
+.v4t-bar { position: sticky; top: calc(var(--nav-h) + 8px); z-index: 20; display: grid; gap: .6rem; padding: .7rem; border-radius: 20px;
+  background: linear-gradient(rgba(34, 41, 39, .26), rgba(34, 41, 39, .26)), #46504d url("/assets/gen/v4-sage-paper-sm.webp") center / 560px; border: 1px solid rgba(255, 255, 255, .14); box-shadow: 0 30px 60px -36px rgba(10, 14, 13, .9), inset 0 1px 0 rgba(255, 255, 255, .08); }
+.v4t-q { display: flex; align-items: center; gap: .6rem; height: 50px; padding: 0 .9rem; border-radius: 13px; color: #f1f4f2; background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .14); }
+.v4t-q:focus-within { border-color: rgba(191, 230, 214, .7); }
+.v4t-q > svg { width: 18px; height: 18px; opacity: .7; flex: none; }
+.v4t-q input { flex: 1; min-width: 0; height: 100%; background: none; border: 0; outline: none; color: #fff; font: 400 1rem/1 "Jost", system-ui, sans-serif; }
+.v4t-q input::placeholder { color: rgba(241, 244, 242, .5); } .v4t-q input::-webkit-search-cancel-button { display: none; }
+.v4t-q__x { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 8px; border: 1px solid rgba(255, 255, 255, .16); background: none; color: #f1f4f2; cursor: pointer; } .v4t-q__x svg { width: 12px; height: 12px; }
+.v4t-dym { margin: 0 .3rem; font: 500 .9rem/1.3 "Jost", system-ui, sans-serif; color: rgba(241, 244, 242, .75); }
+.v4t-dym button { padding: .15rem .5rem; border-radius: 7px; border: 1px solid rgba(191, 230, 214, .5); background: rgba(191, 230, 214, .14); color: #fff; font: 600 .9rem/1.2 "Jost", system-ui, sans-serif; cursor: pointer; }
+.v4t-filter { display: flex; gap: .4rem; overflow-x: auto; scrollbar-width: none; }
+.v4t-filter::-webkit-scrollbar { display: none; }
+.v4t-filter button { flex: none; display: inline-flex; align-items: center; gap: .5rem; height: 44px; padding: 0 .7rem 0 5px; border-radius: 11px; cursor: pointer; font: 400 .9rem/1 "Jost", system-ui, sans-serif; color: #f1f4f2;
+  background: rgba(255, 255, 255, .04); border: 1px solid rgba(255, 255, 255, .12); transition: .3s; }
+.v4t-filter .v4g-filter__ic { width: 32px; height: 32px; } .v4t-filter .v4g-filter__ic svg { width: 22px; height: 22px; }
+.v4t-filter small { display: grid; place-items: center; min-width: 20px; height: 20px; padding: 0 .3rem; border-radius: 6px; background: rgba(241, 244, 242, .1); font: 700 .56rem/1 "Jost", system-ui, sans-serif; }
+.v4t-filter button:hover { background: rgba(255, 255, 255, .09); }
+.v4t-filter button[aria-pressed="true"] { color: #2f3634; background: rgba(246, 248, 246, .96); border-color: rgba(255, 255, 255, .8); }
+.v4t-filter button[aria-pressed="true"] small { background: #2f3634; color: #f1f4f2; } .v4t-filter button[aria-pressed="true"] .v4g-filter__ic { color: #2f3634; background: rgba(47, 54, 52, .07); }
+.v4t-areaon { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin: 0; padding: .45rem .5rem .45rem .8rem; border-radius: 11px; background: rgba(191, 230, 214, .12); border: 1px solid rgba(191, 230, 214, .35); font: 500 .88rem/1.2 "Jost", system-ui, sans-serif; color: #f1f4f2; }
+.v4t-areaon b { color: #fff; } .v4t-areaon button { height: 32px; padding: 0 .75rem; border-radius: 8px; border: 1px solid rgba(255, 255, 255, .2); background: rgba(255, 255, 255, .06); color: #f1f4f2; font: 700 .56rem/1 "Jost", system-ui, sans-serif; letter-spacing: .16em; text-transform: uppercase; cursor: pointer; }
+/* groups + cards */
+.v4t-group { display: grid; gap: 1rem; margin-top: 1.6rem; }
+.v4t-group__h { display: grid; grid-template-columns: 46px minmax(0, 1fr) auto; align-items: center; gap: .9rem; padding-bottom: .9rem; border-bottom: 1px solid rgba(241, 244, 242, .16); }
+.v4t-group__ic { width: 46px; height: 46px; display: grid; place-items: center; border-radius: 13px; color: #2f3634; background: linear-gradient(180deg, #f8faf8, #dfe6e2); box-shadow: inset 0 1px 0 #fff, inset 0 -2px 0 rgba(47, 54, 52, .15); }
+.v4t-group__ic svg { width: 30px; height: 30px; }
+.v4t-group__h h3 { margin: 0; font: 600 clamp(1.35rem, 2vw, 1.8rem)/1 "Bodoni Moda", Georgia, serif; font-variation-settings: "opsz" 18; text-transform: uppercase; color: #fff; }
+.v4t-group__h p { margin: .3rem 0 0; font: 500 .88rem/1.45 "Jost", system-ui, sans-serif; color: rgba(241, 244, 242, .72); }
+.v4t-group__h > small { font: 600 2rem/1 "Bodoni Moda", Georgia, serif; color: transparent; -webkit-text-stroke: 1px rgba(246, 244, 238, .55); }
+.v4t-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .8rem; }
+.v4t-card { position: relative; display: flex; flex-direction: column; border-radius: 20px; padding: 7px; overflow: hidden;
+  background: linear-gradient(180deg, rgba(86, 98, 93, .55), rgba(38, 45, 43, .7)); border: 1px solid rgba(241, 244, 242, .2); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), 0 30px 50px -36px rgba(10, 14, 13, .9);
+  transition: transform .6s cubic-bezier(.16, 1, .3, 1), border-color .4s, box-shadow .6s; animation: v4g-in .55s cubic-bezier(.16, 1, .3, 1) both; }
+.v4t-card:hover { transform: translateY(-5px); border-color: rgba(191, 230, 214, .45); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), 0 44px 64px -36px rgba(10, 14, 13, .95); }
+.v4t-card__open { all: unset; display: flex; flex-direction: column; flex: 1; cursor: pointer; }
+.v4t-card__open:focus-visible { outline: 2px solid #bfe6d6; outline-offset: 3px; border-radius: 14px; }
+.v4t-card__img { position: relative; display: block; aspect-ratio: 4 / 3.1; border-radius: 14px; overflow: hidden; }
+.v4t-card__img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1.1s cubic-bezier(.16, 1, .3, 1); }
+.v4t-card:hover .v4t-card__img img { transform: scale(1.06); }
+.v4t-card__img::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20, 26, 24, .45), transparent 34%); }
+.v4t-card__cat { position: absolute; z-index: 1; left: 8px; top: 8px; display: inline-flex; align-items: center; gap: .35rem; height: 28px; padding: 0 .55rem 0 .25rem; border-radius: 8px; background: rgba(38, 45, 43, .7); border: 1px solid rgba(241, 244, 242, .24); font: 700 .5rem/1 "Jost", system-ui, sans-serif; letter-spacing: .15em; text-transform: uppercase; color: #f1f4f2; }
+.v4t-card__ic { width: 22px; height: 22px; display: grid; place-items: center; } .v4t-card__ic svg { width: 18px; height: 18px; }
+.v4t-card__b { display: grid; gap: .45rem; padding: .85rem .5rem .55rem; }
+.v4t-card__b > b { font: 600 1.15rem/1.1 "Bodoni Moda", Georgia, serif; font-variation-settings: "opsz" 18; text-transform: uppercase; color: #fff; }
+.v4t-card__tag { font: 500 .84rem/1.45 "Jost", system-ui, sans-serif; color: rgba(241, 244, 242, .78); }
+.v4t-card__chips { display: grid; grid-template-columns: 1fr 1fr; gap: .35rem; margin-top: .15rem; }
+.v4t-card__chips span { display: grid; gap: .15rem; padding: .45rem .55rem; border-radius: 9px; background: rgba(255, 255, 255, .05); border: 1px solid rgba(255, 255, 255, .1); font: 500 .74rem/1.25 "Jost", system-ui, sans-serif; color: #fff; min-width: 0; }
+.v4t-card__chips small { font: 700 .46rem/1 "Jost", system-ui, sans-serif; letter-spacing: .16em; text-transform: uppercase; color: rgba(191, 230, 214, .8); }
+.v4t-card__go { display: flex; align-items: center; justify-content: space-between; margin: auto .2rem .15rem; padding: .55rem .5rem .3rem; border-top: 1px solid rgba(241, 244, 242, .12); cursor: pointer; font: 700 .56rem/1 "Jost", system-ui, sans-serif; letter-spacing: .18em; text-transform: uppercase; color: rgba(241, 244, 242, .75); }
+.v4t-card__go svg { width: 16px; height: 16px; transition: transform .4s; } .v4t-card:hover .v4t-card__go { color: #fff; } .v4t-card:hover .v4t-card__go svg { transform: translateX(4px); }
+@media (hover: hover) { .v4t-card:hover .v4t-card__ic svg { transform: scale(1.08) rotate(-4deg); transition: transform .6s; } .v4t-card:hover .v4t-card__ic .hd-draw { animation: hd-draw2 .9s cubic-bezier(.16, 1, .3, 1) both; } }
+.v4t-empty { display: grid; justify-items: start; gap: .6rem; padding: 1.4rem; border-radius: 20px; background: rgba(255, 255, 255, .05); border: 1px dashed rgba(241, 244, 242, .25); }
+.v4t-empty b { font: 600 1.4rem/1 "Bodoni Moda", Georgia, serif; text-transform: uppercase; color: #fff; } .v4t-empty span { font: 500 .92rem/1.5 "Jost", system-ui, sans-serif; color: rgba(241, 244, 242, .78); }
+/* how a plan is made */
+.v4t-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .6rem; counter-reset: s; }
+.v4t-steps li { display: grid; gap: .5rem; align-content: start; padding: 1rem; border-radius: 18px; background: linear-gradient(180deg, rgba(241, 244, 242, .1), rgba(241, 244, 242, .035)); border: 1px solid rgba(241, 244, 242, .18); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .1); }
+.v4t-steps i { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 11px; font: 600 1rem/1 "Bodoni Moda", Georgia, serif; font-style: normal; color: #2f3634; background: linear-gradient(180deg, #f8faf8, #dfe6e2); }
+.v4t-steps b { font: 600 1.1rem/1.1 "Bodoni Moda", Georgia, serif; text-transform: uppercase; color: #fff; } .v4t-steps span { font: 500 .84rem/1.5 "Jost", system-ui, sans-serif; color: rgba(241, 244, 242, .76); }
+@media (max-width: 1100px) { .v4t-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .v4t-areas__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .v4t-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 760px) {
+  .v4t-areas { padding-top: calc(var(--drs) * 1.35) !important; }
+  .v4t-areas__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .4rem; }
+  .v4t-area { grid-template-columns: 32px minmax(0, 1fr); column-gap: .55rem; padding: .6rem .6rem; border-radius: 13px; }
+  .v4t-area__ic { width: 32px; height: 32px; border-radius: 9px; } .v4t-area__ic svg { width: 21px; height: 21px; } .v4t-area__go { display: none; }
+  .v4t-area b { font-size: .84rem; } .v4t-area small { font-size: .44rem; letter-spacing: .12em; }
+  .v4t-bar { top: calc(var(--nav-h) + 4px); padding: .5rem; border-radius: 16px; gap: .45rem; } .v4t-q { height: 44px; } .v4t-q input { font-size: .9rem; }
+  .v4t-filter button { height: 40px; font-size: .82rem; } .v4t-filter .v4g-filter__ic { width: 28px; height: 28px; }
+  .v4t-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .45rem; }
+  .v4t-card { border-radius: 16px; padding: 5px; } .v4t-card__img { border-radius: 11px; aspect-ratio: 4 / 3.4; }
+  .v4t-card__cat { left: 5px; top: 5px; height: 24px; font-size: .42rem; padding: 0 .4rem 0 .15rem; letter-spacing: .1em; } .v4t-card__ic { width: 18px; height: 18px; } .v4t-card__ic svg { width: 15px; height: 15px; }
+  .v4t-card__b { padding: .6rem .3rem .4rem; gap: .3rem; } .v4t-card__b > b { font-size: .92rem; } .v4t-card__tag { font-size: .72rem; line-height: 1.35; }
+  .v4t-card__chips { grid-template-columns: 1fr; gap: .25rem; } .v4t-card__chips span { padding: .35rem .45rem; font-size: .66rem; } .v4t-card__chips span + span { display: none; }
+  .v4t-card__go { font-size: .48rem; padding: .45rem .3rem .2rem; }
+  .v4t-group__h { grid-template-columns: 40px minmax(0, 1fr) auto; gap: .65rem; } .v4t-group__ic { width: 40px; height: 40px; } .v4t-group__ic svg { width: 26px; height: 26px; }
+  .v4t-group__h p { font-size: .8rem; } .v4t-group__h > small { font-size: 1.5rem; }
+  .v4t-steps { grid-template-columns: minmax(0, 1fr); } .v4t-steps li { grid-template-columns: 40px minmax(0, 1fr); column-gap: .8rem; } .v4t-steps li i { grid-row: 1 / span 2; }
+}
+/* treatment popup */
+.v4t-m { position: fixed; inset: 0; z-index: 92; display: grid; place-items: center; padding: 1.2rem; background: rgba(24, 30, 28, .62); opacity: 0; transition: opacity .38s; }
+.v4t-m.is-open { opacity: 1; }
+.v4t-m__box { position: relative; width: min(1120px, 100%); height: min(760px, calc(100svh - 2.4rem)); display: grid; grid-template-rows: auto minmax(0, 1fr); border-radius: 26px; overflow: hidden; color: #f1f4f2;
+  background: linear-gradient(rgba(34, 41, 39, .26), rgba(34, 41, 39, .26)), #46504d url("/assets/gen/v4-sage-paper-sm.webp") center / 560px; border: 1px solid rgba(255, 255, 255, .14); box-shadow: 0 50px 100px -30px rgba(10, 14, 13, .95), inset 0 1px 0 rgba(255, 255, 255, .08);
+  transform: translateY(18px) scale(.985); transition: transform .55s cubic-bezier(.16, 1, .3, 1); }
+.v4t-m.is-open .v4t-m__box { transform: none; }
+.v4t-m__top { display: flex; align-items: center; gap: .5rem; padding: .7rem .8rem; border-bottom: 1px solid rgba(255, 255, 255, .1); }
+.v4t-m__pos { font: 700 .62rem/1 "Jost", system-ui, sans-serif; letter-spacing: .16em; color: rgba(241, 244, 242, .6); min-width: 4.5rem; text-align: center; }
+.v4t-m__nav, .v4t-m__x { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 11px; color: #f1f4f2; background: rgba(255, 255, 255, .05); border: 1px solid rgba(255, 255, 255, .16); cursor: pointer; transition: .25s; }
+.v4t-m__nav svg { width: 17px; height: 17px; } .v4t-m__x svg { width: 15px; height: 15px; } .v4t-m__x { margin-left: auto; }
+.v4t-m__nav:hover, .v4t-m__x:hover { background: #f1f4f2; color: #2f3634; }
+.v4t-m__in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); min-height: 0; overflow: hidden; }
+.v4t-m__media { position: relative; display: grid; grid-template-rows: minmax(0, 1fr) 34%; gap: 10px; padding: 12px; min-height: 0; animation: v4g-in .5s cubic-bezier(.16, 1, .3, 1) both; }
+.v4t-m__ph { position: relative; margin: 0; min-height: 0; border-radius: 16px; overflow: hidden; box-shadow: 0 0 0 1px rgba(241, 244, 242, .18); }
+.v4t-m__ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.v4t-m__ph figcaption { position: absolute; left: 10px; right: 10px; bottom: 10px; padding: .55rem .7rem; border-radius: 11px; background: linear-gradient(160deg, rgba(70, 80, 76, .82), rgba(38, 45, 43, .88)); border: 1px solid rgba(241, 244, 242, .22); font: 500 .78rem/1.35 "Jost", system-ui, sans-serif; color: #fff; }
+.v4t-m__body { display: flex; flex-direction: column; gap: .8rem; padding: 1.3rem 1.4rem 1.4rem .4rem; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: rgba(241, 244, 242, .3) transparent; animation: v4g-in .55s .05s cubic-bezier(.16, 1, .3, 1) both; }
+.v4t-m__cat { display: inline-flex; align-items: center; gap: .4rem; font: 700 .56rem/1 "Jost", system-ui, sans-serif; letter-spacing: .2em; text-transform: uppercase; color: #bfe6d6; }
+.v4t-m__h { margin: 0; font: 600 clamp(2rem, 3.4vw, 3rem)/.95 "Bodoni Moda", Georgia, serif; font-variation-settings: "opsz" 28; text-transform: uppercase; color: #fff; }
+.v4t-m__tag { margin: 0; font: 400 1.5rem/1.15 "Saint Delafield", "Allura", cursive; color: #dfe7e2; }
+.v4t-m__intro { margin: 0; font: 500 .96rem/1.65 "Jost", system-ui, sans-serif; color: rgba(241, 244, 242, .88); }
+.v4t-m__chips { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .45rem; }
+.v4t-m__chips li { display: grid; gap: .3rem; padding: .7rem .75rem; border-radius: 13px; background: linear-gradient(180deg, rgba(241, 244, 242, .1), rgba(241, 244, 242, .035)); border: 1px solid rgba(241, 244, 242, .18); }
+.v4t-m__chips small { font: 700 .5rem/1 "Jost", system-ui, sans-serif; letter-spacing: .18em; text-transform: uppercase; color: rgba(191, 230, 214, .85); }
+.v4t-m__chips b { font: 500 .9rem/1.25 "Jost", system-ui, sans-serif; color: #fff; }
+.v4t-m__facts { display: grid; gap: .35rem; }
+.v4t-m__facts details { border-radius: 12px; background: rgba(255, 255, 255, .04); border: 1px solid rgba(255, 255, 255, .1); }
+.v4t-m__facts summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .75rem .85rem; cursor: pointer; list-style: none; font: 700 .62rem/1.3 "Jost", system-ui, sans-serif; letter-spacing: .16em; text-transform: uppercase; color: #f1f4f2; }
+.v4t-m__facts summary::-webkit-details-marker { display: none; }
+.v4t-m__facts summary i { position: relative; width: 22px; height: 22px; flex: none; border-radius: 7px; border: 1px solid rgba(241, 244, 242, .3); }
+.v4t-m__facts summary i::before, .v4t-m__facts summary i::after { content: ""; position: absolute; left: 50%; top: 50%; width: 9px; height: 1.4px; background: currentColor; transform: translate(-50%, -50%); transition: transform .3s; }
+.v4t-m__facts summary i::after { transform: translate(-50%, -50%) rotate(90deg); } .v4t-m__facts details[open] summary i::after { transform: translate(-50%, -50%); }
+.v4t-m__facts details[open] { background: rgba(255, 255, 255, .07); border-color: rgba(191, 230, 214, .3); }
+.v4t-m__facts p { margin: 0; padding: 0 .85rem .85rem; font: 500 .9rem/1.6 "Jost", system-ui, sans-serif; color: rgba(241, 244, 242, .84); }
+.v4t-m__note { margin: 0; font: 600 .58rem/1.5 "Jost", system-ui, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: rgba(241, 244, 242, .55); }
+.v4t-m__act { display: grid; grid-template-columns: 1.1fr 1.25fr 1fr; gap: .45rem; margin-top: auto; padding-top: .3rem; }
+.v4t-m__act .v4s-key { height: 50px; }
+@media (max-width: 860px) {
+  .v4t-m { padding: 0; place-items: end center; }
+  .v4t-m__box { height: 94svh; border-radius: 22px 22px 0 0; }
+  .v4t-m__in { grid-template-columns: minmax(0, 1fr); overflow-y: auto; overscroll-behavior: contain; }
+  .v4t-m__media { grid-template-rows: none; grid-template-columns: 1.45fr 1fr; height: 240px; padding: 8px 8px 0; }
+  .v4t-m__ph figcaption { display: none; }
+  .v4t-m__body { overflow: visible; padding: 1rem 1rem calc(1rem + env(safe-area-inset-bottom)); }
+  .v4t-m__chips { gap: .3rem; } .v4t-m__chips li { padding: .55rem .55rem; } .v4t-m__chips b { font-size: .8rem; }
+  .v4t-m__act { grid-template-columns: 1fr 1fr 1fr; } .v4t-m__act .v4s-key { height: 46px; font-size: .5rem; letter-spacing: .1em; padding: 0 .3rem; gap: .2rem; }
+}
+
+.v4t-filter button svg, .v4t-m__act .v4s-key svg { overflow: visible; transition: transform .6s cubic-bezier(.16, 1, .3, 1); }
+@media (hover: hover) { .v4t-filter button:hover svg { transform: scale(1.08) rotate(-4deg); } .v4t-filter button:hover .hd-draw { animation: hd-draw2 .9s cubic-bezier(.16, 1, .3, 1) both; } }
+.v4t-areas { --drs: clamp(2.4rem, 9.4vw, 11rem); }
+
+/* ════════ SINGLE TREATMENT PAGE ════════ */
+.v4t1-hero .v4g-hero__txt { gap: 1rem; }
+.v4t1-h { margin: 0; font: 600 clamp(2.8rem, 6vw, 5.4rem)/.92 "Bodoni Moda", Georgia, serif; font-variation-settings: "opsz" 28; text-transform: uppercase; color: #fff; letter-spacing: -.01em; }
+.v4t1-hero .v4t-m__tag { font-size: clamp(1.6rem, 2.4vw, 2.2rem); margin-top: -.2rem; }
+.v4t1-chips { width: min(100%, 520px); }
+.v4t1-art { position: relative; height: clamp(440px, 46vw, 620px); }
+.v4t1-pr--a { left: 0; top: 0; width: 72%; height: 82%; z-index: 1; }
+.v4t1-pr--b { right: 0; bottom: 0; width: 44%; height: 48%; z-index: 2; transform: rotate(3deg); }
+.v4t1-tag { left: 4%; bottom: 6%; max-width: 48%; height: auto; padding: .6rem .8rem; line-height: 1.4; white-space: normal; letter-spacing: .14em; }
+@media (hover: hover) { .v4t1-art:hover .v4t1-pr--b { transform: rotate(6deg) translate(6px, 4px); } }
+.v4t1-facts { --drs: clamp(2.4rem, 9.4vw, 11rem); padding-top: calc(var(--drs) * 1) !important; }
+.v4t1-facts > .v4s__in { position: relative; z-index: 3; }
+.v4t1-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: .7rem; }
+.v4t1-fact { display: grid; gap: .55rem; align-content: start; padding: 1.15rem 1.2rem 1.2rem; border-radius: 20px;
+  background: linear-gradient(180deg, rgba(86, 98, 93, .55), rgba(38, 45, 43, .68)); border: 1px solid rgba(241, 244, 242, .2); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), 0 30px 50px -36px rgba(10, 14, 13, .9); }
+.v4t1-fact i { font: 600 1.6rem/1 "Bodoni Moda", Georgia, serif; font-style: normal; color: transparent; -webkit-text-stroke: 1px rgba(246, 244, 238, .55); }
+.v4t1-fact h3 { margin: 0; font: 700 .66rem/1.3 "Jost", system-ui, sans-serif; letter-spacing: .18em; text-transform: uppercase; color: #bfe6d6; }
+.v4t1-fact p { margin: 0; font: 500 .95rem/1.65 "Jost", system-ui, sans-serif; color: rgba(241, 244, 242, .88); }
+.v4t1-faq { display: grid; gap: .8rem; max-width: 860px; }
+.v4t1-sub { margin: .6rem 0 0; font: 600 clamp(1.3rem, 2vw, 1.7rem)/1 "Bodoni Moda", Georgia, serif; text-transform: uppercase; color: #fff; }
+.v4t1-faq summary { font-size: .7rem; }
+.v4t1-relgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.v4t1-pn { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; margin-top: .4rem; }
+.v4t1-pn a { display: flex; align-items: center; gap: .8rem; padding: .9rem 1rem; border-radius: 16px; text-decoration: none; color: #f1f4f2; background: linear-gradient(180deg, rgba(241, 244, 242, .1), rgba(241, 244, 242, .035)); border: 1px solid rgba(241, 244, 242, .2); transition: .3s; }
+.v4t1-pn a + a { justify-content: flex-end; text-align: right; }
+.v4t1-pn a:hover { border-color: rgba(191, 230, 214, .5); background: rgba(241, 244, 242, .14); }
+.v4t1-pn svg { width: 18px; height: 18px; flex: none; }
+.v4t1-pn span { display: grid; gap: .25rem; } .v4t1-pn small { font: 700 .52rem/1 "Jost", system-ui, sans-serif; letter-spacing: .18em; text-transform: uppercase; color: rgba(191, 230, 214, .8); }
+.v4t1-pn b { font: 600 1.05rem/1.15 "Bodoni Moda", Georgia, serif; text-transform: uppercase; color: #fff; }
+@media (max-width: 900px) {
+  .v4t1-art { order: -1; height: 360px; }
+  .v4t1-relgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .v4t1-relgrid .v4t-card:nth-child(3) { display: none; }
+}
+@media (max-width: 760px) {
+  .v4t1-facts { padding-top: calc(var(--drs) * 1.35) !important; }
+  .v4t1-h { font-size: clamp(2.2rem, 11vw, 3rem); }
+  .v4t1-art { height: 300px; } .v4t1-tag { display: none; }
+  .v4t1-pn b { font-size: .86rem; } .v4t1-pn a { padding: .75rem .8rem; }
+}
