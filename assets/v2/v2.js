@@ -88,3 +88,11 @@ if (!RM && matchMedia('(hover: hover)').matches) {
 
 /* category cards: images glide inside the rising stack */
 if (G && window.ScrollTrigger) $$('.v2-cat__img img').forEach(im => gsap.fromTo(im, { scale: 1.15 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: im.closest('.ev-stack__card'), start: 'top bottom', end: 'top top', scrub: true } }));
+
+/* navbar icons: give each stroked line a normalised length so the hover can redraw it */
+(function () {
+  document.querySelectorAll('.ev-nav svg path, .ev-nav svg circle, .ev-nav svg line, .ev-nav svg polyline, .ev-nav svg rect, .ev-nav svg ellipse').forEach(el => {
+    const cs = getComputedStyle(el); if (cs.stroke === 'none' && !el.getAttribute('stroke')) return;
+    el.setAttribute('pathLength', '1'); el.classList.add('v2-draw');
+  });
+})();
