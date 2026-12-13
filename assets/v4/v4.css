@@ -1831,3 +1831,9 @@ html { scrollbar-color: auto; scrollbar-width: auto; }
   .v4g-walk .v4s__head--row { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { .v4g-walk__row, .v4g-walk__p { transition: none; } }
+/* GALLERY outline word now rides the hero → walk-through join */
+.v4g-walk { --drs: clamp(3.4rem, 12.5vw, 13rem); padding-top: calc(var(--drs) * .55); }
+.v4g-walk > .v4s__in { position: relative; z-index: 3; }
+.v4g-walk .v4g-dr { z-index: 2; }
+.v4g-hero { position: relative; z-index: 1; }
+@media (max-width: 760px) { .v4g-walk { padding-top: calc(var(--drs) * .8); } }

@@ -2,7 +2,7 @@
 {% from 'pages/_m.html' import fan %}
 {% from 'partials/icons.html' import i %}
 {% from 'partials/icons3d.html' import i3 %}
-{% set total = namespace(n=0) %}{% for lab, key, items in C.GALLERY %}{% set total.n = total.n + items|length %}{% endfor %}
+{% set uniq = [] %}{% for lab, key, items in C.GALLERY %}{% for p, c in items %}{% if p not in uniq %}{% set _ = uniq.append(p) %}{% endif %}{% endfor %}{% endfor %}{% set total = namespace(n=uniq|length) %}
 {% set ARROW %}<i class="v4-mbook__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i>{% endset %}
 {% block main %}
 {# page hero: heading, two keys and glass stats on the left; a framed photo collage on the right #}
@@ -14,7 +14,7 @@
       <p class="v4s__lede">Both clinics, our team, launch nights, TV studios and the familiar faces who visit us — every photo taken at Evessé.</p>
       <div class="v4-vis__cta v4g-hero__cta">
         <a class="v4-mbook v4-mbook--nav v4-mbook--hero" href="{{ base }}book.html" data-cue="plip"><i class="v4-mbook__cal">{{ i3('calendar') }}</i><span class="v4-mbook__t"><b>Book a consultation</b></span>{{ ARROW }}</a>
-        <a class="v4-mbook v4-mbook--nav v4-mbook--hero v4-mbook--glass" href="#all-photos"><i class="v4-mbook__cal">{{ i3('camera') }}</i><span class="v4-mbook__t"><b>Every photo</b></span>{{ ARROW }}</a>
+        <a class="v4-mbook v4-mbook--nav v4-mbook--hero v4-mbook--glass" href="#walk"><i class="v4-mbook__cal">{{ i3('camera') }}</i><span class="v4-mbook__t"><b>Walk through</b></span>{{ ARROW }}</a>
       </div>
       <ul class="v4g-stats">
         <li><b>{{ total.n }}</b><span>Photos</span></li>
@@ -32,11 +32,12 @@
 </section>
 
 {# 3D walk-through: slim panels angled on both sides, the chosen photo opens flat in the middle #}
-{% set WALK = [('lib/glass-block-logo','DHA Phase 6','Glass-block mark'),('lib/dha-reception-moss-wall-c','DHA Phase 6','Reception and moss wall'),('lib/gold-sign-moss-wall','DHA Phase 6','The gold script'),('lib/walnut-arched-corridor','Interiors','Walnut corridor'),('lib/laser-room-c','DHA Phase 6','Laser suite'),('lib/lumiere-room-door','Interiors','Lumière room'),('lib/green-kurta-moss-wall-dha','Dr Faria','Dr Faria at the moss wall'),('img/branch-door','North Nazimabad','Gold-lit doorway'),('img/room-neon','North Nazimabad','Get the best skin of your life'),('lib/with-bushra-ansari-procedure-arch','Celebrities','With Bushra Ansari'),('lib/ary-digital-pink-sofa','On TV','ARY Digital'),('lib/marble-arch-gold-e-c','Interiors','Marble arch'),('lib/skincare-pharmacy-shelves-c','DHA Phase 6','Skincare pharmacy'),('lib/launch-backdrop-red-carpet','Events','Launch night'),('img/room-space','North Nazimabad','Treatment room')] %}
-<section class="v4s v4g-walk" aria-labelledby="walk-h">
+{% set WALK = [] %}{% set seen = [] %}{% for lab, key, items in C.GALLERY %}{% for p, c in items %}{% if p not in seen %}{% set _ = seen.append(p) %}{% set _ = WALK.append((p, lab, c)) %}{% endif %}{% endfor %}{% endfor %}
+<section class="v4s v4g-walk" id="walk" aria-labelledby="walk-h">
+  <span class="v4s-clinics__dr v4g-dr" aria-hidden="true">Gallery</span>
   <div class="v4s__in">
     <header class="v4s__head v4s__head--row">
-      <h2 id="walk-h" class="v4-h v4s__h"><span class="v4-h__script">walk through</span><span class="v4-h__big">The Clinic</span></h2>
+      <h2 id="walk-h" class="v4-h v4s__h"><span class="v4-h__script">walk through</span><span class="v4-h__big">Evessé</span></h2>
       <div class="v4g-walk__ctl">
         <button class="v4g-walk__nav" type="button" data-walk="-1" aria-label="Previous photo"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <span class="v4g-walk__n"><b data-walk-n>01</b> / {{ '%02d'|format(WALK|length) }}</span>
@@ -54,24 +55,6 @@
 
 {# the fanned deck, exactly as on the home page #}
 <div class="v4s v4s-gal v4g-deck">{{ fan('Browse by <em>collection</em>', 'The deck', base, False) }}</div>
-
-{# every photo: square filter keys + framed grid; tap a photo to open it large #}
-<section class="v4s v4g-all" id="all-photos" aria-labelledby="all-h">
-  <span class="v4s-clinics__dr v4g-dr" aria-hidden="true">Gallery</span>
-  <div class="v4s__in">
-    <header class="v4s__head v4s__head--row">
-      <h2 id="all-h" class="v4-h v4s__h"><span class="v4-h__script">every</span><span class="v4-h__big">Photo</span></h2>
-      <p class="v4g-count"><b data-gcount>{{ total.n }}</b><span>photos shown</span></p>
-    </header>
-    <div class="v4g-filter" role="group" aria-label="Filter photos">
-      <button type="button" data-gfilter="all" aria-pressed="true"><i class="v4g-filter__ic">{{ i3('camera') }}</i><span>All</span><small>{{ total.n }}</small></button>
-      {% for lab, key, items in C.GALLERY %}<button type="button" data-gfilter="{{ key }}" aria-pressed="false"><img src="{{ img(items[0][0], True) }}" alt="" width="34" height="34"><span>{{ lab }}</span><small>{{ items|length }}</small></button>{% endfor %}
-    </div>
-    <div class="ev-masonry v4g-grid">
-      {% for lab, key, items in C.GALLERY %}{% for p, c in items %}<figure data-src="{{ img(p) }}" data-cap="{{ c }}" data-set="{{ key }}" tabindex="0"><img src="{{ img(p, True) }}" alt="{{ c }}" loading="lazy"><figcaption><small>{{ lab }}</small><b>{{ c }}</b></figcaption><i class="v4g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i></figure>{% endfor %}{% endfor %}
-    </div>
-  </div>
-</section>
 
 {# the two campuses, same cards and photo popup as the home page #}
 {% include 'v4/_clinics.html' %}

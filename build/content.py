@@ -420,30 +420,35 @@ MEDIA = [
 
 GALLERY = [
     ("DHA Phase 6", "dha", [
-        ("lib/dha-reception-moss-wall-c", "Reception and moss wall"), ("lib/gold-sign-moss-wall", "The gold script"),
+        ("lib/glass-block-logo", "Glass-block mark"), ("lib/dha-reception-moss-wall-c", "Reception and moss wall"), ("lib/gold-sign-moss-wall", "The gold script"),
         ("lib/green-kurta-moss-wall-dha", "Dr Faria at the moss wall"), ("lib/laser-room-c", "Laser suite"),
         ("lib/skincare-pharmacy-shelves-c", "Skincare pharmacy"), ("lib/certificates-wall", "Certificates wall"),
         ("lib/corridor-skincare-shelf-c", "Corridor")]),
     ("North Nazimabad", "north", [
-        ("img/branch-door", "Gold-lit doorway"), ("img/branch-night", "By night"),
+        ("img/branch-night", "Evessé by night"), ("img/branch-door", "Gold-lit doorway"), ("lib/dr-faria-pink-suit", "Opening day"),
         ("img/room-space", "Treatment room"), ("img/room-neon", "Get the best skin of your life"), ("img/invite", "Opening night invitation")]),
     ("Interiors", "interiors", [
         ("lib/walnut-arched-corridor", "Walnut corridor"), ("lib/arched-room-door", "Arched door"),
-        ("lib/marble-arch-gold-e-c", "Marble arch"),
-        ("lib/glass-block-logo", "Glass-block mark"), ("lib/lumiere-room-door", "Lumière room"), ("img/room-bed", "Treatment bed")]),
+        ("lib/marble-arch-gold-e-c", "Marble arch"), ("lib/lumiere-room-door", "Lumière room"), ("img/room-bed", "Treatment bed"),
+        ("img/room-devices", "Device room")]),
+    ("In treatment", "care", [
+        ("lib/hifu-with-patient-c", "HIFU session"), ("lib/q-switch-laser-close-c", "Q-switch carbon facial"), ("img/hair-exam", "Hair and scalp exam"),
+        ("img/dr-injector", "Preparing an injectable"), ("lib/team-with-client", "With a client"), ("lib/bushra-ansari-consultation-c", "Consultation")]),
     ("Celebrities", "celebs", [
         ("lib/with-bushra-ansari-procedure-arch", "With Bushra Ansari"), ("lib/bushra-ansari-consultation-c", "Bushra Ansari — consultation"),
         ("lib/bushra-ansari-testimonial", "Bushra Ansari at Evessé"), ("lib/q-switch-laser-saba-hamid-c", "Saba Hamid — laser"),
-        ("lib/neha-yousuf-at-evesse-c", "Neha Yousuf")]),
-    ("On TV", "tv", [
+        ("lib/neha-yousuf-at-evesse-c", "Neha Yousuf"), ("lib/bridal-makeup-neha-yousuf-video", "Bridal look with Neha Yousuf")]),
+    ("TV & podcasts", "tv", [
         ("lib/ary-digital-pink-sofa", "ARY Digital"), ("lib/ary-digital-host-set", "ARY Digital set"),
-        ("lib/aaj-news-studio", "AAJ News"), ("lib/podcast-laughing", "Podcast"), ("lib/podcast-armchair", "Podcast")]),
+        ("lib/aaj-news-studio", "AAJ News"), ("img/dr-tv", "On set"), ("lib/podcast-laughing", "Nadir Ali Podcast"), ("lib/podcast-armchair", "Candid Convos"),
+        ("img/podcast-cam", "Behind the camera"), ("img/podcast", "Podcast")]),
     ("Events", "events", [
         ("lib/launch-backdrop-red-carpet", "Launch night"), ("lib/event-photo-wall-1", "Photo wall"),
-        ("lib/event-photo-wall-2", "Photo wall"), ("lib/event-photo-wall-3", "Guests"), ("lib/pinktober-2026-atco", "Pinktober 2026")]),
+        ("lib/event-photo-wall-2", "Photo wall"), ("lib/event-photo-wall-3", "Guests"), ("lib/pinktober-2026-atco", "Pinktober 2026"),
+        ("img/business-card", "Your face is your business card")]),
     ("Dr Faria", "doctor", [
-        ("img/dr-desk", "At her desk"), ("lib/green-sweater-portrait", "In clinic"), ("img/dr-tv", "On set"),
-        ("lib/green-kurta-moss-wall-dha", "DHA Phase 6"), ("lib/pink-scrubs-consultation", "Bridal consultation"), ("img/podcast", "Podcast")]),
+        ("lib/dr-faria-pink-suit", "Founder of Evessé"), ("img/dr-reception", "At reception"), ("img/dr-desk", "At her desk"), ("lib/green-sweater-portrait", "In clinic"),
+        ("lib/green-kurta-moss-wall-dha", "DHA Phase 6"), ("lib/pink-scrubs-consultation", "Bridal consultation"), ("img/dr-injector", "Treatment prep")]),
     ("Team", "team", [
         ("lib/team-olive-uniforms", "The team"), ("lib/team-briefing", "Morning briefing"), ("lib/team-with-client", "With a client")]),
 ]

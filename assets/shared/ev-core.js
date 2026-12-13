@@ -338,8 +338,8 @@
     const src = p => (EV.assets || '') + p + '.webp', srcSm = p => (EV.assets || '') + p + '-sm.webp';
     SETS.forEach((s, i) => { const b = d.createElement('button'); b.type = 'button'; b.className = 'ev-fan__tab'; b.setAttribute('role', 'tab'); b.innerHTML = '<img src="' + srcSm(s.items[0][0]) + '" alt="" width="22" height="22">' + s.label + ' <small>' + s.items.length + '</small>'; b.addEventListener('click', () => show(i, true)); tabs.appendChild(b); });
     function render(i) {
-      const it = SETS[i].items, n = Math.min(it.length, 7); list = it; fan.innerHTML = '';
-      it.slice(0, 7).forEach(([p, cap], k) => {
+      const it = SETS[i].items, n = it.length; list = it; fan.innerHTML = '';
+      it.forEach(([p, cap], k) => {
         const x = n === 1 ? 50 : 9 + k * (82 / (n - 1));
         const c = d.createElement('button'); c.type = 'button'; c.className = 'ev-fcard'; c.style.cssText = '--x:' + x + '%;--r:' + ROT[k % 7] + 'deg;--y:' + LIFT[k % 7] + 'px;--z:' + (10 + k);
         c.setAttribute('aria-label', 'Open photo: ' + cap); if (k % 2) c.classList.add('is-alt');
