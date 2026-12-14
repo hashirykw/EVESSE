@@ -1,0 +1,32 @@
+{# celebrities — a blush bento: one tall portrait, three tiles, and a wall of every face #}
+{% from 'partials/icons3d.html' import i3 %}
+{% from 'v2/_ui.html' import key %}
+<section class="sec v2-cel" aria-labelledby="cel-h">
+  <div class="wrap stack-lg">
+    {% if page == 'home' %}<div class="ev-fan__bar">
+      <div class="stack-sm"><span class="eyebrow">Celebrities</span><h2 id="cel-h" class="h-lg v2-title">Faces who <i class="acc-word">trust</i> Evessé</h2>
+        <p class="v2-cel__lede">Actresses and familiar faces from Pakistani screens choose Dr Faria for their skin — shown only with their permission.</p></div>
+      {{ key(base ~ 'celebrities.html', 'star', 'Celebrity portfolio') }}
+    </div>{% endif %}
+    <div class="v2-cel__grid">
+      {% set ns = namespace(k=0) %}
+      {% for name, role, im, note in C.CELEBS if im %}{% set ns.k = ns.k + 1 %}
+      <figure class="v2-ph v2-cel__c{% if loop.first %} v2-cel__c--big{% endif %}" data-rv="{{ loop.index0 * 80 }}">
+        <img src="{{ img(im, not loop.first) }}" alt="{{ name }} at Evessé" loading="lazy">
+        <span class="v2-tag"><i aria-hidden="true"></i>{{ role }}</span><span class="v2-cel__no">0{{ ns.k }}</span>
+        <figcaption class="v2-glass v2-ph__cap"><small>Trusts Evessé</small><b>{{ name }}</b><span>{{ note }}</span></figcaption>
+      </figure>
+      {% endfor %}
+      <figure class="v2-ph v2-cel__c" data-rv="240">
+        <img src="{{ img('lib/launch-backdrop-red-carpet', True) }}" alt="Evessé North Nazimabad launch night" loading="lazy">
+        <span class="v2-tag"><i aria-hidden="true"></i>Event</span><span class="v2-cel__no">0{{ ns.k + 1 }}</span>
+        <figcaption class="v2-glass v2-ph__cap"><small>Opening night</small><b>Launch night</b><span>North Nazimabad · October 2026</span></figcaption>
+      </figure>
+      <a class="v2-cel__more" href="{{ base }}celebrities.html" data-rv="320">
+        <span class="v2-cel__wall" aria-hidden="true">{% for p in ['lib/with-bushra-ansari-procedure-arch','lib/q-switch-laser-saba-hamid-c','lib/neha-yousuf-at-evesse-c','lib/bushra-ansari-testimonial','lib/event-photo-wall-1','lib/bridal-makeup-neha-yousuf-video','lib/bushra-ansari-consultation-c','lib/launch-backdrop-red-carpet','lib/event-photo-wall-3'] %}<img src="{{ img(p, True) }}" alt="" loading="lazy">{% endfor %}</span>
+        <span class="v2-cel__mt"><b>See every face</b><span>Sessions, testimonials and launch night</span></span>
+        <span class="v2k v2k--on v2-cel__go"><i class="v2k__ic">{{ i3('star') }}</i><span class="v2k__t">Open portfolio</span><i class="v2k__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></span>
+      </a>
+    </div>
+  </div>
+</section>

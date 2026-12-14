@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% from 'partials/icons.html' import i %}
+{% from 'partials/icons3d.html' import i3 %}
+{% from 'pages/_m.html' import cta, fan %}
+{% from 'v2/_ui.html' import key, clinic, branch_keys %}
+{# Clinics — Variant 3's page layout (photo plates, campus cards, mosaic + details per clinic) in Variant 2's blush #}
+{% block main %}
+<section class="v2p-hero" aria-labelledby="k-h">
+  <img class="deco-br v2p-hero__br" src="{{ img('gen/b3-branch-left', True) }}" alt="" aria-hidden="true">
+  <div class="wrap v2p-hero__in">
+    <div class="v2p-hero__txt">
+      <nav class="v2p-crumb" aria-label="Breadcrumb"><a href="{{ base }}">Home</a><i aria-hidden="true"></i><span aria-current="page">Clinics</span></nav>
+      <h1 id="k-h" class="v2-h"><span class="v2-h__s">two clinics</span><span class="v2-h__b">One standard</span></h1>
+      <p class="lede">DHA Phase 6 and North Nazimabad — the same doctor, the same protocols and the same care, closer to home.</p>
+      <div class="v2-row">
+        {{ key('', 'pin', 'Find my nearest', 'on', 'data-find-branch', 'button') }}
+        {{ key(base ~ 'book.html', 'calendar', 'Book a consultation') }}
+      </div>
+      <ul class="v2p-mini"><li><b>2</b><span>Clinics in Karachi</span></li><li><b>{{ TX|length }}</b><span>Treatments</span></li><li><b>1</b><span>Doctor: Dr Faria Khan</span></li></ul>
+    </div>
+    <div class="v2p-art v2p-art--three" aria-hidden="true">
+      <figure class="v2-ph v2p-art__a"><img src="{{ img('lib/dha-stone-wall-reception') }}" alt=""><span class="v2-tag"><i></i>DHA Phase 6</span></figure>
+      <figure class="v2-ph v2p-art__b"><img src="{{ img('lib/nn-glass-reception', True) }}" alt=""><span class="v2-tag"><i></i>North Nazimabad</span></figure>
+      <figure class="v2-ph v2p-art__c"><img src="{{ img('lib/dha-marble-arch', True) }}" alt=""></figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--tight v2-clinics" aria-label="Both clinics">
+  <div class="wrap"><div class="v2-clinics__grid">{% for b in C.BRANCHES %}{{ clinic(b, base) }}{% endfor %}</div></div>
+</section>
+
+{% for b in C.BRANCHES %}{% set set_ = (C.GALLERY|selectattr('1', 'equalto', b.id)|first)[2] %}
+<section class="sec sec--tight v2p-detail{% if loop.index is even %} v2p-detail--rev{% endif %}" id="{{ b.id }}-detail" aria-labelledby="{{ b.id }}-dh">
+  <div class="wrap v2p-detail__grid">
+    <div class="v2p-mosaic">
+      {% for p, c in set_[:5] %}<figure class="v2-ph v2p-mosaic__f v2p-mosaic__f--{{ loop.index }}" data-rv="{{ loop.index0 * 60 }}"><img src="{{ img(p, not loop.first) }}" alt="{{ c }}" loading="lazy"><figcaption class="v2-glass v2-ph__cap"><b>{{ c }}</b></figcaption></figure>{% endfor %}
+    </div>
+    <div class="v2p-info v2-glass">
+      <span class="v2-live"><i aria-hidden="true"></i>{{ b.label }}</span>
+      <h2 id="{{ b.id }}-dh" class="v2p-info__h"><small>Evessé</small>{{ b.name }}</h2>
+      <p class="v2p-info__area">{{ b.area }}</p>
+      <dl class="v2p-dl">
+        <div><dt><i>{{ i3('pin') }}</i>Address</dt><dd>{{ b.addr }}</dd></div>
+        <div><dt><i>{{ i3('phone') }}</i>Phone</dt><dd>{% for p in b.phones %}<a href="tel:{{ p|tel }}">{{ p }}</a>{% endfor %}</dd></div>
+        <div><dt><i>{{ i3('calendar') }}</i>Appointments</dt><dd>Times confirmed by the team on WhatsApp</dd></div>
+      </dl>
+      {{ branch_keys(b) }}
+      <div class="v2p-map"><iframe title="Map — Evessé {{ b.name }}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q={{ ('Evesse Aesthetic Clinic ' ~ b.short ~ ' Karachi')|urlencode }}&z=15&output=embed"></iframe></div>
+    </div>
+  </div>
+</section>
+{% endfor %}
+
+<section class="sec sec--tight" aria-labelledby="same-h">
+  <div class="wrap stack-lg">
+    <div class="stack-sm"><span class="eyebrow">The same at both</span><h2 id="same-h" class="h-lg v2-title">One doctor, <i class="acc-word">one</i> standard</h2></div>
+    <ul class="v2p-tiles">
+      {% for ic, t, s in [('doctor', 'Dr Faria Khan', 'Every plan is set by her, at either clinic'), ('steth', 'All ' ~ TX|length ~ ' treatments', 'From HydraFacial to surgical procedures'), ('c-concerns', 'One protocol', 'The same consultation, notes and aftercare'), ('calendar', 'Easy to book', 'WhatsApp either clinic — the team confirms your time'), ('c-lift', 'Modern devices', 'Lasers, HIFU, Morpheus8 and more'), ('chat', 'Aftercare on WhatsApp', 'A direct line to the clinic after your visit')] %}
+      <li data-rv="{{ (loop.index0 % 3) * 80 }}"><i class="v2-stats__ic">{{ i3(ic) }}</i><b>{{ t }}</b><span>{{ s }}</span></li>{% endfor %}
+    </ul>
+  </div>
+</section>
+
+<div class="v2-fanwrap">{{ fan('Inside both <i class="acc-word">clinics</i>', 'Interiors', base, False) }}</div>
+{{ cta(v, base) }}
+{% endblock %}

@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+{% from 'partials/icons.html' import i %}
+{% from 'partials/icons3d.html' import i3 %}
+{% from 'pages/_m.html' import cta %}
+{% from 'v2/_ui.html' import key %}
+{# Dr Faria — Variant 3's page layout (portrait plates, glance panel, journey line, practice tiles) in Variant 2's blush #}
+{% block main %}
+<section class="v2p-hero" aria-labelledby="a-h">
+  <img class="deco-br v2p-hero__br" src="{{ img('gen/b3-branch-left', True) }}" alt="" aria-hidden="true">
+  <div class="wrap v2p-hero__in">
+    <div class="v2p-hero__txt">
+      <nav class="v2p-crumb" aria-label="Breadcrumb"><a href="{{ base }}">Home</a><i aria-hidden="true"></i><span aria-current="page">Dr Faria</span></nav>
+      <h1 id="a-h" class="v2-h"><span class="v2-h__s">meet</span><span class="v2-h__b">Dr Faria Khan</span></h1>
+      <p class="v2p-title">{{ C.DOCTOR.title }} <i aria-hidden="true"></i> Founder of Evessé</p>
+      <blockquote class="v2-meet__q"><p>“{{ C.DOCTOR.quote }}”</p></blockquote>
+      <div class="v2-row">
+        {{ key(base ~ 'book.html', 'calendar', 'Book with Dr Faria', 'on', 'data-cue="chime"') }}
+        {{ key(base ~ 'media.html', 'tv', 'See her on TV') }}
+      </div>
+    </div>
+    <div class="v2p-art">
+      <figure class="v2-ph v2p-art__a"><img src="{{ img('img/dr-desk') }}" alt="Dr Faria Khan at her desk at Evessé"><span class="v2-tag"><i aria-hidden="true"></i>Consultant Dermatologist</span></figure>
+      <figure class="v2-ph v2p-art__b"><img src="{{ img('lib/dha-consultation-room', True) }}" alt="Dr Faria Khan's consultation room, DHA Phase 6"></figure>
+      <div class="v2-glass v2p-glance">
+        <div class="v2-stats__top"><span class="v2-live"><i aria-hidden="true"></i>At a glance</span><span>{{ C.DOCTOR.years }} years in dermatology</span></div>
+        <ul><li><b>11<sup>+</sup></b><span>Years</span></li><li><b>2</b><span>Clinics</span></li><li><b>94K<sup>+</sup></b><span>On Instagram</span></li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec v2p-jr" aria-labelledby="path-h">
+  <div class="wrap v2p-jr__in">
+    <div class="v2p-jr__media" data-rv>
+      <figure class="v2-ph v2p-jr__ph"><img src="{{ img('lib/pink-scrubs-consultation') }}" alt="Dr Faria Khan in consultation" loading="lazy"></figure>
+      <div class="v2-glass v2p-today">
+        <div class="v2-stats__top"><span class="v2-live"><i aria-hidden="true"></i>Today</span><span>Karachi · Pakistan</span></div>
+        <ul>{% for r in C.DOCTOR.roles %}<li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.4l2.8 2.8 6.2-6.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>{{ r }}</li>{% endfor %}</ul>
+      </div>
+    </div>
+    <div class="v2p-jr__txt">
+      <div class="stack-sm"><span class="eyebrow">Her journey</span><h2 id="path-h" class="h-lg v2-title">Trained in Pakistan. <i class="acc-word">Practising</i> for Pakistan.</h2></div>
+      <p class="lede">From Dow Medical College to two clinics of her own — {{ C.DOCTOR.years }} years in dermatology, and still teaching the next generation at KMDC.</p>
+      <ol class="v2p-line">
+        {% for place, what in C.DOCTOR.timeline %}<li{% if loop.last %} class="is-now"{% endif %}><i aria-hidden="true">{{ '%02d'|format(loop.index) }}</i><div><b>{{ place }}</b><span>{{ what }}</span></div></li>{% endfor %}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--tight" aria-labelledby="how-h">
+  <div class="wrap stack-lg">
+    <div class="stack-sm"><span class="eyebrow">How she practises</span><h2 id="how-h" class="h-lg v2-title">Natural results. <i class="acc-word">Evidence</i> over trends.</h2></div>
+    <ul class="v2p-tiles">
+      {% for ic, t, s in [('steth', 'Dermatology first', 'A diagnosis before any treatment — skin, hair and nails'), ('c-skin', 'Natural results', 'Rested and refreshed, still unmistakably you'), ('c-concerns', 'Evidence over trends', 'Treatments chosen on what the research supports'), ('doctor', 'Made for Pakistani skin', 'Plans that respect brown skin and our climate'), ('chat', 'Honest advice', 'Including when the answer is “you don’t need it”'), ('star', 'Teacher at heart', 'Assistant Professor and Head of Department, KMDC')] %}
+      <li data-rv="{{ (loop.index0 % 3) * 80 }}"><i class="v2-stats__ic">{{ i3(ic) }}</i><b>{{ t }}</b><span>{{ s }}</span></li>{% endfor %}
+    </ul>
+  </div>
+</section>
+
+{% set AT = [('img/dr-desk','Clinic','At her desk'),('img/dr-reception','Clinic','At reception'),('lib/dr-faria-pink-suit','Founder','Opening day'),('lib/pink-scrubs-consultation','Consultation','Bridal consultation'),('img/dr-injector','Treatment','Treatment prep'),('lib/hifu-with-patient-c','Treatment','HIFU session'),('lib/ary-digital-pink-sofa','On TV','ARY Digital'),('lib/podcast-laughing','Podcast','Nadir Ali Podcast'),('lib/with-bushra-ansari-procedure-arch','Celebrities','With Bushra Ansari'),('lib/team-olive-uniforms','Team','With her team')] %}
+<section class="sec sec--tight" aria-labelledby="walk-h">
+  <div class="wrap stack-lg">
+    <div class="ev-fan__bar"><div class="stack-sm"><span class="eyebrow">Dr Faria</span><h2 id="walk-h" class="h-lg v2-title">At <i class="acc-word">work</i></h2></div>{{ key(base ~ 'gallery.html', 'camera', 'Full gallery') }}</div>
+    <div class="v2p-work">
+      {% for p, setn, c in AT %}<figure class="v2-ph v2p-work__f{% if loop.index in (1, 6) %} is-tall{% endif %}" data-rv="{{ (loop.index0 % 4) * 60 }}"><img src="{{ img(p, True) }}" alt="Dr Faria Khan — {{ c }}" loading="lazy"><figcaption class="v2-glass v2-ph__cap"><small>{{ setn }}</small><b>{{ c }}</b></figcaption></figure>{% endfor %}
+    </div>
+  </div>
+</section>
+{{ cta(v, base, 'Meet Dr Faria in person.') }}
+{% endblock %}

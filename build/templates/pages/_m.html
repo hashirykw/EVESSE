@@ -20,7 +20,7 @@
       {% elif v == '4' %}
         <div class="goldframe"><img src="{{ img(image, True) }}" alt="{{ alt }}"><img class="goldframe__f" src="{{ img('gen/s5-gold-frame', True) }}" alt="" aria-hidden="true"></div>
       {% else %}
-        <div class="bloomframe"><img src="{{ img(image, True) }}" alt="{{ alt }}"><img class="bloomframe__f" src="{{ img('gen/f1-floral-frame', True) }}" alt="" aria-hidden="true"></div>
+        <figure class="v2-ph v2-phero__ph"><img src="{{ img(image, True) }}" alt="{{ alt }}"><figcaption class="v2-glass v2-ph__cap"><small>Evessé</small><b>{{ alt }}</b></figcaption></figure>
       {% endif %}
     </div>
     {% endif %}

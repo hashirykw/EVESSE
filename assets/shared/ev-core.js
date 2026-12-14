@@ -462,7 +462,9 @@
   }
 
   /* ───────── accordions ───────── */
-  $$('.ev-acc').forEach(a => { const b = $('button', a), p = $('.ev-acc__p', a); b.addEventListener('click', () => { const o = a.classList.toggle('is-open'); b.setAttribute('aria-expanded', o); p.style.maxHeight = o ? p.scrollHeight + 'px' : '0px'; }); });
+  // opening one accordion closes the others in the same group
+  $$('.ev-acc').forEach(a => { const b = $('button', a), p = $('.ev-acc__p', a); b.addEventListener('click', () => { const o = a.classList.toggle('is-open'); b.setAttribute('aria-expanded', o); p.style.maxHeight = o ? p.scrollHeight + 'px' : '0px';
+    if (o) $$('.ev-acc.is-open', a.parentNode).forEach(x => { if (x === a) return; x.classList.remove('is-open'); const xb = $('button', x), xp = $('.ev-acc__p', x); xb && xb.setAttribute('aria-expanded', 'false'); xp && (xp.style.maxHeight = '0px'); }); }); });
 
   /* ───────── book form → WhatsApp ───────── */
   $$('.ev-book').forEach(f => {

@@ -83,7 +83,7 @@ SOCIAL = [
 STATS = [
     ("11+", "years in dermatology"),
     ("2", "Karachi clinics"),
-    ("91K+", "on Instagram"),
+    ("94K+", "on Instagram"),
     ("5", "TV & podcast features"),
 ]
 

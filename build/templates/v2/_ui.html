@@ -1,0 +1,37 @@
+{# Variant 2 building blocks: rounded-square keys (Variant 3's button design in blush), photo cards with a glass caption #}
+{% from 'partials/icons3d.html' import i3 %}
+
+{% macro go() %}<i class="v2k__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i>{% endmacro %}
+
+{# a key: icon tile, label, chevron tile. kind = '' (blush glass) | 'on' (solid rose) #}
+{% macro key(href, icon, label, kind='', attrs='', tag='a') -%}
+{%- if tag == 'button' -%}
+<button class="v2k{% if kind %} v2k--{{ kind }}{% endif %}" type="button" {{ attrs|safe }}><i class="v2k__ic">{{ i3(icon) }}</i><span class="v2k__t">{{ label|safe }}</span>{{ go() }}</button>
+{%- else -%}
+<a class="v2k{% if kind %} v2k--{{ kind }}{% endif %}" href="{{ href }}" {{ attrs|safe }}><i class="v2k__ic">{{ i3(icon) }}</i><span class="v2k__t">{{ label|safe }}</span>{{ go() }}</a>
+{%- endif -%}
+{%- endmacro %}
+
+{# small square keys used on cards: WhatsApp / Call / Directions #}
+{% macro branch_keys(b) %}
+<div class="v2-keys">
+  <a class="v2-sq v2-sq--on" href="https://wa.me/{{ b.wa }}?text={{ ('Hello Evessé, I would like to book a consultation at the ' ~ b.name ~ ' clinic.')|urlencode }}" target="_blank" rel="noopener"><i>{{ i3('wa') }}</i><span>WhatsApp</span></a>
+  <a class="v2-sq" href="tel:{{ b.tel }}"><i>{{ i3('phone') }}</i><span>Call</span></a>
+  <a class="v2-sq" href="{{ b.map }}" target="_blank" rel="noopener"><i>{{ i3('pin') }}</i><span>Directions</span></a>
+</div>
+{% endmacro %}
+
+{# a clinic card: the photo large, name and area on glass over its foot, keys beneath #}
+{% macro clinic(b, base, more=True) %}
+<article class="v2-clinic" id="{{ b.id }}">
+  <figure class="v2-ph v2-clinic__ph">
+    <img src="{{ img(b.home_img or b.img) }}" alt="Evessé {{ b.name }}" loading="lazy">
+    <span class="v2-tag"><i aria-hidden="true"></i>{{ b.label }}</span>
+    <figcaption class="v2-glass v2-ph__cap">
+      <small>Evessé</small><b>{{ b.name }}</b><span>{{ b.short }}</span>
+    </figcaption>
+  </figure>
+  <p class="v2-clinic__tel">{% for p in b.phones %}<a href="tel:{{ p|tel }}">{{ p }}</a>{% endfor %}</p>
+  {{ branch_keys(b) }}
+</article>
+{% endmacro %}

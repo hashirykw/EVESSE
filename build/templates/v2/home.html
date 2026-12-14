@@ -1,66 +1,117 @@
 {% extends 'base.html' %}
-{% from 'pages/_m.html' import cta, fan, branches %}
+{% from 'pages/_m.html' import cta, fan %}
 {% from 'partials/icons.html' import i %}
+{% from 'partials/icons3d.html' import i3 %}
+{% from 'v2/_ui.html' import key, go, clinic %}
+{% block head %}<link rel="preload" as="image" href="/assets/lib/dr-faria-pink-suit-sm.webp" imagesrcset="/assets/lib/dr-faria-pink-suit-sm.webp 771w, /assets/lib/dr-faria-pink-suit.webp 1684w" imagesizes="(max-width: 760px) 88vw, 34vw" fetchpriority="high">{% endblock %}
 {% block main %}
 <canvas class="v2-petals" aria-hidden="true"></canvas>
-<section class="v2-hero" aria-label="Evessé by Dr. Faria Khan">
+
+{# ── hero: Dr Faria's portrait in a blossom-framed arch, the promise beside it ── #}
+<section class="v2-hero" aria-labelledby="hero-h">
   <div class="v2-hero__panel">
-    <img class="v2-hero__br v2-hero__br--l" src="{{ img('gen/b3-branch-left', True) }}" alt="" aria-hidden="true" data-mouse="14">
-    <img class="v2-hero__br v2-hero__br--r" src="{{ img('gen/b3-branch-right', True) }}" alt="" aria-hidden="true" data-mouse="-12">
-    <div class="v2-hero__glass">
-      <img class="v2-hero__dr" src="{{ img('gen/b2-dr-faria-cutout') }}" alt="Dr Faria Khan, Consultant Dermatologist" fetchpriority="high">
+    <div class="v2-hero__txt">
+      <span class="eyebrow">Consultant Dermatologist · Karachi</span>
+      <h1 id="hero-h" class="v2-hero__h"><span class="v2-hero__s">evidence over trends</span><span>Skin, by a</span> <i>dermatologist.</i></h1>
+      <p class="lede">Dr Faria Khan — Consultant Dermatologist and founder of Evessé — plans every treatment herself, in DHA Phase 6 and North Nazimabad.</p>
+      <div class="v2-hero__cta">
+        {{ key(base ~ 'book.html', 'calendar', 'Book a consultation', 'on', 'data-cue="chime"') }}
+        {{ key('', 'pin', 'Find my clinic', '', 'data-find-branch', 'button') }}
+      </div>
     </div>
-    <div class="v2-hero__ig" data-rv="300">
-      <a href="https://www.instagram.com/docfariakhan/" target="_blank" rel="noopener" aria-label="Dr Faria Khan on Instagram">
-        <span class="v2-avs">{% for p in ['lib/event-photo-wall-1','lib/event-photo-wall-3','lib/launch-backdrop-red-carpet'] %}<img src="{{ img(p, True) }}" alt="" width="40" height="40">{% endfor %}<b>{{ i('ig') }}</b></span>
-        <strong>91K+</strong><small>following Dr Faria on Instagram</small>
+    <div class="v2-hero__art">
+      <img class="v2-hero__br v2-hero__br--l" src="{{ img('gen/b3-branch-left', True) }}" alt="" aria-hidden="true" data-mouse="12">
+      <figure class="v2-hero__ph">
+        <img src="/assets/lib/dr-faria-pink-suit-sm.webp" srcset="/assets/lib/dr-faria-pink-suit-sm.webp 771w, /assets/lib/dr-faria-pink-suit.webp 1684w" sizes="(max-width: 760px) 88vw, 34vw" alt="Dr Faria Khan, Consultant Dermatologist and founder of Evessé" width="1684" height="2184" fetchpriority="high">
+        <figcaption class="v2-glass v2-hero__cap"><b>Dr Faria Khan</b><span>Founder of Evessé · {{ C.DOCTOR.years }} years in dermatology</span></figcaption>
+      </figure>
+      <img class="v2-hero__br v2-hero__br--r" src="{{ img('gen/b3-branch-right', True) }}" alt="" aria-hidden="true" data-mouse="-10">
+      <a class="v2-ig v2-glass" href="https://www.instagram.com/docfariakhan/" target="_blank" rel="noopener" aria-label="94 thousand people follow Dr Faria Khan on Instagram — open @docfariakhan">
+        <span class="v2-ig__ring"><span class="v2-ig__avs">{% for p in ['lib/dr-faria-pink-suit','img/dr-reception','lib/pink-scrubs-consultation'] %}<img src="{{ img(p, True) }}" alt="" width="34" height="34" loading="lazy">{% endfor %}</span><i class="v2-ig__logo">{{ i('ig') }}</i></span>
+        <span class="v2-ig__n"><b>94K<sup>+</sup></b><small>followers on Instagram</small></span>
+        <span class="v2-ig__h">@docfariakhan {{ go() }}</span>
       </a>
     </div>
-    <div class="v2-hero__talk" data-rv="420">
-      <p>Talk to us</p>
-      <div class="v2-hero__icons">
-        <button type="button" data-find-branch aria-label="WhatsApp a clinic">{{ i('wa') }}</button>
-        <a href="https://www.instagram.com/evesse.clinic/" target="_blank" rel="noopener" aria-label="Evessé on Instagram">{{ i('ig') }}</a>
-        <button type="button" data-find-branch aria-label="Call a clinic">{{ i('phone') }}</button>
+    <div class="v2-talk v2-glass">
+      <div class="v2-talk__top"><span class="v2-live"><i aria-hidden="true"></i>Talk to us</span><span class="v2-talk__sub">Both clinics reply on WhatsApp</span></div>
+      <div class="v2-talk__keys">
+        <button class="v2-sq v2-sq--on" type="button" data-find-branch aria-label="WhatsApp a clinic"><i>{{ i3('wa') }}</i><span>WhatsApp</span></button>
+        <button class="v2-sq" type="button" data-find-branch aria-label="Call a clinic"><i>{{ i3('phone') }}</i><span>Call</span></button>
+        <a class="v2-sq" href="https://www.instagram.com/evesse.clinic/" target="_blank" rel="noopener" aria-label="Evessé on Instagram"><i>{{ i3('camera') }}</i><span>Instagram</span></a>
       </div>
-      <form class="v2-hero__phone" data-prefill-chat><label class="sr" for="hp">Your phone number</label><input id="hp" type="tel" placeholder="Your number" autocomplete="tel"><button type="submit" aria-label="Start a quote">{{ i('arrow') }}</button></form>
+      <form class="v2-talk__form" data-prefill-chat><label class="sr" for="hp">Your phone number</label><input id="hp" type="tel" placeholder="Your number — we'll call you" autocomplete="tel"><button type="submit" aria-label="Request a call back">{{ i('arrow') }}</button></form>
     </div>
-    <img class="v2-hero__flowers" src="{{ img('gen/b1-hero-flowers') }}" alt="" aria-hidden="true" data-mouse="-8">
-    <h1 class="v2-hero__h"><span class="v2-ext" data-text="Skin, by a">Skin, by a</span><span class="v2-ext" data-text="dermatologist">dermatologist</span><em>Evidence over trends.</em></h1>
-  </div>
-  <div class="v2-hero__under wrap">
-    <p class="lede">Dr Faria Khan — Consultant Dermatologist and founder of Evessé — plans every treatment herself, in DHA Phase 6 and North Nazimabad.</p>
-    <div class="row"><a class="ev-btn ev-btn--solid" href="{{ base }}book.html" data-cue="chime">Book a consultation</a><button class="ev-btn" type="button" data-find-branch>{{ i('pin') }} Find my clinic</button></div>
   </div>
 </section>
 
+{# ── numbers ── #}
 <section class="sec sec--tight v2-stats" aria-label="Evessé in numbers">
-  <div class="wrap"><ul>{% for n, l in C.STATS %}<li data-rv="{{ loop.index0 * 90 }}"><b>{{ n }}</b><span>{{ l }}</span></li>{% endfor %}</ul></div>
+  <div class="wrap">
+    <div class="v2-stats__panel v2-glass">
+      <div class="v2-stats__top"><span class="v2-live"><i aria-hidden="true"></i>At a glance</span><span>Dr Faria Khan · Evessé</span></div>
+      <ul>
+        {% set SIC = ['steth', 'clinic', 'camera', 'tv'] %}
+        {% for n, l in C.STATS %}<li><i class="v2-stats__ic">{{ i3(SIC[loop.index0]) }}</i><b>{{ n|replace('+', '<sup>+</sup>')|safe }}</b><span>{{ l }}</span></li>{% endfor %}
+      </ul>
+    </div>
+  </div>
 </section>
 
+{# ── signature treatments: big photos, the name on glass over each ── #}
 <section class="sec v2-sig">
   <div class="wrap">
     <div class="ev-fan__bar">
-      <div class="stack-sm" data-rv><span class="eyebrow">Signature</span><h2 class="h-lg v2-title">Discover our <i class="acc-word">signature</i> treatments</h2></div>
-      <div class="v2-car__ctl"><button class="ev-ico" type="button" data-car="-1" aria-label="Previous">{{ i('prev') }}</button><button class="ev-ico" type="button" data-car="1" aria-label="Next">{{ i('next') }}</button></div>
+      <div class="stack-sm"><span class="eyebrow">Signature</span><h2 class="h-lg v2-title">Discover our <i class="acc-word">signature</i> treatments</h2></div>
+      <div class="v2-car__ctl"><button class="v2-nav" type="button" data-car="-1" aria-label="Previous">{{ i('prev') }}</button><button class="v2-nav" type="button" data-car="1" aria-label="Next">{{ i('next') }}</button></div>
     </div>
   </div>
   <div class="v2-car" tabindex="0" aria-label="Signature treatments">
-    {% set dev = {'hifu': 'gen/b5-hifu', 'q-switch-laser': 'gen/b5-laser'} %}
-    {% for s in ['hydrafacial','profhilo','hifu','q-switch-laser','microneedling','hair-transplant','botox','bridal-skin'] %}{% set t = BY[s] %}
+    {% set SIGIMG = {'hydrafacial': 'lib/nn-starlit-treatment-room', 'profhilo': 'img/glow-2', 'botox': 'img/dr-injector'} %}
+    {% for s in C.SIGNATURE %}{% set t = BY[s] %}
     <article class="v2-card">
-      <a class="v2-card__vis {{ 'is-device' if s in dev else '' }}" href="{{ base }}treatments/{{ s }}.html" tabindex="-1" aria-hidden="true"><img src="{{ img(dev[s] if s in dev else t.img, True) }}" alt="" loading="lazy"></a>
-      <div class="v2-card__b">
-        <span class="ev-tcard__cat">{{ CAT[t.cat][0] }}</span>
-        <h3><a href="{{ base }}treatments/{{ s }}.html">{{ t.name }}</a></h3>
-        <p>{{ t.card }}</p>
-        <ul class="v2-ticks">{% for k, val in t.chips[:2] %}<li class="ev-tick">{{ k }}: {{ val }}</li>{% endfor %}</ul>
-        <div class="row"><a class="ev-btn ev-btn--solid ev-btn--sm" href="{{ base }}book.html?t={{ s }}">Book</a><a class="ev-link" href="{{ base }}treatments/{{ s }}.html">Details</a></div>
+      <a class="v2-card__ph v2-ph" href="{{ base }}treatments/{{ s }}.html">
+        <img src="{{ img(SIGIMG.get(s, t.img), True) }}" alt="" loading="lazy">
+        <span class="v2-tag"><i aria-hidden="true"></i>{{ CAT[t.cat][0] }}</span>
+        <span class="v2-glass v2-ph__cap">
+          <b>{{ t.name }}</b>
+          <span>{{ t.card }}</span>
+        </span>
+      </a>
+      <div class="v2-card__act">
+        <a class="v2-sq v2-sq--on" href="{{ base }}book.html?t={{ s }}"><i>{{ i3('calendar') }}</i><span>Book</span></a>
+        <a class="v2-sq" href="{{ base }}treatments/{{ s }}.html"><i>{{ i3('steth') }}</i><span>Details</span></a>
       </div>
     </article>
     {% endfor %}
   </div>
   <div class="v2-car__dots" aria-hidden="true"></div>
+</section>
+
+{# ── meet Dr Faria: Variant 3's layout, in blush ── #}
+<section class="sec v2-meet" aria-labelledby="meet-h">
+  <img class="v2-meet__br" src="{{ img('gen/b3-branch-right', True) }}" alt="" aria-hidden="true" loading="lazy">
+  <div class="wrap v2-meet__in">
+    <div class="v2-meet__media" data-rv>
+      <figure class="v2-ph v2-meet__ph">
+        <img src="{{ img('img/dr-reception') }}" alt="Dr Faria Khan at the Evessé reception" width="1400" height="1749" loading="lazy">
+        <span class="v2-tag"><i aria-hidden="true"></i>Founder of Evessé</span>
+        <figcaption class="v2-glass v2-ph__cap"><b>Dr Faria Khan</b><span>DHA Phase 6 · North Nazimabad</span></figcaption>
+      </figure>
+    </div>
+    <div class="v2-meet__txt">
+      <h2 id="meet-h" class="v2-h"><span class="v2-h__s">meet</span><span class="v2-h__b">Dr Faria Khan</span></h2>
+      <ol class="v2-meet__ol">{% for r in C.DOCTOR.roles[:3] %}<li><i>{{ '%02d'|format(loop.index) }}</i>{{ r }}</li>{% endfor %}</ol>
+      <div class="v2-meet__path v2-glass">
+        <div class="v2-stats__top"><span class="v2-live"><i aria-hidden="true"></i>Trained in Pakistan</span><span>{{ C.DOCTOR.years }} years in dermatology</span></div>
+        <ul>{% for place, what in C.DOCTOR.timeline[:3] %}<li><b>{{ place }}</b><span>{{ what }}</span></li>{% endfor %}</ul>
+      </div>
+      <blockquote class="v2-meet__q"><p>“{{ C.DOCTOR.quote }}”</p></blockquote>
+      <div class="v2-row">
+        {{ key(base ~ 'book.html', 'calendar', 'Book a consultation', 'on', 'data-cue="chime"') }}
+        {{ key(base ~ 'about.html', 'doctor', 'Meet Dr Faria') }}
+      </div>
+    </div>
+  </div>
 </section>
 
 <section class="sec sec--tight">
@@ -89,8 +140,9 @@
   </div>
 </section>
 
+{# ── promises, beside the new skincare pharmacy ── #}
 <section class="sec sec--tight">
-  <div class="wrap ev-split">
+  <div class="wrap ev-split v2-prom">
     <div class="stack" data-rv>
       <span class="eyebrow">Our promises</span>
       <h2 class="h-lg v2-title">What you can <i class="acc-word">expect</i></h2>
@@ -102,10 +154,11 @@
         <li>A plan, not a sales pitch</li>
       </ul>
     </div>
-    <div class="v2-podium" data-rv="120">
-      <img src="{{ img('lib/skincare-pharmacy-shelves-c', True) }}" alt="The skincare pharmacy at Evessé" loading="lazy">
-      <span>The Evessé skincare pharmacy</span>
-    </div>
+    <figure class="v2-ph v2-prom__ph" data-rv="120">
+      <img src="{{ img('lib/nn-skincare-pharmacy') }}" alt="The skincare pharmacy at Evessé North Nazimabad" loading="lazy">
+      <span class="v2-tag"><i aria-hidden="true"></i>North Nazimabad</span>
+      <figcaption class="v2-glass v2-ph__cap"><b>The skincare pharmacy</b><span>Genuine products, chosen by a dermatologist</span></figcaption>
+    </figure>
   </div>
 </section>
 
@@ -123,15 +176,25 @@
   </div>
 </section>
 
-<section class="sec v2-cats">
+{# ── categories, as Variant 3's treatment cards ── #}
+{% set CATIMG = {'skin': 'lib/nn-led-facial', 'concerns': 'lib/q-switch-laser-close-c', 'injectables': 'img/dr-injector', 'lift': 'lib/hifu-with-patient-c', 'hair': 'img/hair-exam', 'body': 'lib/dha-best-version-room', 'wellness': 'lib/dha-iv-lounge', 'surgical': 'lib/dha-consultation-room'} %}
+<section class="sec v2-cats" aria-labelledby="cat-h">
   <div class="wrap stack-lg">
-    <div class="stack-sm" data-rv><span class="eyebrow">Categories</span><h2 class="h-lg v2-title">Find your <i class="acc-word">treatment</i></h2></div>
-    <div class="ev-stack">
-      {% for key, label, im, text in [('skin','Skin & glow','lib/neha-yousuf-at-evesse-c','HydraFacial, Profhilo, PRX-T33, polynucleotides and microneedling.'),('injectables','Injectables','lib/with-bushra-ansari-procedure-arch','Botox, fillers, lips and threads — balanced, never overdone.'),('lift','Lasers & lifting','lib/laser-room-c','HIFU, Sofwave, Morpheus8, CO₂ and laser hair removal.'),('hair','Hair','img/hair-exam','FUE and DHI transplants, Regenera Activa and exosomes.'),('body','Body & weight','img/body','Medical weight management, CoolSculpting and Emsculpt Neo.'),('skin','Bridal','lib/bridal-makeup-neha-yousuf-video','A dated plan from consultation to the big day.')] %}
-      <div class="ev-stack__card"><div class="ev-stack__in v2-cat">
-        <div class="v2-cat__txt"><span class="v2-cat__n">{{ '%02d'|format(loop.index) }}</span><h3>{{ label }}</h3><p>{{ text }}</p><a class="ev-btn ev-btn--solid" href="{{ base }}{{ 'treatments/bridal-skin.html' if label == 'Bridal' else 'treatments.html#' ~ key }}">Explore {{ label|lower }}</a></div>
-        <div class="v2-cat__img"><img src="{{ img(im, True) }}" alt="" loading="lazy"></div>
-      </div></div>
+    <div class="ev-fan__bar">
+      <div class="stack-sm"><span class="eyebrow">Categories</span><h2 id="cat-h" class="h-lg v2-title">Find your <i class="acc-word">treatment</i></h2></div>
+      {{ key(base ~ 'treatments.html', 'steth', 'All ' ~ TX|length ~ ' treatments') }}
+    </div>
+    <div class="v2-cc-grid">
+      {% for k, name, desc in C.CATEGORIES %}{% set txs = TX|selectattr('cat', 'equalto', k)|list %}
+      <a class="v2-cc" href="{{ base }}treatments.html#{{ k }}" data-rv="{{ (loop.index0 % 4) * 70 }}">
+        <span class="v2-cc__img"><img src="{{ img(CATIMG[k], True) }}" alt="" loading="lazy"><span class="v2-cc__cat"><i class="v2-cc__ic">{{ i3('c-' ~ k) }}</i>{{ name }}</span><span class="v2-cc__n">{{ '%02d'|format(txs|length) }}</span></span>
+        <span class="v2-cc__b">
+          <b>{{ name }}</b>
+          <span class="v2-cc__tag">{{ desc }}</span>
+          <span class="v2-chips">{% for t in txs[:2] %}<span><small>{{ 'Popular' if loop.first else 'Also' }}</small>{{ t.name }}</span>{% endfor %}</span>
+        </span>
+        <span class="v2-cc__go"><span>Explore {{ txs|length }} treatments</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
       {% endfor %}
     </div>
   </div>
@@ -141,23 +204,18 @@
   <div class="wrap"><p class="eyebrow">As seen on</p><ul>{% for o in ['ARY Digital','AAJ News','Samaa TV','Nadir Ali Podcast','Derma Excellence Summit'] %}<li>{{ o }}</li>{% endfor %}</ul></div>
 </section>
 
-<section class="sec sec--tight">
-  <div class="wrap stack-lg">
-    <div class="ev-fan__bar"><div class="stack-sm" data-rv><span class="eyebrow">Celebrities</span><h2 class="h-lg v2-title">Faces who <i class="acc-word">trust</i> Evessé</h2></div><a class="ev-link" href="{{ base }}celebrities.html">Celebrity portfolio</a></div>
-  </div>
-  <div class="ev-marquee"><div class="ev-marquee__track">
-    {% for p, n, r in [('lib/with-bushra-ansari-procedure-arch','Bushra Ansari','Actress'),('lib/q-switch-laser-saba-hamid-c','Saba Hamid','Actress'),('lib/neha-yousuf-at-evesse-c','Neha Yousuf','Guest'),('lib/bushra-ansari-consultation-c','Bushra Ansari','Consultation'),('lib/ary-digital-pink-sofa','Dr Faria on ARY','Media'),('lib/launch-backdrop-red-carpet','Launch night','Event')] * 2 %}
-    <figure class="ev-portrait"><img src="{{ img(p, True) }}" alt="{{ n }} at Evessé" loading="lazy"><span><b>{{ n }}</b><small>{{ r }}</small></span></figure>
-    {% endfor %}
-  </div></div>
-</section>
+{# ── celebrities: a blush bento ── #}
+{% include 'v2/_celebs.html' %}
 
-{{ fan('Inside <i class="acc-word">Evessé</i>', 'Gallery', base) }}
+{# ── gallery: the turning wheel, then the deck ── #}
+{% include 'v2/_wheel.html' %}
+<div class="v2-fanwrap">{{ fan('Browse by <i class="acc-word">set</i>', 'The deck', base) }}</div>
 
-<section class="sec sec--tight">
+{# ── the two clinics ── #}
+<section class="sec sec--tight v2-clinics" aria-labelledby="cl-h">
   <div class="wrap stack-lg">
-    <div class="ev-fan__bar"><div class="stack-sm" data-rv><span class="eyebrow">Two clinics</span><h2 class="h-lg v2-title">Closer to <i class="acc-word">home</i></h2></div><button class="ev-btn" type="button" data-find-branch>{{ i('pin') }} Find my nearest</button></div>
-    {{ branches(C.BRANCHES) }}
+    <div class="ev-fan__bar"><div class="stack-sm"><span class="eyebrow">Two clinics</span><h2 id="cl-h" class="h-lg v2-title">Closer to <i class="acc-word">home</i></h2></div>{{ key('', 'pin', 'Find my nearest', '', 'data-find-branch', 'button') }}</div>
+    <div class="v2-clinics__grid">{% for b in C.BRANCHES %}{{ clinic(b, base) }}{% endfor %}</div>
   </div>
 </section>
 {{ cta(v, base) }}

@@ -14,7 +14,21 @@ env = Environment(loader=FileSystemLoader(os.path.join(ROOT, 'build', 'templates
 def exists(rel):
     return os.path.exists(os.path.join(ROOT, 'assets', rel))
 
+# Variant 2 only: outdated photos (old moss wall, old pharmacy shelves, blurry certificates) are swapped for
+# the new clinic photography, and dropped from V2's gallery sets. Other variants are untouched.
+V2_SWAP = {
+    'lib/dha-reception-moss-wall-c': 'lib/dha-stone-wall-reception', 'lib/dha-reception-moss-wall': 'lib/dha-stone-wall-reception',
+    'lib/gold-sign-moss-wall': 'lib/dha-gold-plaque', 'lib/green-kurta-moss-wall-dha': 'img/dr-reception',
+    'lib/skincare-pharmacy-shelves-c': 'lib/nn-skincare-pharmacy', 'lib/skincare-pharmacy-shelves': 'lib/nn-skincare-pharmacy',
+    'lib/certificates-wall': 'lib/dha-consultation-room', 'lib/laser-room-c': 'lib/dha-laser-suite', 'lib/laser-room': 'lib/dha-laser-suite',
+}
+V2_DROP = {'lib/green-kurta-moss-wall-dha', 'lib/dha-reception-moss-wall', 'lib/dha-reception-moss-wall-c', 'lib/skincare-pharmacy-shelves-c',
+           'lib/certificates-wall', 'lib/gold-sign-moss-wall'}
+CUR = {'v': None}
+
 def img(p, small=False):
+    if CUR['v'] == '2':
+        p = V2_SWAP.get(p, p)
     if small and exists(p + '-sm.webp'):
         return '/assets/' + p + '-sm.webp'
     return '/assets/' + p + '.webp'
@@ -89,8 +103,12 @@ PAGES = [
 
 def build_variant(v):
     pub = PUB[v]; base = '/v%s/' % pub
+    CUR['v'] = v
+    EVD = ev_data(v, base)
+    if v == '2':
+        EVD['gallery'] = [dict(g, items=[[V2_SWAP.get(p, p), c] for p, c in g['items'] if p not in V2_DROP]) for g in EVD['gallery']]
     ctx = dict(v=v, vpub=pub, V=VARIANTS[v], base=base, ALLV=ALLV, CAT=CAT, TX=TX, BY=BY,
-               EV=ev_data(v, base), year=2026)
+               EV=EVD, year=2026, V2_DROP=V2_DROP)
     for tpl, out, key, title, desc in PAGES:
         t = env.get_template('v%s/%s' % (v, tpl)) if os.path.exists(os.path.join(ROOT, 'build/templates/v%s/%s' % (v, tpl))) else env.get_template('pages/' + tpl)
         write('v%s/%s' % (pub, out), t.render(page=key, path=out, title=title, desc=desc, **ctx))
@@ -177,6 +195,7 @@ if __name__ == '__main__':
     only = sys.argv[1:] or ['1', '2', '4']
     for v in only:
         if v == '3': v = '4'
+        CUR['v'] = None
         if v == '1':
             patch_v1()
             build_v1()

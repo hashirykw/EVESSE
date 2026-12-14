@@ -1,0 +1,17 @@
+{# gallery wheel — the clinic photos stand on a ring around you; scrolling turns the ring #}
+{% set WHEEL = [] %}{% for lab, key, items in C.GALLERY if key in ('dha', 'north') %}{% for p, c in items if p not in V2_DROP and p.startswith('lib/') %}{% set _ = WHEEL.append((p, c, lab)) %}{% endfor %}{% endfor %}
+{% set W2 = [] %}{% for k in range(18) %}{% set _ = W2.append(WHEEL[(k * 5) % WHEEL|length]) %}{% endfor %}
+<section class="sec v2-wheel" aria-labelledby="wh-h">
+  <div class="wrap">
+    <div class="ev-fan__bar">
+      {% if page == 'gallery' %}<div class="stack-sm"><span class="eyebrow">Both clinics</span><h2 id="wh-h" class="h-lg v2-title">Turn the <i class="acc-word">room</i></h2></div>{% else %}<div class="stack-sm"><span class="eyebrow">Gallery</span><h2 id="wh-h" class="h-lg v2-title">Inside <i class="acc-word">Evessé</i></h2></div>{% endif %}
+      <p class="v2-wheel__hint"><span class="v2-wheel__dot" aria-hidden="true"></span>Scroll to turn the room</p>
+    </div>
+  </div>
+  <div class="v2-wheel__stage" aria-hidden="true">
+    <div class="v2-wheel__ring">
+      {% for p, c, lab in W2 %}<figure class="v2-wheel__p"><img src="{{ img(p, True) }}" alt="" loading="lazy" decoding="async"><figcaption><small>{{ lab }}</small>{{ c }}</figcaption></figure>{% endfor %}
+    </div>
+  </div>
+  <ul class="sr">{% for p, c, lab in W2 %}<li>{{ c }} — {{ lab }}</li>{% endfor %}</ul>
+</section>
