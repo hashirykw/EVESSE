@@ -1,0 +1,37 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="_base.css">
+<style>
+/* Variant 1 — oxblood card stock, gold foil, Cormorant + Allura (the original site) */
+body { background: radial-gradient(70% 95% at 50% 46%, #5a1520 0%, #3a0b12 46%, #1d0508 100%); color: #f3ebe1; font-family: "Jost", sans-serif; }
+body::before { content: ""; position: absolute; inset: 0; z-index: -1; background: url("/assets/img/skin-macro.webp") center / cover; opacity: .09; mix-blend-mode: soft-light; }
+body::after { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(38% 46% at 50% 44%, rgba(200, 161, 101, .2), transparent 70%); }
+.card { position: absolute; inset: 22px; border: 1px solid rgba(200, 161, 101, .55); }
+.card::before { content: ""; position: absolute; inset: 6px; border: 1px solid rgba(200, 161, 101, .22); }
+.card i { position: absolute; width: 10px; height: 10px; background: #c8a165; rotate: 45deg; }
+.card i:nth-child(1) { left: -5px; top: -5px; } .card i:nth-child(2) { right: -5px; top: -5px; } .card i:nth-child(3) { left: -5px; bottom: -5px; } .card i:nth-child(4) { right: -5px; bottom: -5px; }
+.in { display: grid; justify-items: center; gap: 0; width: 540px; }
+.wm { width: 300px; background: linear-gradient(170deg, #f3dca8 0%, #c8a165 38%, #9c7a45 62%, #e9cf98 100%); filter: drop-shadow(0 6px 14px rgba(0, 0, 0, .45)); }
+.k { margin-top: 16px; font: 500 13px/1 "Jost"; letter-spacing: .38em; text-transform: uppercase; color: #e5d2b6; padding-left: .38em; }
+.orn { display: flex; align-items: center; gap: 12px; margin: 26px 0 18px; }
+.orn b { width: 70px; height: 1px; background: linear-gradient(90deg, transparent, #c8a165); } .orn b + i + b { transform: scaleX(-1); }
+.orn i { width: 7px; height: 7px; rotate: 45deg; border: 1px solid #c8a165; }
+h1 { margin: 0; font: 500 64px/1 "Cormorant Garamond"; letter-spacing: -.01em; color: #f6eee3; }
+h2 { margin: 2px 0 0; font: 400 66px/1.05 "Allura"; color: #d7b377; background: linear-gradient(170deg, #f1d79f, #c8a165 55%, #a8834c); -webkit-background-clip: text; background-clip: text; color: transparent; padding: 0 10px; }
+.who { margin-top: 30px; padding-top: 18px; border-top: 1px solid rgba(200, 161, 101, .35); display: grid; gap: 8px; }
+.who b { font: 500 15px/1 "Jost"; letter-spacing: .26em; text-transform: uppercase; color: #f3ebe1; }
+.who span { font: 400 15px/1 "Jost"; letter-spacing: .08em; color: #cdb89b; }
+.arch { width: 222px; height: 400px; border-radius: 111px 111px 10px 10px; padding: 7px; border: 1px solid rgba(200, 161, 101, .7); box-shadow: 0 30px 50px -20px rgba(0, 0, 0, .7); }
+.arch .ph { width: 100%; height: 100%; border-radius: 104px 104px 5px 5px; }
+.arch figcaption { position: absolute; left: 50%; bottom: -34px; translate: -50% 0; white-space: nowrap; font: 500 11px/1 "Jost"; letter-spacing: .3em; text-transform: uppercase; color: #d9bd8c; }
+</style></head><body>
+<div class="card"><i></i><i></i><i></i><i></i></div>
+<figure class="flank flank--l arch" style="margin:0"><div class="ph"><img src="/assets/img/dr-desk.webp" style="object-position:50% 22%"></div><figcaption>Dr Faria Khan</figcaption></figure>
+<figure class="flank flank--r arch" style="margin:0"><div class="ph"><img src="/assets/lib/dha-stone-wall-reception.webp" style="object-position:62% 50%"></div><figcaption>DHA · North Nazimabad</figcaption></figure>
+<div class="safe"><div class="in">
+  <span class="wm" role="img" aria-label="Evessé"></span>
+  <span class="k">Skin &amp; Aesthetic Clinic</span>
+  <span class="orn"><b></b><i></i><b></b></span>
+  <h1>Dermatology first.</h1>
+  <h2>Beauty follows</h2>
+  <div class="who"><b>Dr Faria Khan</b><span>Consultant Dermatologist · Karachi</span></div>
+</div></div>
+</body></html>

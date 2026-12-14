@@ -1,0 +1,39 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="_base.css">
+<style>
+/* Variant 3 — Sage Glass: sage paper, smoked glass, Bodoni Moda + Raleway + Saint Delafield, the round E badge */
+body { background: #4b5552; color: #f4f2ec; font-family: "Raleway", sans-serif; }
+body::before { content: ""; position: absolute; inset: 0; z-index: -1; background: url("/assets/gen/v4-sage-paper.webp") center / cover; opacity: .95; }
+body::after { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(46% 62% at 50% 48%, rgba(120, 136, 128, .35), transparent 70%), radial-gradient(120% 120% at 50% 50%, transparent 55%, rgba(24, 30, 28, .55)); }
+.badge { width: 112px; height: 112px; border-radius: 50%; box-shadow: 0 0 0 1px rgba(241, 244, 242, .35), 0 0 0 8px rgba(241, 244, 242, .07), 0 22px 40px -16px rgba(10, 14, 13, .9); }
+.in { display: grid; justify-items: center; width: 560px; }
+.s { margin-top: 26px; font: 400 54px/1 "Saint Delafield"; color: #f4f2ec; margin-bottom: -22px; position: relative; z-index: 1; padding-left: 40px; }
+h1 { margin: 0; font: 500 92px/1 "Bodoni Moda"; letter-spacing: -.01em; text-transform: uppercase; color: #f6f4ee; text-shadow: 0 2px 24px rgba(20, 26, 24, .35); white-space: nowrap; }
+.cred { margin-top: 18px; display: flex; align-items: center; gap: 14px; font: 600 12px/1 "Raleway"; letter-spacing: .26em; text-transform: uppercase; color: rgba(241, 244, 242, .8); }
+.cred b { font-weight: 700; color: #bfe6d6; }
+.cred i { width: 6px; height: 6px; border-radius: 50%; background: #bfe6d6; box-shadow: 0 0 0 3px rgba(191, 230, 214, .22); }
+.cred s { width: 34px; height: 1px; background: rgba(241, 244, 242, .4); text-decoration: none; }
+.key { margin-top: 30px; display: inline-flex; align-items: center; gap: 12px; height: 54px; padding: 0 10px 0 8px; border-radius: 14px; background: linear-gradient(180deg, rgba(255, 255, 255, .17), rgba(255, 255, 255, .07)); border: 1px solid rgba(255, 255, 255, .26); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25), 0 16px 30px -16px rgba(10, 14, 13, .8); }
+.key em { width: 40px; height: 40px; border-radius: 11px; display: grid; place-items: center; background: linear-gradient(180deg, #f1f4f2, #d6deda); color: #3e4744; }
+.key em svg { width: 24px; height: 24px; }
+.key span { font: 700 12px/1 "Raleway"; letter-spacing: .2em; text-transform: uppercase; color: #f1f4f2; }
+.key u { width: 30px; height: 30px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .3); display: grid; place-items: center; text-decoration: none; }
+.key u svg { width: 13px; height: 13px; }
+.plate { width: 224px; height: 430px; padding: 8px; border-radius: 24px; background: linear-gradient(180deg, rgba(64, 74, 71, .55), rgba(38, 45, 43, .6)); border: 1px solid rgba(241, 244, 242, .26); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), 0 40px 60px -30px rgba(10, 14, 13, .95); }
+.plate .ph { width: 100%; height: 100%; border-radius: 17px; }
+.plate .ph::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20, 26, 24, .3), transparent 26%, transparent 55%, rgba(20, 26, 24, .7)); }
+.tag { position: absolute; z-index: 1; left: 18px; top: 18px; display: inline-flex; align-items: center; gap: 7px; height: 26px; padding: 0 10px; border-radius: 8px; background: rgba(38, 45, 43, .72); border: 1px solid rgba(241, 244, 242, .26); font: 700 9px/1 "Jost"; letter-spacing: .18em; text-transform: uppercase; color: #f1f4f2; }
+.tag i { width: 5px; height: 5px; border-radius: 50%; background: #bfe6d6; }
+.cap { position: absolute; z-index: 1; left: 16px; right: 16px; bottom: 16px; padding: 11px 12px; border-radius: 13px; background: rgba(38, 45, 43, .62); border: 1px solid rgba(241, 244, 242, .26); backdrop-filter: blur(10px); }
+.cap b { display: block; font: 600 17px/1.05 "Bodoni Moda"; text-transform: uppercase; color: #fff; }
+.cap small { display: block; margin-top: 6px; font: 700 8.5px/1 "Jost"; letter-spacing: .2em; text-transform: uppercase; color: #bfe6d6; }
+</style></head><body>
+<figure class="flank flank--l plate" style="margin:0"><div class="ph"><img src="/assets/img/dr-reception.webp" style="object-position:58% 30%"></div><span class="tag"><i></i>Founder</span><div class="cap"><b>Dr Faria Khan</b><small>Consultant Dermatologist</small></div></figure>
+<figure class="flank flank--r plate" style="margin:0"><div class="ph"><img src="/assets/lib/dha-stone-wall-reception.webp" style="object-position:66% 50%"></div><span class="tag"><i></i>Two clinics</span><div class="cap"><b>Evessé Karachi</b><small>DHA · North Nazimabad</small></div></figure>
+<div class="safe"><div class="in">
+  <img class="badge" src="/assets/img/logo-badge.webp" alt="">
+  <span class="s">the art of</span>
+  <h1>Good Skin</h1>
+  <p class="cred"><s></s>Dr Faria Khan<i></i><b>11+ years</b>&nbsp;in dermatology<s></s></p>
+  <span class="key"><em><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 27c-3.6-4.4-8-8.8-8-13.6a8 8 0 0 1 16 0C24 18.2 19.6 22.6 16 27z"/><circle cx="16" cy="13.4" r="3"/></svg></em><span>DHA Phase 6 · North Nazimabad</span><u><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></u></span>
+</div></div>
+</body></html>
