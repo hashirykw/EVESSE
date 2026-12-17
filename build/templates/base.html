@@ -34,34 +34,36 @@
 {% if v == '4' %}<link rel="preload" href="/assets/fonts/bodoni-moda.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/raleway.woff2" as="font" type="font/woff2" crossorigin>{% endif %}
 {% if v == '2' %}<link rel="preload" href="/assets/fonts/playfair.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/playfair-italic.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/allura.woff2" as="font" type="font/woff2" crossorigin>{% else %}<link rel="preload" href="/assets/fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>{% endif %}
 <link rel="stylesheet" href="{{ ver('/assets/shared/ev-base.css') }}">
-{% if v == '4' %}
+{% if vpub == '4' %}
 <link rel="stylesheet" id="ev-tone-css" href="{{ ver('/assets/v4/v4-olive.css') }}" data-olive="{{ ver('/assets/v4/v4-olive.css') }}" data-charcoal="{{ ver('/assets/v4/v4-charcoal.css') }}">
 <script>(function(){var d=document.documentElement,t='olive';try{t=localStorage.getItem('ev-tone')==='charcoal'?'charcoal':'olive'}catch(e){}d.dataset.tone=t;if(t==='charcoal'){var l=document.getElementById('ev-tone-css');l.href=l.dataset.charcoal}})()</script>
 {% else %}
-<link rel="stylesheet" href="{{ ver('/assets/v' ~ v ~ '/v' ~ v ~ '.css') }}">
+{% for css in V.css or ['/assets/v' ~ v ~ '/v' ~ v ~ '.css'] %}
+<link rel="stylesheet" href="{{ ver(css) }}">
+{% endfor %}
 {% endif %}
 <script>document.documentElement.classList.replace('no-js','js')</script>
 {% block head %}{% endblock %}
 </head>
 <body class="pg-{{ page }}">
 <a class="skip" href="#main">Skip to content</a>
-{% include 'v' ~ v ~ '/preloader.html' ignore missing %}
-{% include ['v' ~ v ~ '/nav.html', 'partials/nav.html'] %}
+{% include tset ~ '/preloader.html' ignore missing %}
+{% include [tset ~ '/nav.html', 'partials/nav.html'] %}
 <main id="main">
 {% block main %}{% endblock %}
 </main>
-{% include 'v' ~ v ~ '/footer.html' %}
+{% include tset ~ '/footer.html' %}
 {% include 'partials/chat.html' %}
 {% include 'partials/finder.html' %}
 {% include 'partials/lightbox.html' %}
 {% include 'partials/switcher.html' %}
-{% include ['v' ~ v ~ '/dock.html', 'partials/dock.html'] %}
+{% include [tset ~ '/dock.html', 'partials/dock.html'] %}
 <script src="{{ ver('/assets/vendor/lenis.min.js') }}" defer></script>
 <script src="{{ ver('/assets/vendor/gsap.min.js') }}" defer></script>
 <script src="{{ ver('/assets/vendor/ScrollTrigger.min.js') }}" defer></script>
 <script>window.EV={{ EV|tojs|safe }};</script>
-<script src="{{ ver('/assets/shared/ev-core.js') }}" defer></script>
-<script src="{{ ver('/assets/v' ~ v ~ '/v' ~ v ~ '.js') }}" {% if v != '2' %}type="module"{% else %}type="module"{% endif %}></script>
+<script src="{{ ver(V.core or '/assets/shared/ev-core.js') }}" defer></script>
+<script src="{{ ver(V.js or '/assets/v' ~ v ~ '/v' ~ v ~ '.js') }}" type="module"></script>
 {% block scripts %}{% endblock %}
 </body>
 </html>

@@ -1,0 +1,90 @@
+{# shared pieces for the V4 treatments page and the single-treatment pages #}
+{% from 'partials/icons.html' import i %}
+{% from 'partials/icons3d.html' import i3 %}
+
+{# face and body areas → treatments (slugs); used for "browse by area" #}
+{% set AREAS = [
+  ('eyes', 'Eyes & under-eye', 'c-concerns', ['dark-circles', 'polynucleotides', 'botox', 'upper-blepharoplasty', 'lower-blepharoplasty', 'prx-t33']),
+  ('forehead', 'Forehead & brows', 'c-injectables', ['botox', 'emface', 'ultherapy', 'fotona', 'profhilo']),
+  ('cheeks', 'Cheeks & mid-face', 'c-skin', ['fillers', 'profhilo', 'thread-lift', 'emface', 'sofwave', 'fat-grafting']),
+  ('acne', 'Acne & scars', 'c-concerns', ['acne-scars', 'microneedling', 'morpheus8', 'co2-laser', 'medical-dermatology', 'hydrafacial']),
+  ('pigment', 'Pigmentation & tone', 'c-skin', ['pigmentation', 'q-switch-laser', 'sylfirm-x', 'prx-t33', 'hydrafacial']),
+  ('nose', 'Nose & pores', 'c-skin', ['pores', 'hydrafacial', 'rhinoplasty', 'morpheus8']),
+  ('lips', 'Lips', 'c-injectables', ['lip-fillers', 'fillers']),
+  ('jaw', 'Jawline & chin', 'c-lift', ['hifu', 'thread-lift', 'fillers', 'endolift', 'morpheus8', 'sofwave']),
+  ('neck', 'Neck', 'c-lift', ['ultherapy', 'sofwave', 'hifu', 'fotona', 'profhilo']),
+  ('glow', 'Glow & hydration', 'c-skin', ['hydrafacial', 'profhilo', 'prx-t33', 'polynucleotides', 'bridal-skin', 'iv-wellness']),
+  ('hair', 'Hair & scalp', 'c-hair', ['hair-transplant', 'regenera-activa', 'exosomes', 'laser-hair-removal']),
+  ('body', 'Body & shape', 'c-body', ['coolsculpting', 'emsculpt-neo', 'liposuction', 'medical-weight-loss', 'laser-hair-removal']),
+] %}
+
+{# a real clinic photo for each category, shown beside the treatment's own picture #}
+{% set CATPIC = {
+  'skin': ('lib/neha-yousuf-at-evesse-c', 'A skin session at Evessé'),
+  'concerns': ('lib/q-switch-laser-close-c', 'Laser care for pigment and scars'),
+  'injectables': ('img/dr-injector', 'Dr Faria preparing an injectable'),
+  'lift': ('lib/hifu-with-patient-c', 'A HIFU lifting session'),
+  'hair': ('img/hair-exam', 'Hair and scalp examination'),
+  'body': ('lib/dha-best-version-room', 'The treatment suite'),
+  'wellness': ('lib/dha-procedure-corridor', 'The Lumière room'),
+  'surgical': ('lib/dha-certificates-wall', 'Dr Faria’s certifications'),
+} %}
+
+{% macro arrow() %}<i class="v4-mbook__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i>{% endmacro %}
+
+{# treatment card #}
+{% macro card(t, CAT, areas='') %}
+<article class="v4t-card" data-cat="{{ t.cat }}" data-slug="{{ t.slug }}" data-areas="{{ areas }}" data-name="{{ t.name }}" data-kw="{{ t.slug|replace('-', ' ') }} {{ t.card }}">
+  <button class="v4t-card__open" type="button" data-tx="{{ t.slug }}" aria-label="{{ t.name }} — see details">
+    <span class="v4t-card__img"><img src="{{ img(t.img, True) }}" alt="" loading="lazy"><span class="v4t-card__cat"><i class="v4t-card__ic">{{ i3('c-' ~ t.cat) }}</i>{{ CAT[t.cat][0] }}</span></span>
+    <span class="v4t-card__b">
+      <b>{{ t.name }}</b>
+      <span class="v4t-card__tag">{{ t.tag }}</span>
+      <span class="v4t-card__chips">{% for k, val in t.chips[:2] %}<span><small>{{ k }}</small>{{ val }}</span>{% endfor %}</span>
+    </span>
+  </button>
+  <span class="v4t-card__go"><span>Details</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+</article>
+{% endmacro %}
+
+{# popup content for one treatment, kept in a template until opened #}
+{% macro tpl(t, CAT, base) %}{% set pic = CATPIC[t.cat] %}
+<template id="tx-{{ t.slug }}">
+  <div class="v4t-m__media">
+    <figure class="v4t-m__ph v4t-m__ph--a"><img src="{{ img(t.img) }}" alt="{{ t.name }}"><figcaption>{{ t.card }}</figcaption></figure>
+    <figure class="v4t-m__ph v4t-m__ph--b"><img src="{{ img(pic[0] if pic[0] != t.img else 'lib/dha-stone-wall-reception', True) }}" alt="{{ pic[1] }}"><figcaption>{{ pic[1] }}</figcaption></figure>
+  </div>
+  <div class="v4t-m__body">
+    <span class="v4t-m__cat"><i class="v4t-card__ic">{{ i3('c-' ~ t.cat) }}</i>{{ CAT[t.cat][0] }}</span>
+    <h3 class="v4t-m__h">{{ t.name }}</h3>
+    <p class="v4t-m__tag">{{ t.tag }}</p>
+    <p class="v4t-m__intro">{{ t.intro }}</p>
+    <ul class="v4t-m__chips">{% for k, val in t.chips %}<li><small>{{ k }}</small><b>{{ val }}</b></li>{% endfor %}</ul>
+    <div class="v4t-m__facts">
+      {% for k, val in t.facts %}<details{% if loop.first %} open{% endif %}><summary><span>{{ k }}</span><i aria-hidden="true"></i></summary><p>{{ val }}</p></details>{% endfor %}
+      {% for q, a in t.faqs %}<details><summary><span>{{ q }}</span><i aria-hidden="true"></i></summary><p>{{ a }}</p></details>{% endfor %}
+    </div>
+    <p class="v4t-m__note">Every plan is set by Dr Faria Khan after a consultation — {{ C.DOCTOR.years }} years in dermatology.</p>
+    <div class="v4t-m__act">
+      <a class="v4s-key v4s-key--on" href="{{ base }}book.html?t={{ t.slug }}" data-cue="chime"><i>{{ i3('calendar') }}</i><span>Book this</span></a>
+      <a class="v4s-key" href="https://wa.me/{{ C.BRANCHES[0].wa }}?text={{ ('Hello Evessé, I would like to know more about ' ~ t.name ~ '.')|urlencode }}" target="_blank" rel="noopener"><i>{{ i3('wa') }}</i><span>Ask on WhatsApp</span></a>
+      <a class="v4s-key" href="{{ base }}treatments/{{ t.slug }}.html"><i>{{ i3('steth') }}</i><span>Full page</span></a>
+    </div>
+  </div>
+</template>
+{% endmacro %}
+
+{# the popup shell #}
+{% macro modal() %}
+<div class="v4t-m" hidden role="dialog" aria-modal="true" aria-label="Treatment details">
+  <div class="v4t-m__box">
+    <div class="v4t-m__top">
+      <button class="v4t-m__nav" type="button" data-txnav="-1" aria-label="Previous treatment"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <span class="v4t-m__pos"></span>
+      <button class="v4t-m__nav" type="button" data-txnav="1" aria-label="Next treatment"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="v4t-m__x" type="button" aria-label="Close">{{ i('close') }}</button>
+    </div>
+    <div class="v4t-m__in" data-lenis-prevent></div>
+  </div>
+</div>
+{% endmacro %}

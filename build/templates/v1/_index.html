@@ -4,7 +4,7 @@
   <div class="wrap">
     <h2 id="all-title" style="margin-bottom:1.4rem">Every <span class="script">treatment</span></h2>
     <div class="ev-tfilter" role="group" aria-label="Filter treatments">
-      <button type="button" data-tcat="all" aria-pressed="true">All {{ TX|length }}</button>
+      <button type="button" data-tcat="all" aria-pressed="true">All</button>
       {% for k, n, d in C.CATEGORIES %}<button type="button" data-tcat="{{ k }}" aria-pressed="false">{{ n }}</button>{% endfor %}
       <label><span class="sr">Search treatments</span>{{ i('search') }}<input type="search" placeholder="Search — e.g. melasma, lips, hair"></label>
     </div>

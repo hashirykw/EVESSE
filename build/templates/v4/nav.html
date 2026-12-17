@@ -21,7 +21,7 @@
           </div>
         </li>
         <li><a href="{{ base }}about.html" {% if page == 'about' %}aria-current="page"{% endif %}><i class="nav-ic">{{ i('doctor') }}</i>Dr Faria</a></li>
-        <li><a href="{{ base }}clinics.html" {% if page == 'clinics' %}aria-current="page"{% endif %}><i class="nav-ic">{{ i('clinic') }}</i>Clinics</a></li>
+        <li><a href="{{ base }}clinics.html" {% if page == 'clinics' %}aria-current="page"{% endif %}><i class="nav-ic">{{ i('clinic') }}</i>Locations</a></li>
         <li><a href="{{ base }}celebrities.html" {% if page == 'celebrities' %}aria-current="page"{% endif %}><i class="nav-ic">{{ i('star') }}</i>Celebrities</a></li>
         <li><a href="{{ base }}media.html" {% if page == 'media' %}aria-current="page"{% endif %}><i class="nav-ic">{{ i('tv') }}</i>Media</a></li>
       </ul>
@@ -46,9 +46,9 @@
 </header>
 <div class="ev-menu v4-menu" role="dialog" aria-label="Menu">
   <a class="ev-menu__l" href="{{ base }}"><i class="v4-menu__ic">{{ i3('home') }}</i><span>Home</span><small>Evessé</small></a>
-  <a class="ev-menu__l" href="{{ base }}treatments.html"><i class="v4-menu__ic">{{ i3('steth') }}</i><span>Treatments</span><small>{{ TX|length }}</small></a>
+  <a class="ev-menu__l" href="{{ base }}treatments.html"><i class="v4-menu__ic">{{ i3('steth') }}</i><span>Treatments</span><small>{{ C.TREATMENT_TOTAL }}</small></a>
   <a class="ev-menu__l" href="{{ base }}about.html"><i class="v4-menu__ic">{{ i3('doctor') }}</i><span>Dr Faria</span><small>About</small></a>
-  <a class="ev-menu__l" href="{{ base }}clinics.html"><i class="v4-menu__ic">{{ i3('clinic') }}</i><span>Clinics</span><small>DHA · North</small></a>
+  <a class="ev-menu__l" href="{{ base }}clinics.html"><i class="v4-menu__ic">{{ i3('clinic') }}</i><span>Locations</span><small>DHA · North</small></a>
   <a class="ev-menu__l" href="{{ base }}celebrities.html"><i class="v4-menu__ic">{{ i3('star') }}</i><span>Celebrities</span><small>Portfolio</small></a>
   <a class="ev-menu__l" href="{{ base }}gallery.html"><i class="v4-menu__ic">{{ i3('camera') }}</i><span>Gallery</span><small>Inside</small></a>
   <a class="ev-menu__l" href="{{ base }}media.html"><i class="v4-menu__ic">{{ i3('tv') }}</i><span>Media</span><small>TV</small></a>

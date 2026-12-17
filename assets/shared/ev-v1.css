@@ -269,3 +269,38 @@
 .ev1 .sr, .sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 .ev-tcard__go svg { width: 14px; height: 14px; }
+
+/* landmark line under an address, and Google reviews as plain cards */
+.ev-lm { display: block; margin-top: .3rem; font-style: normal; font-size: .86em; letter-spacing: .02em; color: var(--acc, var(--color-accent, currentColor)); }
+.ev-rv__sum { margin: 0; font-size: .98rem; color: var(--ink2, inherit); }
+.ev-rv__sum b { font-size: 1.5em; font-weight: 600; margin-right: .15em; }
+.ev-rv__sum a { text-underline-offset: .2em; }
+.ev-rv { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.ev-rv__c { margin: 0; display: flex; flex-direction: column; gap: .8rem; padding: 1.4rem 1.5rem 1.3rem; border-radius: 18px; border: 1px solid var(--line, rgba(0, 0, 0, .12)); background: var(--paper, rgba(255, 255, 255, .55)); }
+.ev-rv__s { color: #b8862f; letter-spacing: .12em; font-size: .95rem; line-height: 1; }
+.ev-rv__c blockquote { margin: 0; font: inherit; font-size: 1.02rem; line-height: 1.55; flex: 1; }
+.ev-rv__c figcaption { display: grid; gap: .1rem; font-size: .88rem; }
+.ev-rv__c figcaption b { font-weight: 600; font-size: 1rem; }
+.ev-rv__c figcaption span { color: var(--ink2, inherit); }
+@media (max-width: 900px) { .ev-rv { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(82vw, 340px); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: .6rem; } .ev-rv__c { scroll-snap-align: start; } }
+
+/* clinic facts on the original pages */
+.branch__lm { margin: 0; font-size: .92rem; color: var(--color-gilt-hi); }
+.branch__slots { margin: 0; font-size: .86rem; color: var(--color-cream-2); }
+.foot-lm { color: var(--color-cream-2); font-size: .8rem; }
+.v1-stats { list-style: none; margin: 1.8rem 0 0; padding: 0; display: grid; grid-template-columns: auto auto minmax(0, 1fr); gap: .6rem 2.2rem; }
+.v1-stats li { display: grid; gap: .15rem; align-content: start; }
+.v1-stats b { font-family: var(--font-display); font-size: clamp(1.8rem, 1.4rem + 1.4vw, 2.6rem); font-weight: 600; line-height: 1; color: var(--color-gilt-hi); white-space: nowrap; }
+.v1-stats span { font-size: .86rem; line-height: 1.4; color: var(--color-cream-2); }
+.values--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.tx-rows strong a { color: inherit; text-decoration: none; }
+.tx-rows strong a:hover { color: var(--color-accent); text-decoration: underline; text-underline-offset: .2em; }
+@media (max-width: 900px) { .values--3 { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 560px) { .v1-stats { grid-template-columns: auto 1fr; } .v1-stats li:last-child { grid-column: 1 / -1; } }
+.page-hero .lede + .label { margin-top: 1.4rem; line-height: 1.7; }
+#reviews h2 .script { color: var(--color-accent); }
+@media (max-width: 640px) {
+  .foot-lm, .footer__cols li br { display: none; }
+  .footer .footer__cols > div:last-child li:nth-child(2)::after { display: block; }
+  .footer .footer__cols > div:last-child li:nth-last-child(2)::after { display: none; }
+}

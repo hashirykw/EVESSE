@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% from 'pages/_m.html' import cta, fan %}
+{% from 'pages/_m.html' import cta, fan, reviews %}
 {% from 'partials/icons.html' import i %}
 {% from 'partials/icons3d.html' import i3 %}
 {% from 'v2/_ui.html' import key, go, clinic %}
@@ -100,7 +100,8 @@
     </div>
     <div class="v2-meet__txt">
       <h2 id="meet-h" class="v2-h"><span class="v2-h__s">meet</span><span class="v2-h__b">Dr Faria Khan</span></h2>
-      <ol class="v2-meet__ol">{% for r in C.DOCTOR.roles[:3] %}<li><i>{{ '%02d'|format(loop.index) }}</i>{{ r }}</li>{% endfor %}</ol>
+      <ol class="v2-meet__ol">{% for r in ['Consultant Dermatologist', 'American Board Certified Aesthetic Physician', C.DOCTOR.roles[1]] %}<li><i>{{ '%02d'|format(loop.index) }}</i>{{ r }}</li>{% endfor %}</ol>
+      <p class="v2-cred"><span>MBBS · Dow</span><i aria-hidden="true"></i><span>MCPS · Dermatology</span><i aria-hidden="true"></i><span>MHPE · AKUH</span></p>
       <div class="v2-meet__path v2-glass">
         <div class="v2-stats__top"><span class="v2-live"><i aria-hidden="true"></i>Trained in Pakistan</span><span>{{ C.DOCTOR.years }} years in dermatology</span></div>
         <ul>{% for place, what in C.DOCTOR.timeline[:3] %}<li><b>{{ place }}</b><span>{{ what }}</span></li>{% endfor %}</ul>
@@ -133,7 +134,7 @@
   <div class="wrap stack-lg">
     <div class="stack-sm" data-rv style="text-align:center;justify-items:center;display:grid"><span class="eyebrow">How it works</span><h2 class="h-lg v2-title">Stop <i class="acc-word">guessing</i> your skin</h2></div>
     <ol class="v2-steps__row">
-      {% for n, h, p in [('01','Diagnose','A dermatologist looks at your skin, history and goals — and names the real cause.'),('02','Treat','A written plan with the right treatment, the right number of sessions and honest expectations.'),('03','Maintain','Aftercare, home routine and follow-ups, so results last.')] %}
+      {% for n, h, p in [('01','Diagnose','A dermatologist looks at your skin, history and goals — and names the real cause.'),('02','Treat','A written plan with the right treatment, the right number of sessions and honest expectations.'),('03','Maintain','24-hour aftercare supervision on WhatsApp, a home routine and follow-ups, so results last.')] %}
       <li class="v2-paper" data-rv="{{ loop.index0 * 110 }}"><img class="v2-paper__pin" src="{{ img('gen/b3-branch-right' if loop.index is odd else 'gen/b3-branch-left', True) }}" alt="" aria-hidden="true"><b>{{ n }}</b><h3>{{ h }}</h3><p>{{ p }}</p></li>
       {% endfor %}
     </ol>
@@ -149,7 +150,9 @@
       <ul class="v2-promise">
         <li>Dermatologist-led, from first look to follow-up</li>
         <li>Evidence over trends</li>
+        <li>World-class, FDA-approved devices</li>
         <li>Genuine products and single-use tips</li>
+        <li>24-hour aftercare supervision on WhatsApp</li>
         <li>Private and discreet</li>
         <li>A plan, not a sales pitch</li>
       </ul>
@@ -182,7 +185,7 @@
   <div class="wrap stack-lg">
     <div class="ev-fan__bar">
       <div class="stack-sm"><span class="eyebrow">Categories</span><h2 id="cat-h" class="h-lg v2-title">Find your <i class="acc-word">treatment</i></h2></div>
-      {{ key(base ~ 'treatments.html', 'steth', 'All ' ~ TX|length ~ ' treatments') }}
+      {{ key(base ~ 'treatments.html', 'steth', 'All ' ~ C.TREATMENT_TOTAL ~ ' treatments') }}
     </div>
     <div class="v2-cc-grid">
       {% for k, name, desc in C.CATEGORIES %}{% set txs = TX|selectattr('cat', 'equalto', k)|list %}
@@ -211,10 +214,15 @@
 {% include 'v2/_wheel.html' %}
 <div class="v2-fanwrap">{{ fan('Browse by <i class="acc-word">set</i>', 'The deck', base) }}</div>
 
+{# ── reviews ── #}
+<section class="sec sec--tight" id="reviews" aria-labelledby="rv-h">
+  <div class="wrap stack-lg"><div class="stack-sm"><span class="eyebrow">Patient reviews</span><h2 id="rv-h" class="h-lg v2-title">In their own <i class="acc-word">words</i></h2></div>{{ reviews(C) }}</div>
+</section>
+
 {# ── the two clinics ── #}
 <section class="sec sec--tight v2-clinics" aria-labelledby="cl-h">
   <div class="wrap stack-lg">
-    <div class="ev-fan__bar"><div class="stack-sm"><span class="eyebrow">Two clinics</span><h2 id="cl-h" class="h-lg v2-title">Closer to <i class="acc-word">home</i></h2></div>{{ key('', 'pin', 'Find my nearest', '', 'data-find-branch', 'button') }}</div>
+    <div class="ev-fan__bar"><div class="stack-sm"><span class="eyebrow">Two locations</span><h2 id="cl-h" class="h-lg v2-title">Closer to <i class="acc-word">home</i></h2></div>{{ key('', 'pin', 'Find my nearest', '', 'data-find-branch', 'button') }}</div>
     <div class="v2-clinics__grid">{% for b in C.BRANCHES %}{{ clinic(b, base) }}{% endfor %}</div>
   </div>
 </section>

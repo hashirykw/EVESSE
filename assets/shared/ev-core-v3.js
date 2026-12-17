@@ -306,13 +306,17 @@
         return '<b>' + t.name + '</b> — ' + (t.tag || t.card) + (c ? '<ul class="ev-recs">' + c + '</ul>' : '') + extra + '<br>Full details: ' + tLink(t) + '. Dr Faria confirms the plan at your consultation.';
       }
       if (has(q, ['where', 'address', 'location', 'located', 'kahan', 'kidhar', 'branch', 'branches', 'clinic', 'clinics', 'map', 'directions', 'dha', 'north', 'nazimabad', 'bukhari', 'near', 'nearest']))
-        return 'Evessé has two clinics in Karachi:<ul class="ev-recs">' + B.map(b => '<li><b>' + b.name + '</b> — ' + (b.addr || b.short) + ' · <a href="' + b.map + '" target="_blank" rel="noopener">Directions</a> · ' + b.phones[0] + '</li>').join('') + '</ul>Same doctor, same standard at both.';
+        return 'Evessé has two locations in Karachi:<ul class="ev-recs">' + B.map(b => '<li><b>' + b.name + '</b> — ' + (b.addr || b.short) + (b.landmark ? ' · ' + b.landmark : '') + ' · <a href="' + b.map + '" target="_blank" rel="noopener">Directions</a> · ' + b.phones[0] + '</li>').join('') + '</ul>Same doctor, same standard at both.';
       if (has(q, ['time', 'timing', 'timings', 'hours', 'open', 'opening', 'close', 'closing', 'sunday', 'saturday', 'today', 'kab', 'appointment', 'appointments', 'available', 'availability', 'slot', 'slots']))
-        return 'Appointments are confirmed by the team on WhatsApp so you get a time that suits you. Message <b>DHA Phase 6</b> on <a href="https://wa.me/' + B[0].wa + '" target="_blank" rel="noopener">' + B[0].phones[0] + '</a>' + (B[1] ? ' or <b>North Nazimabad</b> on <a href="https://wa.me/' + B[1].wa + '" target="_blank" rel="noopener">' + B[1].phones[0] + '</a>' : '') + ', or leave your number here and they\'ll call you.';
-      if (has(q, ['doctor', 'dr', 'faria', 'khan', 'qualified', 'qualification', 'qualifications', 'degree', 'experience', 'experienced', 'dermatologist', 'certified', 'who']))
+        return 'Slots are confirmed by the team via call or WhatsApp, so you get a time that suits you. Message <b>DHA Phase 6</b> on <a href="https://wa.me/' + B[0].wa + '" target="_blank" rel="noopener">' + B[0].phones[0] + '</a>' + (B[1] ? ' or <b>North Nazimabad</b> on <a href="https://wa.me/' + B[1].wa + '" target="_blank" rel="noopener">' + B[1].phones[0] + '</a>' : '') + ', or leave your number here and they\'ll call you.';
+      if (!has(q, ['doctors', 'specialist', 'specialists']) && has(q, ['doctor', 'dr', 'faria', 'khan', 'qualified', 'qualification', 'qualifications', 'degree', 'experience', 'experienced', 'dermatologist', 'certified', 'who']))
         return '<b>' + (D.name || 'Dr Faria Khan') + '</b> — ' + (D.title || '') + ', ' + (D.years || '11+') + ' years in dermatology.<ul class="ev-recs">' + (D.timeline || []).slice(0, 4).map(x => '<li><b>' + x[0] + '</b> — ' + x[1] + '</li>').join('') + '</ul>Every plan at Evessé is set by her. <a href="' + (EV.base || '') + 'about.html">Meet Dr Faria</a>.';
       if (has(q, ['book', 'booking', 'consult', 'consultation', 'visit', 'come', 'meet', 'start']))
         return 'Booking is simple: pick a concern below and leave your name and number — or use the <a href="' + (EV.base || '') + 'book.html">booking form</a>. Every treatment starts with a consultation with Dr Faria.';
+      if (has(q, ['aftercare', 'after', 'recovery', 'supervision', 'followup']))
+        return 'Every treatment comes with <b>24-hour aftercare</b> — our team supervises you on WhatsApp for 24 hours after your visit, then follows up.';
+      if (has(q, ['specialist', 'specialists', 'team', 'staff', 'doctors']))
+        return 'One founder and 17 specialists, all working under <b>Dr Faria Khan</b>. Every plan is set by her. <a href="' + (EV.base || '') + 'about.html">Meet Dr Faria</a>.';
       if (has(q, ['whatsapp', 'phone', 'number', 'contact', 'call', 'email', 'reach']))
         return B.map(b => '<b>' + b.name + '</b>: <a href="tel:' + b.tel + '">' + b.phones.join(' / ') + '</a> · <a href="https://wa.me/' + b.wa + '" target="_blank" rel="noopener">WhatsApp</a>').join('<br>');
       if (has(q, ['celebrity', 'celebrities', 'bushra', 'saba', 'neha', 'famous', 'actress']))

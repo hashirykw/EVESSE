@@ -13,16 +13,16 @@
               <div class="v2-dd__cats">
                 {% for k, n, d in C.CATEGORIES %}<a href="{{ base }}treatments.html#{{ k }}"><i class="v2-dd__ic">{{ i3('c-' ~ k) }}</i><span>{{ n }}</span></a>{% endfor %}
               </div>
-              <a class="v2-dd__all" href="{{ base }}treatments.html"><span>See all {{ TX|length }} treatments</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+              <a class="v2-dd__all" href="{{ base }}treatments.html"><span>See all {{ C.TREATMENT_TOTAL }} treatments</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
             </div>
             <a class="v2-dd__card" href="{{ base }}book.html">
               <img src="{{ img('lib/dha-consultation-room', True) }}" alt="Dr Faria's consultation room at Evessé DHA Phase 6" loading="lazy">
-              <span class="v2-glass v2-dd__cap"><b>Start with a consultation</b><small>Every plan is set by Dr Faria</small></span>
+              <span class="v2-glass v2-dd__cap"><b>Start with a consultation</b><small>Every plan set by Dr Faria · 11+ years</small></span>
             </a>
           </div>
         </li>
         <li><a href="{{ base }}about.html" {% if page == 'about' %}aria-current="page"{% endif %}><i class="nav-ic">{{ i('doctor') }}</i>Dr Faria</a></li>
-        <li><a href="{{ base }}clinics.html" {% if page == 'clinics' %}aria-current="page"{% endif %}><i class="nav-ic">{{ i('clinic') }}</i>Clinics</a></li>
+        <li><a href="{{ base }}clinics.html" {% if page == 'clinics' %}aria-current="page"{% endif %}><i class="nav-ic">{{ i('clinic') }}</i>Locations</a></li>
         <li><a href="{{ base }}celebrities.html" {% if page == 'celebrities' %}aria-current="page"{% endif %}><i class="nav-ic">{{ i('star') }}</i>Celebrities</a></li>
         <li><a href="{{ base }}gallery.html" {% if page == 'gallery' %}aria-current="page"{% endif %}><i class="nav-ic">{{ i('camera') }}</i>Gallery</a></li>
         <li><a href="{{ base }}media.html" {% if page == 'media' %}aria-current="page"{% endif %}><i class="nav-ic">{{ i('tv') }}</i>Media</a></li>
@@ -40,9 +40,9 @@
 </header>
 <div class="ev-menu" role="dialog" aria-label="Menu">
   <a class="ev-menu__l" href="{{ base }}">{{ i('home') }}Home <small>Evessé</small></a>
-  <a class="ev-menu__l" href="{{ base }}treatments.html">{{ i('dropper') }}Treatments <small>{{ TX|length }}</small></a>
+  <a class="ev-menu__l" href="{{ base }}treatments.html">{{ i('dropper') }}Treatments <small>{{ C.TREATMENT_TOTAL }}</small></a>
   <a class="ev-menu__l" href="{{ base }}about.html">{{ i('doctor') }}Dr Faria <small>About</small></a>
-  <a class="ev-menu__l" href="{{ base }}clinics.html">{{ i('clinic') }}Clinics <small>DHA · North</small></a>
+  <a class="ev-menu__l" href="{{ base }}clinics.html">{{ i('clinic') }}Locations <small>DHA · North</small></a>
   <a class="ev-menu__l" href="{{ base }}celebrities.html">{{ i('star') }}Celebrities <small>Portfolio</small></a>
   <a class="ev-menu__l" href="{{ base }}gallery.html">{{ i('camera') }}Gallery <small>Inside</small></a>
   <a class="ev-menu__l" href="{{ base }}media.html">{{ i('tv') }}Media <small>TV</small></a>

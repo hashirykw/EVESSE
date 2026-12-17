@@ -37,22 +37,5 @@
         }
       ]
     }
-  ],
-  "redirects": [
-    {
-      "source": "/v4",
-      "destination": "/v3/",
-      "permanent": false
-    },
-    {
-      "source": "/v4/",
-      "destination": "/v3/",
-      "permanent": false
-    },
-    {
-      "source": "/v4/:path*",
-      "destination": "/v3/:path*",
-      "permanent": false
-    }
   ]
 }

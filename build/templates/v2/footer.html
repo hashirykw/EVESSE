@@ -9,9 +9,9 @@
     </div>
     <div class="ev-foot__grid v2-foot__grid">
       <div><h4>Treatments</h4><ul class="v2-foot__two">{% for k, n, d in C.CATEGORIES %}<li><a href="{{ base }}treatments.html#{{ k }}">{{ n }}</a></li>{% endfor %}</ul></div>
-      <div><h4>Explore</h4><ul><li><a href="{{ base }}about.html">Dr Faria Khan</a></li><li><a href="{{ base }}clinics.html">Clinics</a></li><li><a href="{{ base }}celebrities.html">Celebrities</a></li><li><a href="{{ base }}gallery.html">Gallery</a></li><li><a href="{{ base }}media.html">Media</a></li><li><a href="{{ base }}book.html">Book</a></li></ul></div>
+      <div><h4>Explore</h4><ul><li><a href="{{ base }}about.html">Dr Faria Khan</a></li><li><a href="{{ base }}clinics.html">Locations</a></li><li><a href="{{ base }}celebrities.html">Celebrities</a></li><li><a href="{{ base }}gallery.html">Gallery</a></li><li><a href="{{ base }}media.html">Media</a></li><li><a href="{{ base }}book.html">Book</a></li></ul></div>
       {% for b in C.BRANCHES %}
-      <div class="ev-foot__br"><h4>{{ b.name }}</h4><p>{{ b.short }}</p><p>{% for p in b.phones %}<a href="tel:{{ p|tel }}">{{ p }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>
+      <div class="ev-foot__br"><h4>{{ b.name }}</h4><p>{{ b.short }}<br>{{ b.landmark }}</p><p>{% for p in b.phones %}<a href="tel:{{ p|tel }}">{{ p }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>
         <div class="row"><a class="ev-btn ev-btn--sm ev-btn--light" href="https://wa.me/{{ b.wa }}" target="_blank" rel="noopener">{{ i('wa') }} WhatsApp</a><a class="ev-btn ev-btn--sm ev-btn--light" href="{{ b.map }}" target="_blank" rel="noopener">{{ i('pin') }} Map</a></div></div>
       {% endfor %}
     </div>

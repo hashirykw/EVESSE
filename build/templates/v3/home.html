@@ -1,0 +1,249 @@
+{% extends 'base.html' %}
+{% from 'pages/_m.html' import cta, fan, branches %}
+{% from 'partials/icons.html' import i %}
+{% from 'partials/icons3d.html' import i3 %}
+{% block main %}
+{# hero: the clinic footage full screen, words and buttons over it #}
+<section class="v4-hero" aria-label="Evessé by Dr. Faria">
+  <div class="v4-box">
+    <video class="v4-box__vid" src="/assets/video/v4-hero-broll.mp4?v=3" poster="/assets/video/v4-hero-broll.jpg?v=3" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video>
+    <div class="v4-box__txt">
+      <h1 class="v4-h"><span class="v4-h__script">the art of</span><span class="v4-h__big">Good Skin</span></h1>
+      <p class="v4-hero__cred"><span>Dr Faria Khan</span><i aria-hidden="true"></i><span><b>11+ years</b> in dermatology</span></p>
+      <div class="v4-cta">
+        <a class="v4-mbook v4-mbook--nav v4-mbook--hero" href="{{ base }}book.html" data-cue="plip"><i class="v4-mbook__cal">{{ i3('calendar') }}</i><span class="v4-mbook__t"><b>Book a consultation</b></span><i class="v4-mbook__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
+      </div>
+      <a class="v4-scroll v4-scroll--m" href="#meet-h" data-scroll-to=".v4-meet" aria-label="Scroll to see more"><svg class="v4-scroll__mouse" viewBox="0 0 24 36" aria-hidden="true"><rect x="3.5" y="2" width="17" height="30" rx="8.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M12 6.5v2.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" opacity=".45"/><circle class="v4-scroll__dot" cx="12" cy="11" r="1.8" fill="currentColor"/></svg><span class="v4-scroll__t">Scroll to see more</span><i class="v4-scroll__line" aria-hidden="true"></i></a>
+    </div>
+    <button class="v4-reel" type="button" data-video="/assets/video/dha-tour.mp4" data-video-title="Inside Evessé DHA Phase 6" aria-label="Watch the DHA Phase 6 clinic tour">
+      <video src="/assets/video/v4-dha-card.mp4" poster="/assets/video/v4-dha-card.jpg" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video>
+      <span class="v4-reel__lab"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 7.5v9l7.5-4.5z" fill="currentColor"/></svg></i><b>Inside DHA</b><small>Clinic tour · 47s</small></span>
+    </button>
+  </div>
+</section>
+
+<section class="v4-meet" aria-labelledby="meet-h">
+  <div class="v4-meet__in">
+    <div class="v4-meet__media" data-rv>
+      <figure class="v4-meet__img"><img src="{{ img('lib/dr-faria-pink-suit') }}" alt="Dr Faria Khan, Consultant Dermatologist and founder of Evessé" width="1684" height="2184" loading="lazy"></figure>
+      <div class="v4-meet__cap"><b>Founder of Evessé</b><span>DHA Phase 6 · North Nazimabad</span></div>
+    </div>
+    <div class="v4-meet__txt" data-rv="120">
+      <h2 id="meet-h" class="v4-h"><span class="v4-h__script">meet</span><span class="v4-h__big">Dr Faria Khan</span></h2>
+      <ol class="v4-meet__ol"><li><i>01</i>Consultant Dermatologist</li><li><i>02</i>American Board Certified Aesthetic Physician</li></ol>
+      <p class="v4-meet__cred">MBBS · Dow<i aria-hidden="true"></i>MCPS · Dermatology<i aria-hidden="true"></i>MHPE · AKUH</p>
+      <div class="v4-meet__glance">
+        <div class="v4-zone__top"><span class="v4-zone__live"><i aria-hidden="true"></i>At a glance</span><span class="v4-meet__since">11+ years in dermatology</span></div>
+        <ul class="v4-data">
+          <li><b>11<sup>+</sup></b><span>Years of excellence</span></li>
+          <li><b>2</b><span>Locations in Karachi</span></li>
+          <li><b>94K<sup>+</sup></b><span>On Instagram</span></li>
+        </ul>
+      </div>
+      <blockquote class="v4-meet__q"><p>{{ C.DOCTOR.quote }}</p></blockquote>
+      <div class="v4-vis__cta">
+        <a class="v4-mbook v4-mbook--nav v4-mbook--hero" href="{{ base }}book.html" data-cue="plip"><i class="v4-mbook__cal">{{ i3('calendar') }}</i><span class="v4-mbook__t"><b>Book a consultation</b></span><i class="v4-mbook__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
+        <a class="v4-mbook v4-mbook--nav v4-mbook--hero v4-mbook--glass" href="{{ base }}about.html"><i class="v4-mbook__cal">{{ i3('doctor') }}</i><span class="v4-mbook__t"><b>Meet Dr Faria</b></span><i class="v4-mbook__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+{# skin study: full-screen portrait; the lens only ever sits on skin, and the card reads out the zone beneath it #}
+{% set ZONES = [
+  ('Forehead', 'Frown lines · Forehead lines · Texture', 'Lines soften while your expressions stay — placed by a dermatologist, never frozen.', ['botox', 'fotona', 'profhilo'], 505, 165),
+  ('Eyes & under-eye', 'Dark circles · Hollows · Crepey skin', 'We find why they are dark first — vessels, hollows, pigment or puffiness — then treat that cause.', ['dark-circles', 'polynucleotides', 'upper-blepharoplasty'], 515, 278),
+  ('Nose', 'Pores · Blackheads · Profile', 'Clear what sits in the pores, tighten the skin around them, refine the line.', ['pores', 'hydrafacial', 'rhinoplasty'], 618, 338),
+  ('Cheeks', 'Pigmentation · Acne scars · Glow', 'Diagnose the depth of the pigment or scar, then plan for brown skin from the start.', ['pigmentation', 'acne-scars', 'q-switch-laser'], 455, 385),
+  ('Lips', 'Volume · Definition · Hydration', 'Balanced lips in fine droplets of hyaluronic acid — never overdone, always reversible.', ['lip-fillers', 'fillers', 'botox'], 615, 442),
+  ('Jawline & chin', 'Contour · Early jowls · Double chin', 'Lift and definition without surgery, matched to the shape of your face.', ['hifu', 'thread-lift', 'endolift'], 585, 528),
+  ('Neck', 'Laxity · Neck bands · Fine lines', 'Firmer neck skin from deep ultrasound and skin boosters.', ['ultherapy', 'sofwave', 'profhilo'], 395, 700),
+  ('Décolleté & shoulders', 'Sun damage · Uneven tone · Unwanted hair', 'Even tone and smooth skin, with settings chosen for Pakistani skin.', ['prx-t33', 'laser-hair-removal', 'co2-laser'], 330, 915),
+] %}
+{% set zs = [] %}{% for n, c, dsc, tx, x, y in ZONES %}{% set nm = [] %}{% for s in tx %}{% set _ = nm.append(BY[s].name) %}{% endfor %}{% set _ = zs.append({'n': n, 'c': c, 'd': dsc, 'x': x, 'y': y, 'tx': nm, 'u': tx}) %}{% endfor %}
+{% set z0 = ZONES[0] %}
+<section class="v4-vision" aria-labelledby="vis-h">
+  <span class="v4-vis__dr v4-vis__yr" aria-hidden="true">11+ Years</span>
+  <div class="v4-vis">
+    <div class="v4-vis__media">
+      <div class="v4-vis__stage">
+        <img class="v4-vis__img" src="{{ img('lib/v4-profile-plain') }}" alt="Profile of a woman's face, neck and shoulders" width="3148" height="1228" loading="lazy">
+        <div class="v4-vis__skin" aria-hidden="true">
+          <span class="v4-vis__glass"><img class="v4-vis__scan" src="{{ img('lib/v4-profile') }}" alt="" loading="lazy"></span>
+          <span class="v4-vis__sweep"></span>
+          <span class="v4-vis__lens"><i></i></span>
+        </div>
+      </div>
+    </div>
+    <svg class="v4-vis__wire" aria-hidden="true"><path d=""/><circle class="ring" r="4" cx="-20" cy="-20"/><circle class="dot" r="3.5" cx="-20" cy="-20"/></svg>
+    <div class="v4-vis__bar" aria-hidden="true"><b>Evessé · Skin study</b><span><i>Dermatologist-led</i><i>Consultation first</i><i>2 locations · Karachi</i></span></div>
+    <div class="v4-vis__txt">
+      <div class="v4-vis__main">
+        <h2 id="vis-h" class="v4-h v4-vis__h"><span class="v4-h__script">every plan begins with a</span><span class="v4-h__big">Consultation</span></h2>
+        <div class="v4-zone">
+          <div class="v4-zone__top">
+            <span class="v4-zone__live"><i aria-hidden="true"></i>Live skin study <span class="v4-zone__xy">x 0.33 · y 0.16</span></span>
+            <span class="v4-zone__nav"><button type="button" data-zone="-1" aria-label="Previous area"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="v4-zone__i">01 / {{ '%02d'|format(ZONES|length) }}</span><button type="button" data-zone="1" aria-label="Next area"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></span>
+          </div>
+          <div class="v4-zone__body">
+            <h3 class="v4-zone__name">{{ z0[0] }}</h3>
+            <p class="v4-zone__c">{{ z0[1] }}</p>
+            <p class="v4-zone__d">{{ z0[2] }}</p>
+            <div class="v4-zone__tx">{% for s in z0[3] %}<a href="{{ base }}treatments/{{ s }}.html">{{ BY[s].name }}</a>{% endfor %}</div>
+          </div>
+        </div>
+        <div class="v4-vis__cta">
+          <a class="v4-mbook v4-mbook--nav v4-mbook--hero" href="{{ base }}book.html" data-cue="plip"><i class="v4-mbook__cal">{{ i3('calendar') }}</i><span class="v4-mbook__t"><b>Book a consultation</b></span><i class="v4-mbook__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
+          <a class="v4-mbook v4-mbook--nav v4-mbook--hero v4-mbook--glass" href="{{ base }}treatments.html"><i class="v4-mbook__cal">{{ i3('c-skin') }}</i><span class="v4-mbook__t"><b>All <em>{{ C.TREATMENT_TOTAL }}</em> treatments</b></span><i class="v4-mbook__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
+        </div>
+      </div>
+      <span class="v4-vis__mark" aria-hidden="true">Evessé</span>
+    </div>
+  </div>
+  <script type="application/json" id="v4-zones">{"base": {{ base|tojson }}, "zones": {{ zs|tojson }}}</script>
+</section>
+
+{# ═══ the rest of the home page, in the same sage-and-glass language as Dr Faria and the skin study ═══ #}
+
+{# treatments, in eight words — one card per major group, stacking as you scroll; each hollow word fills in letter by letter #}
+{% set WORDS = {
+  'skin': ('Glow', 'Skin that looks rested and lit from within.', 'img/skin-macro', '40% 50%'),
+  'concerns': ('Clear', 'Scars, pigment and pores — diagnosed, then treated.', 'lib/q-switch-laser-saba-hamid-c', '50% 30%'),
+  'injectables': ('Refine', 'Botox and fillers, placed by a dermatologist.', 'img/dr-injector', '35% 40%'),
+  'lift': ('Lift', 'Firmer, lifted skin — without surgery.', 'lib/hifu-with-patient-c', '60% 45%'),
+  'hair': ('Restore', 'Hair loss treated from its cause.', 'img/hair-exam', '40% 40%'),
+  'body': ('Sculpt', 'Fat reduction and contouring that shows.', 'lib/dha-best-version-room', '55% 55%'),
+  'wellness': ('Renew', 'Private care, led by women doctors.', 'lib/dha-procedure-corridor', '50% 50%'),
+  'surgical': ('Reshape', 'Surgical refinement, planned with care.', 'img/dr-desk', '50% 28%'),
+} %}
+<section class="v4s tw" aria-labelledby="tw-h">
+  <div class="v4s__in">
+    <header class="v4s__head v4s__head--row">
+      <h2 id="tw-h" class="v4-h v4s__h"><span class="v4-h__script">everything we do,</span><span class="v4-h__big">In eight words.</span></h2>
+      <a class="v4-mbook v4-mbook--nav v4-mbook--hero v4-mbook--glass" href="{{ base }}treatments.html"><i class="v4-mbook__cal">{{ i3('c-skin') }}</i><span class="v4-mbook__t"><b>All <em>{{ C.TREATMENT_TOTAL }}</em> treatments</b></span><i class="v4-mbook__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
+    </header>
+    <div class="tw__list">
+      {% for k, name, desc in C.CATEGORIES %}{% set w, tag, im, pos = WORDS[k] %}{% set txs = TX|selectattr('cat', 'equalto', k)|list %}
+      <article class="tw__card" style="--i:{{ loop.index0 }}">
+        <img class="tw__bg" src="{{ img(im) }}" alt="" style="object-position:{{ pos }}" loading="lazy" decoding="async">
+        <i class="tw__veil" aria-hidden="true"></i><i class="tw__shade" aria-hidden="true"></i>
+        <div class="tw__top"><span class="tw__label">{{ name }}</span><span class="tw__n">{{ '%02d'|format(loop.index) }} / {{ '%02d'|format(C.CATEGORIES|length) }}</span></div>
+        <h3 class="tw__word" style="--len:{{ w|length + 1 }}" aria-label="{{ w }}: {{ name }}">{% for ch in w|upper %}<span class="tw__l" aria-hidden="true"><span class="o">{{ ch }}</span><span class="f">{{ ch }}</span></span>{% endfor %}<span class="tw__l tw__dot" aria-hidden="true"><span class="o">.</span><span class="f">.</span></span></h3>
+        <div class="tw__foot">
+          <div class="tw__copy"><b>{{ tag }}</b><p>{{ desc }} {{ txs|length }} treatments, every plan made by Dr Faria.</p></div>
+          <div class="tw__act"><div class="tw__chips">{% for t in txs[:4] %}<a href="{{ base }}treatments/{{ t.slug }}.html">{{ t.name }}</a>{% endfor %}</div><a class="tw__go" href="{{ base }}treatments.html#{{ k }}">Explore {{ name|lower }}<i aria-hidden="true">→</i></a></div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{# her journey #}
+<section class="v4s v4s-path" aria-labelledby="path-h">
+  <div class="v4s__in v4s-jr">
+    <div class="v4s-jr__media" data-rv>
+      <figure class="v4s-jr__ph"><img src="{{ img('lib/green-sweater-portrait') }}" alt="Dr Faria Khan at Evessé" loading="lazy"></figure>
+      <figure class="v4s-jr__ph2"><img src="{{ img('lib/dha-certificates-wall', True) }}" alt="Dr Faria Khan's certificates at Evessé" loading="lazy"></figure>
+      <div class="v4s-jr__today">
+        <div class="v4-zone__top"><span class="v4-zone__live"><i aria-hidden="true"></i>Today</span><span class="v4-meet__since">Karachi · Pakistan</span></div>
+        <ul>{% for r in C.DOCTOR.roles %}<li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.4l2.8 2.8 6.2-6.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>{{ r }}</li>{% endfor %}</ul>
+      </div>
+    </div>
+    <div class="v4s-jr__txt">
+      <header class="v4s__head">
+        <h2 id="path-h" class="v4-h v4s__h"><span class="v4-h__script">her</span><span class="v4-h__big">Journey</span></h2>
+        <p class="v4s__lede">From Dow Medical College to two clinics of her own — {{ C.DOCTOR.years }} years in dermatology, and still teaching the next generation.</p>
+      </header>
+      <ol class="v4s-jr__line" style="--n:{{ C.DOCTOR.timeline|length }}">
+        {% for place, what in C.DOCTOR.timeline %}<li{% if loop.last %} class="is-now"{% endif %}><i aria-hidden="true">{{ '%02d'|format(loop.index) }}</i><div><b>{{ place }}</b><span>{{ what }}</span></div></li>{% endfor %}
+      </ol>
+    </div>
+  </div>
+</section>
+
+{# celebrities #}
+<section class="v4s v4s-celebs" aria-labelledby="cel-h">
+  <div class="v4s__in">
+    <header class="v4s__head v4s__head--row">
+      <div>
+        <h2 id="cel-h" class="v4-h v4s__h"><span class="v4-h__script">faces you might know</span><span class="v4-h__big">Trust Evessé</span></h2>
+        <p class="v4s__lede">Actresses and familiar faces from Pakistani screens choose Dr Faria for their skin — and share the results with their followers.</p>
+      </div>
+      <a class="v4-mbook v4-mbook--nav v4-mbook--hero v4-mbook--glass v4s-celebs__top" href="{{ base }}celebrities.html"><i class="v4-mbook__cal">{{ i3('star') }}</i><span class="v4-mbook__t"><b>Full celebrity portfolio</b></span><i class="v4-mbook__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
+    </header>
+    <div class="v4s-cel">
+      {% set ns = namespace(k=0) %}
+      {% for name, role, im, note in C.CELEBS if im %}{% set ns.k = ns.k + 1 %}
+      <figure class="v4s-cel__c{% if loop.first %} v4s-cel__c--big{% endif %}">
+        <img src="{{ img(im) }}" alt="{{ name }} at Evessé" loading="lazy">
+        <span class="v4s-cel__role">{{ role }}</span><span class="v4s-cel__no">0{{ ns.k }}</span>
+        <figcaption class="v4s-cel__cap"><small>Trusts Evessé</small><b>{{ name }}</b><span>{{ note }}</span></figcaption>
+      </figure>
+      {% endfor %}
+      <figure class="v4s-cel__c">
+        <img src="{{ img('lib/launch-backdrop-red-carpet') }}" alt="Evessé North Nazimabad launch night" loading="lazy">
+        <span class="v4s-cel__role">Event</span><span class="v4s-cel__no">0{{ ns.k + 1 }}</span>
+        <figcaption class="v4s-cel__cap"><small>Opening night</small><b>Launch night</b><span>North Nazimabad · October 2026</span></figcaption>
+      </figure>
+      <a class="v4s-cel__more" href="{{ base }}celebrities.html">
+        <span class="v4s-cel__wall" aria-hidden="true">{% for p in ['lib/with-bushra-ansari-procedure-arch','lib/q-switch-laser-saba-hamid-c','lib/neha-yousuf-at-evesse-c','lib/bushra-ansari-testimonial','lib/event-photo-wall-1','lib/bridal-makeup-neha-yousuf-video','lib/bushra-ansari-consultation-c','lib/launch-backdrop-red-carpet','lib/event-photo-wall-2','lib/ary-digital-pink-sofa','lib/event-photo-wall-3','lib/podcast-laughing'] %}<img src="{{ img(p, True) }}" alt="" loading="lazy">{% endfor %}</span>
+        <b>See every face</b><span>The full celebrity portfolio — sessions, testimonials and events</span>
+        <i class="v4s-cel__go">{{ i3('star') }}<em>Open portfolio</em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i>
+      </a>
+    </div>
+  </div>
+</section>
+
+{# as seen on #}
+<section class="v4s v4s-media" aria-labelledby="med-h">
+  <div class="v4s__in">
+    <header class="v4s__head v4s__head--row">
+      <h2 id="med-h" class="v4-h v4s__h"><span class="v4-h__script">as seen on</span><span class="v4-h__big">TV &amp; Talks</span></h2>
+      <a class="v4-mbook v4-mbook--nav v4-mbook--hero v4-mbook--glass" href="{{ base }}media.html"><i class="v4-mbook__cal">{{ i3('tv') }}</i><span class="v4-mbook__t"><b>All media</b></span><i class="v4-mbook__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
+    </header>
+    <ul class="v4s-media__list">
+      {% for outlet, kind, line, im in C.MEDIA %}<li class="v4s-card v4s-mc"><i class="v4s-mc__ic">{{ i3('chat' if 'odcast' in kind or 'nterview' in kind else ('tv' if 'TV' in outlet or 'News' in outlet or 'show' in kind or 'segment' in kind or 'talk' in kind else 'star')) }}</i><div><small>{{ kind }}</small><b>{{ outlet }}</b><span>{{ line }}</span></div><em class="v4s-mc__n">{{ '%02d'|format(loop.index) }}</em></li>{% endfor %}
+    </ul>
+  </div>
+</section>
+
+{# gallery #}
+<div class="v4s v4s-gal">{{ fan('Inside <em>Evessé</em>', 'Gallery', base) }}</div>
+
+{% include 'v3/_clinics.html' %}
+{% include 'v3/_reviews.html' %}
+
+{# questions + contact form #}
+<section class="v4s v4s-contact" id="contact" aria-labelledby="ct-h">
+  <div class="v4s__in v4s-contact__in">
+    <div class="v4s-faq">
+      <h2 class="v4-h v4s__h"><span class="v4-h__script">good to</span><span class="v4-h__big">Know</span></h2>
+      {% for q, a in C.FAQS %}
+      <div class="ev-acc v4s-acc"><button type="button" aria-expanded="false"><span>{{ q }}</span><i aria-hidden="true"></i></button><div class="ev-acc__p"><p>{{ a }}</p></div></div>
+      {% endfor %}
+    </div>
+    <form class="ev-book v4s-card v4s-form" novalidate aria-labelledby="ct-h">
+      <div class="v4-zone__top"><span class="v4-zone__live"><i aria-hidden="true"></i>Contact us</span><span class="v4-meet__since">Replies on WhatsApp</span></div>
+      <h2 id="ct-h" class="v4s-form__h">Tell us what you'd like to change</h2>
+      <p class="v4s-form__p">Dr Faria's team will reply with a personalised plan and the next available time — every plan is set by a dermatologist with 11+ years of practice.</p>
+      <div class="ev-book__grid">
+        <div class="ev-field"><label for="ct-n">Full name</label><input id="ct-n" name="name" required autocomplete="name"></div>
+        <div class="ev-field"><label for="ct-p">Phone / WhatsApp</label><input id="ct-p" name="phone" type="tel" required autocomplete="tel" placeholder="03XX XXXXXXX"></div>
+        <div class="ev-field"><label>Clinic</label><div class="ev-book__branch"></div></div>
+        <div class="ev-field"><label>Treatment</label><div class="ev-book__tx"></div></div>
+        <div class="ev-field full"><label for="ct-m">Message (optional)</label><textarea id="ct-m" name="note" rows="3"></textarea></div>
+      </div>
+      <button class="v4-mbook v4-mbook--nav v4-mbook--hero v4s-form__send" type="submit" data-cue="plip"><i class="v4-mbook__cal">{{ i('wa') }}</i><span class="v4-mbook__t"><b>Send on WhatsApp</b></span><i class="v4-mbook__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></button>
+      <p class="ev-book__ok" hidden>Your message is ready in WhatsApp — press send and the team will reply.</p>
+      <p class="v4s-form__fine">We use your details only to arrange your visit.</p>
+    </form>
+  </div>
+</section>
+<div class="v4-vmodal" hidden role="dialog" aria-modal="true" aria-label="Clinic tour">
+  <div class="v4-vmodal__box">
+    <button class="ev-ico v4-vmodal__x" type="button" aria-label="Close">{{ i('close') }}</button>
+    <video controls playsinline preload="none"></video>
+    <p class="v4-vmodal__t"></p>
+  </div>
+</div>
+{% endblock %}

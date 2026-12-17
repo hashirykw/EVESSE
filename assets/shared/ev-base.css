@@ -473,3 +473,17 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .ev-fan__pg[hidden] { display: none; }
 .ev-fan__pg button { width: 44px; height: 44px; display: grid; place-items: center; cursor: pointer; }
 .ev-fan__pg svg { width: 20px; height: 20px; }
+
+/* landmark line under an address, and Google reviews as plain cards */
+.ev-lm { display: block; margin-top: .3rem; font-style: normal; font-size: .86em; letter-spacing: .02em; color: var(--acc, var(--color-accent, currentColor)); }
+.ev-rv__sum { margin: 0; font-size: .98rem; color: var(--ink2, inherit); }
+.ev-rv__sum b { font-size: 1.5em; font-weight: 600; margin-right: .15em; }
+.ev-rv__sum a { text-underline-offset: .2em; }
+.ev-rv { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.ev-rv__c { margin: 0; display: flex; flex-direction: column; gap: .8rem; padding: 1.4rem 1.5rem 1.3rem; border-radius: 18px; border: 1px solid var(--line, rgba(0, 0, 0, .12)); background: var(--paper, rgba(255, 255, 255, .55)); }
+.ev-rv__s { color: #b8862f; letter-spacing: .12em; font-size: .95rem; line-height: 1; }
+.ev-rv__c blockquote { margin: 0; font: inherit; font-size: 1.02rem; line-height: 1.55; flex: 1; }
+.ev-rv__c figcaption { display: grid; gap: .1rem; font-size: .88rem; }
+.ev-rv__c figcaption b { font-weight: 600; font-size: 1rem; }
+.ev-rv__c figcaption span { color: var(--ink2, inherit); }
+@media (max-width: 900px) { .ev-rv { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(82vw, 340px); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: .6rem; } .ev-rv__c { scroll-snap-align: start; } }

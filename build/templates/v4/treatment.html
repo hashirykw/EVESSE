@@ -63,7 +63,7 @@
   <div class="v4s__in">
     <header class="v4s__head v4s__head--row">
       <h2 id="rel-h" class="v4-h v4s__h"><span class="v4-h__script">often paired with</span><span class="v4-h__big">Related</span></h2>
-      <a class="v4-mbook v4-mbook--nav v4-mbook--hero v4-mbook--glass" href="{{ base }}treatments.html"><i class="v4-mbook__cal">{{ i3('steth') }}</i><span class="v4-mbook__t"><b>All {{ TX|length }} treatments</b></span>{{ arrow() }}</a>
+      <a class="v4-mbook v4-mbook--nav v4-mbook--hero v4-mbook--glass" href="{{ base }}treatments.html"><i class="v4-mbook__cal">{{ i3('steth') }}</i><span class="v4-mbook__t"><b>All {{ C.TREATMENT_TOTAL }} treatments</b></span>{{ arrow() }}</a>
     </header>
     <div class="v4t-grid v4t1-relgrid">{% for r in related %}{{ card(r, CAT) }}{% endfor %}</div>
     <nav class="v4t1-pn" aria-label="More treatments">

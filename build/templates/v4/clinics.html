@@ -8,15 +8,15 @@
 <section class="v4s v4g-hero v4k-hero" aria-labelledby="k-h">
   <div class="v4s__in v4g-hero__in">
     <div class="v4g-hero__txt">
-      <nav class="v4g-crumb" aria-label="Breadcrumb"><a href="{{ base }}">Home</a><i aria-hidden="true"></i><span aria-current="page">Clinics</span></nav>
-      <h1 id="k-h" class="v4-h v4s__h"><span class="v4-h__script">two clinics</span><span class="v4-h__big">One standard</span></h1>
+      <nav class="v4g-crumb" aria-label="Breadcrumb"><a href="{{ base }}">Home</a><i aria-hidden="true"></i><span aria-current="page">Locations</span></nav>
+      <h1 id="k-h" class="v4-h v4s__h"><span class="v4-h__script">two locations</span><span class="v4-h__big">One standard</span></h1>
       <p class="v4s__lede">DHA Phase 6 and North Nazimabad — the same doctor, the same protocols and the same care, closer to home.</p>
       <div class="v4-vis__cta v4g-hero__cta">
         <button class="v4-mbook v4-mbook--nav v4-mbook--hero" type="button" data-find-branch><i class="v4-mbook__cal">{{ i3('pin') }}</i><span class="v4-mbook__t"><b>Find my nearest</b></span>{{ arrow() }}</button>
         <a class="v4-mbook v4-mbook--nav v4-mbook--hero v4-mbook--glass" href="{{ base }}book.html"><i class="v4-mbook__cal">{{ i3('calendar') }}</i><span class="v4-mbook__t"><b>Book a consultation</b></span>{{ arrow() }}</a>
       </div>
       <ul class="v4g-stats">
-        <li><b>2</b><span>Clinics in Karachi</span></li>
+        <li><b>2</b><span>Locations in Karachi</span></li>
         <li><b>{{ C.TREATMENT_TOTAL }}</b><span>Treatments</span></li>
         <li><b>1 + {{ C.SPECIALISTS }}</b><span>Founder &amp; specialists, under Dr Faria Khan</span></li>
       </ul>
@@ -65,7 +65,7 @@
 {# the same at both #}
 <section class="v4s v4k-same" aria-labelledby="same-h">
   <div class="v4s__in">
-    <header class="v4s__head"><h2 id="same-h" class="v4-h v4s__h"><span class="v4-h__script">a legacy of excellence</span><span class="v4-h__big">At both clinics</span></h2></header>
+    <header class="v4s__head"><h2 id="same-h" class="v4-h v4s__h"><span class="v4-h__script">a legacy of excellence</span><span class="v4-h__big">At both locations</span></h2></header>
     <ul class="v4m-topics__grid">
       {% for ic, t, s in [('doctor', 'One founder, ' ~ C.SPECIALISTS ~ ' specialists', 'A legacy of excellence, led by Dr Faria Khan'), ('steth', C.TREATMENT_TOTAL ~ ' treatments', 'From non-surgical to surgical procedures'), ('c-concerns', 'One protocol', 'The same consultation, notes and care at both'), ('calendar', 'Easy to book', 'Call or WhatsApp either clinic — our team confirms your slot'), ('c-lift', 'World-class technology', 'High-end, FDA-approved devices'), ('chat', '24-hour aftercare', 'Aftercare supervision on WhatsApp for 24 hours after your treatment')] %}
       <li><i class="v4t-area__ic">{{ i3(ic) }}</i><b>{{ t }}</b><span>{{ s }}</span></li>{% endfor %}

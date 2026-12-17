@@ -88,7 +88,7 @@ SOCIAL = [
 # Real, publicly stated figures only
 STATS = [
     ("11+", "years in dermatology"),
-    ("2", "Karachi clinics"),
+    ("2", "locations in Karachi"),
     ("94K+", "on Instagram"),
     ("5", "TV & podcast features"),
 ]
@@ -466,12 +466,13 @@ GALLERY = [
 ]
 
 FAQS = [
-    ("Who will treat me?", "Every plan is made by Dr Faria Khan, Consultant Dermatologist with 11+ years in dermatology. Procedures are carried out by her or her trained team under her supervision."),
+    ("Who will treat me?", "Every plan is made by Dr Faria Khan, Consultant Dermatologist with 11+ years in dermatology. Procedures are carried out by her or one of our 17 specialists, under her supervision."),
     ("Do I need a consultation first?", "Yes. Every treatment starts with a consultation so the plan fits your skin, history and goals."),
     ("Which branch should I visit?", "Both clinics offer the same doctor and standard. Use \"Find my nearest Evessé\" or WhatsApp either branch."),
     ("Are treatments safe for brown skin?", "Yes, when settings are chosen by a dermatologist. Pakistani skin tones are planned for from the start."),
     ("Is my visit private?", "Yes. Consultations are private, and photos are only ever shared with your written consent."),
-    ("How do I book?", "WhatsApp the branch you prefer, call, or tell our concierge chat what you'd like — the team will call you back."),
+    ("How do I book?", "WhatsApp the branch you prefer, call, or tell our concierge chat what you'd like — our team confirms your slot via call or WhatsApp."),
+    ("What happens after my treatment?", "You get 24-hour aftercare: our team supervises you on WhatsApp for 24 hours after your visit, then follows up."),
 ]
 
 # ── Real Google reviews (Google Maps, read 14 Dec 2026). Text is the reviewer's own words;

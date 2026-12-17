@@ -1,0 +1,3 @@
+/* Variant 3 only: the landmark lines added with the 18 Dec clinic facts (variant 4 has them in tone-extra.css) */
+.v4s-clinic__lm { margin-top: .2rem; font-size: .72rem; letter-spacing: .06em; color: #bfe6d6; }
+.v4k-lm { display: block; margin-top: .35rem; font-style: normal; font-size: .82em; letter-spacing: .04em; color: #bfe6d6; }

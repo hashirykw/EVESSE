@@ -85,7 +85,7 @@
     <div class="ev-branch__img"><img src="{{ img(b.img, True) }}" alt="Evessé {{ b.name }}" loading="lazy"><span>{{ b.label }}</span></div>
     <div class="ev-branch__b">
       <h3>Evessé {{ b.name }}</h3>
-      <p>{{ b.addr }}</p>
+      <p>{{ b.addr }}{% if b.landmark %}<em class="ev-lm">{{ b.landmark }} · {{ b.floor }}</em>{% endif %}</p>
       {% if full %}<p class="small muted">{{ b.note }}</p>{% endif %}
       <p class="small">{% for p in b.phones %}<a href="tel:{{ p|tel }}">{{ p }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>
       <div class="row">
@@ -119,4 +119,12 @@
     <span class="ev-tcard__go">Explore {{ i('arrow') }}</span>
   </span>
 </a>
+{% endmacro %}
+
+{# ── real Google reviews, as plain cards (variants 1 and 2) ── #}
+{% macro reviews(C, n=6) %}
+<p class="ev-rv__sum"><b>{{ C.GOOGLE.rating }}</b> out of 5 from {{ C.GOOGLE.count }} Google reviews ·{% for b in C.GOOGLE.branches %} <a href="{{ b.url }}" target="_blank" rel="noopener">{{ b.name }}</a>{% if not loop.last %} ·{% endif %}{% endfor %}</p>
+<div class="ev-rv" tabindex="0" aria-label="Patient reviews">
+  {% for r in C.REVIEWS[:n] %}<figure class="ev-rv__c"><span class="ev-rv__s" role="img" aria-label="5 out of 5 stars">★★★★★</span><blockquote>{{ r.s }}</blockquote><figcaption><b>{{ r.n }}</b><span>{{ r.t }} · {{ 'DHA Phase 6' if r.b == 'dha' else 'North Nazimabad' }}</span></figcaption></figure>{% endfor %}
+</div>
 {% endmacro %}

@@ -1041,7 +1041,7 @@ html { scrollbar-color: auto; scrollbar-width: auto; }
 .v4-ft__brand { display: grid; gap: .1rem; color: #f6f4ee; }
 .v4-ft__brand b { font: 400 clamp(2rem, 2.8vw, 2.6rem)/1 "Allura", cursive; color: #e9c48a; }
 .v4-ft__brand small { font: 700 .54rem/1 var(--f-sans); letter-spacing: .2em; text-transform: uppercase; color: rgba(245, 244, 240, .6); }
-.v4-ft__links { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem 1.4rem; }
+.v4-ft__links { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem 1.05rem; }
 .v4-ft__links a { font: 700 .62rem/1.6 var(--f-sans); letter-spacing: .16em; text-transform: uppercase; color: rgba(246, 244, 238, .86); transition: color .25s; }
 .v4-ft__links a:hover { color: #e2cd98; }
 .v4-ft__br { display: grid; gap: .45rem; }

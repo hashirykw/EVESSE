@@ -45,18 +45,17 @@ CAT = {k: (n, d) for k, n, d in C.CATEGORIES}
 TX = C.TREATMENTS
 BY = {t['slug']: t for t in TX}
 
-# Public variants. Variant 3 is built from the templates/assets that were variant 4 (sage glass);
-# the old variant 3 (Silk & Apothecary) was removed on 14 Dec 2026. PUB maps the public number to the template set.
+# Public variants: number = folder = template set (build/templates/v2, v3, v4).
+# 'look' is the design family the shared partials switch on: variant 3 (Sage Glass) keeps its own templates and
+# scripts (ev-core-v3.js, v4-v3.js) but is drawn with the same sage-glass family as variant 4.
 VARIANTS = {
     '2': dict(name='Blush Bloom', sub='Pink · 3D flowers', swatch='linear-gradient(135deg,#f6d3d6,#e98aa6)'),
+    '3': dict(name='Sage Glass', sub='Sage paper · glass · Bodoni', swatch='linear-gradient(135deg,#9aa9a3,#3c4542)', look='4',
+              core='/assets/shared/ev-core-v3.js', css=['/assets/v4/v4.css', '/assets/v4/v3-extra.css'], js='/assets/v4/v4-v3.js'),
     '4': dict(name='Olive & Charcoal', sub='Cream + olive · marble + charcoal', swatch='linear-gradient(135deg,#e9e0cd,#5c614a)'),
 }
-PUB = {'2': '2', '4': '4'}   # template set -> public variant number / folder
-# /v3/ (Sage Glass) is frozen as static pages from commit 37a92eb, with its own copies of the scripts
-# (assets/shared/ev-core-v3.js, assets/v4/v4-v3.js). The sage-glass templates now build /v4/ (Olive & Charcoal).
-FROZEN = [('3', 'Sage Glass', 'Sage paper · glass · Bodoni', 'linear-gradient(135deg,#9aa9a3,#3c4542)')]
-ALLV = sorted([('1', 'Current site', 'The original build', 'linear-gradient(135deg,#2c3b2f,#c9a86a)')] + FROZEN +
-              [(PUB[k], v['name'], v['sub'], v['swatch']) for k, v in VARIANTS.items()])
+ALLV = [('1', 'Current site', 'The original build', 'linear-gradient(135deg,#2c3b2f,#c9a86a)')] + \
+       [(k, v['name'], v['sub'], v['swatch']) for k, v in VARIANTS.items()]
 
 def ev_data(v, base):
     return {
@@ -85,13 +84,13 @@ def write(path, html):
 PAGES = [
     # (template, out path, key, title, description)
     ('home.html', 'index.html', 'home', 'Evessé by Dr. Faria Khan — Dermatologist & Aesthetic Clinic, Karachi',
-     'Evessé Skin & Aesthetic Clinic by Dr. Faria Khan, Consultant Dermatologist. Two Karachi clinics: DHA Phase 6 and North Nazimabad.'),
+     'Evessé Skin & Aesthetic Clinic by Dr. Faria Khan, Consultant Dermatologist. Two Karachi locations: DHA Phase 6 and North Nazimabad.'),
     ('treatments.html', 'treatments.html', 'treatments', 'Treatments — Evessé by Dr. Faria Khan',
      'Every treatment at Evessé — skin, injectables, lasers, lifting, hair, body and wellness — planned by a dermatologist.'),
     ('about.html', 'about.html', 'about', 'Dr. Faria Khan — Consultant Dermatologist | Evessé',
      'Dow MBBS, dermatology at PNS Shifa, superspecialty at Aga Khan University. Assistant Professor & HOD at KMDC, founder of Evessé.'),
-    ('clinics.html', 'clinics.html', 'clinics', 'Our clinics — DHA Phase 6 & North Nazimabad | Evessé',
-     'Visit Evessé in DHA Phase 6 or North Nazimabad, Karachi. Directions, WhatsApp and phone numbers for both clinics.'),
+    ('clinics.html', 'clinics.html', 'clinics', 'Our locations — DHA Phase 6 & North Nazimabad | Evessé',
+     'Evessé in Karachi: DHA Flagship, opposite Defence Gold Souq, and North Nazimabad Flagship, above Ahbab Sweets. Directions, WhatsApp and phone numbers.'),
     ('celebrities.html', 'celebrities.html', 'celebrities', 'Faces who trust Evessé | Evessé by Dr. Faria',
      'Actresses and public figures who have visited Evessé by Dr. Faria Khan.'),
     ('gallery.html', 'gallery.html', 'gallery', 'Gallery — inside Evessé | Evessé by Dr. Faria',
@@ -104,18 +103,19 @@ PAGES = [
     ('404.html', '404.html', '404', 'Page not found | Evessé', 'This page could not be found.'),
 ]
 
-def build_variant(v):
-    pub = PUB[v]; base = '/v%s/' % pub
-    CUR['v'] = v
+def build_variant(pub):
+    base = '/v%s/' % pub
+    v = VARIANTS[pub].get('look', pub)
+    CUR['v'] = pub
     EVD = ev_data(v, base)
-    if v == '2':
+    if pub == '2':
         EVD['gallery'] = [dict(g, items=[[V2_SWAP.get(p, p), c] for p, c in g['items'] if p not in V2_DROP]) for g in EVD['gallery']]
-    ctx = dict(v=v, vpub=pub, V=VARIANTS[v], base=base, ALLV=ALLV, CAT=CAT, TX=TX, BY=BY,
+    ctx = dict(v=v, vpub=pub, tset='v' + pub, V=VARIANTS[pub], base=base, ALLV=ALLV, CAT=CAT, TX=TX, BY=BY,
                EV=EVD, year=2026, V2_DROP=V2_DROP)
     for tpl, out, key, title, desc in PAGES:
-        t = env.get_template('v%s/%s' % (v, tpl)) if os.path.exists(os.path.join(ROOT, 'build/templates/v%s/%s' % (v, tpl))) else env.get_template('pages/' + tpl)
+        t = env.get_template('v%s/%s' % (pub, tpl)) if os.path.exists(os.path.join(ROOT, 'build/templates/v%s/%s' % (pub, tpl))) else env.get_template('pages/' + tpl)
         write('v%s/%s' % (pub, out), t.render(page=key, path=out, title=title, desc=desc, **ctx))
-    tt = env.get_template('v%s/treatment.html' % v) if os.path.exists(os.path.join(ROOT, 'build/templates/v%s/treatment.html' % v)) else env.get_template('pages/treatment.html')
+    tt = env.get_template('v%s/treatment.html' % pub) if os.path.exists(os.path.join(ROOT, 'build/templates/v%s/treatment.html' % pub)) else env.get_template('pages/treatment.html')
     for i, t in enumerate(TX):
         related = [x for x in TX if x['cat'] == t['cat'] and x['slug'] != t['slug']][:3]
         if len(related) < 3:
@@ -130,8 +130,8 @@ V1_LINKS = '<li><a href="celebrities.html">Celebrities</a></li><li><a href="gall
 V1_PANEL = '<li><a href="celebrities.html">Celebrities <small>Portfolio</small></a></li><li><a href="gallery.html">Gallery <small>Inside Evessé</small></a></li><li><a href="media.html">Media <small>TV &amp; podcasts</small></a></li>'
 
 def patch_v1():
-    """Adds the new pages to the original pages' menus, the variant switcher, and the full treatment index.
-    Idempotent: every insert sits between <!--ev:...--> markers and is replaced on each build."""
+    """Renders the original variant-1 pages from build/templates/v1/src (facts come from content.py), then adds the
+    newer pages to their menus, the variant switcher, and the full treatment index between <!--ev:...--> markers."""
     ctx = dict(v='1', base='/', ALLV=ALLV, CAT=CAT, TX=TX, BY=BY, EV=ev_data('1', '/'), year=2026)
     def put(html, key, anchor, block, before=True):
         a, b = '<!--ev:%s-->' % key, '<!--/ev:%s-->' % key
@@ -145,7 +145,7 @@ def patch_v1():
             ver('/assets/vendor/gsap.min.js'), ver('/assets/vendor/ScrollTrigger.min.js'),
             json.dumps(ctx['EV'], ensure_ascii=False).replace('</', '<\\/'), ver('/assets/shared/ev-core.js')))
     for f in ['index.html', 'treatments.html', 'about.html', 'clinics.html', '404.html']:
-        path = os.path.join(ROOT, f); html = open(path, encoding='utf-8').read()
+        path = os.path.join(ROOT, f); html = env.get_template('v1/src/' + f).render(page=f[:-5], path=f, **ctx)
         html = put(html, 'links', '</ul></nav>', V1_LINKS)
         html = put(html, 'panel', '</ul>\n    <div class="nav__panel-foot">', V1_PANEL)
         html = put(html, 'head', '</head>', addon_head)
@@ -168,16 +168,20 @@ def build_v1():
              ('privacy.html', 'privacy', 'Privacy | Evessé by Dr. Faria')]
     for tpl, key, title in pages:
         body = env.get_template('v1/' + tpl).render(page=key, path=tpl, **ctx)
-        write(tpl, wrap_v1(head, foot, body, title, key, tpl, ctx))
+        write(tpl, wrap_v1(head, foot, body, title, key, tpl, ctx, desc=next(p[4] for p in PAGES if p[2] == key)))
     tt = env.get_template('v1/treatment.html')
     for i, t in enumerate(TX):
         related = [x for x in TX if x['cat'] == t['cat'] and x['slug'] != t['slug']][:3]
         out = 'treatments/%s.html' % t['slug']
         body = tt.render(page='treatment', path=out, t=t, related=related, **ctx)
-        write(out, wrap_v1(head, foot, body, '%s in Karachi | Evessé by Dr. Faria' % t['name'], 'treatments', out, ctx, depth=1))
+        write(out, wrap_v1(head, foot, body, '%s in Karachi | Evessé by Dr. Faria' % t['name'], 'treatments', out, ctx, depth=1, desc=t['intro'][:155]))
 
-def wrap_v1(head, foot, body, title, key, path, ctx, depth=0):
+def wrap_v1(head, foot, body, title, key, path, ctx, depth=0, desc=''):
     h = re.sub(r'<title>.*?</title>', '<title>%s</title>' % title, head, flags=re.S)
+    # link previews and search: this page's own title, description and address, not the ones copied from about.html
+    for attr, val in (('name="description"', desc), ('property="og:title"', title), ('property="og:description"', desc), ('name="twitter:title"', title),
+                      ('name="twitter:description"', desc), ('property="og:url"', 'https://evesse.nexlyr.solutions/' + path)):
+        h = re.sub(r'(<meta %s content=")[^"]*' % re.escape(attr), lambda m: m.group(1) + val.replace('&', '&amp;').replace('"', '&quot;'), h)
     h = re.sub(r'data-page="[^"]*"', 'data-page="%s"' % key, h)
     h = h.replace(' aria-current="page"', '')
     target = {'treatments': 'treatments.html'}.get(key, path if '/' not in path else '')
@@ -194,8 +198,7 @@ def wrap_v1(head, foot, body, title, key, path, ctx, depth=0):
     return h + '<main id="main" class="ev1">' + body + f
 
 if __name__ == '__main__':
-    # template sets: '1' (original), '2', '4' (published as /v4/). /v3/ is frozen and not rebuilt.
-    only = sys.argv[1:] or ['1', '2', '4']
+    only = sys.argv[1:] or ['1', '2', '3', '4']
     for v in only:
         CUR['v'] = None
         if v == '1':
@@ -203,4 +206,4 @@ if __name__ == '__main__':
             build_v1()
         else:
             build_variant(v)
-        print('built variant', PUB.get(v, v))
+        print('built variant', v)

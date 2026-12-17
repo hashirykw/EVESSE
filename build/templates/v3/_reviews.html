@@ -1,0 +1,62 @@
+{# Patient reviews — a 3D deck of glass cards. The top card is read; drag it or press next and it flies off
+   to the back of the deck, revealing the next. Real Google reviews from both clinics. #}
+{% from 'partials/icons3d.html' import i3 %}
+{% macro stars() -%}<span class="v4r-stars" role="img" aria-label="5 out of 5 stars">{% for _ in range(5) %}<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.8l2.5 5.3 5.8.7-4.3 4 1.1 5.7L10 14.7l-5.1 2.8 1.1-5.7-4.3-4 5.8-.7z"/></svg>{% endfor %}</span>{%- endmacro %}
+{% set CH = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>' %}
+{% set OUT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>' %}
+<section class="v4s v4dk" id="reviews" aria-labelledby="rv-h">
+  <span class="v4s-clinics__dr v4dk-dr" aria-hidden="true">Reviews</span>
+  <div class="v4s__in">
+    <div class="v4dk__head">
+      <h2 id="rv-h" class="v4-h v4s__h"><span class="v4-h__script">in their words</span><span class="v4-h__big">Patient reviews</span></h2>
+      <p class="v4s__lede">Real Google reviews from patients at both clinics. Drag the top card away to read the next.</p>
+    </div>
+
+    <div class="v4dk__grid">
+      {# left: where you are in the deck #}
+      <div class="v4dk-side v4dk-side--l">
+        <span class="v4dk-cnt"><b>01</b><small>/ {{ '%02d' % C.REVIEWS|length }}</small></span>
+        <span class="v4dk-next"><small>Next up</small><b>{{ C.REVIEWS[1].n }}</b></span>
+        <div class="v4dk-ctl">
+          <button class="v4dk-k" type="button" data-dk="-1" aria-label="Previous review"><span class="v4dk-k__flip">{{ CH|safe }}</span></button>
+          <button class="v4dk-k v4dk-k--on" type="button" data-dk="1" aria-label="Next review">{{ CH|safe }}</button>
+        </div>
+        <span class="v4dk-bar" aria-hidden="true"><i></i></span>
+      </div>
+
+      {# the deck #}
+      <div class="v4dk-deck" data-dk-deck aria-roledescription="carousel" aria-label="Patient reviews" tabindex="0">
+        {% for r in C.REVIEWS %}{% set br = (C.GOOGLE.branches|selectattr('id', 'equalto', r.b)|first) %}{% set parts = r.s.split(r.h, 1) %}
+        <article class="v4dk-c{% if r.s|length > 95 %} is-long{% endif %}" data-i="{{ loop.index0 }}" role="group" aria-roledescription="slide" aria-label="{{ loop.index }} of {{ loop.length }}: {{ r.n }}">
+          <div class="v4dk-c__in">
+            <figure class="v4dk-c__ph"><img src="{{ img(r.p, True) }}" alt="Inside Evessé {{ br.name }}" loading="lazy" decoding="async" draggable="false">
+              <span class="v4dk-c__no">{{ '%02d' % loop.index }}</span>
+              <span class="v4dk-c__tag">{{ r.t }}</span>
+            </figure>
+            <div class="v4dk-c__b">
+              <div class="v4dk-c__top">{{ stars() }}<small>Google review · {{ br.name }}</small></div>
+              <p>{{ parts[0] }}<mark>{{ r.h }}</mark>{{ parts[1] }}</p>
+              <footer>
+                <i class="v4dk-av" aria-hidden="true">{{ r.n[0] }}</i>
+                <span><b>{{ r.n }}</b><small>Posted on Google</small></span>
+                <a href="{{ br.url }}" target="_blank" rel="noopener" aria-label="Read {{ br.name }} reviews on Google">{{ OUT|safe }}</a>
+              </footer>
+            </div>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+
+      {# right: the rating and both clinics #}
+      <div class="v4dk-side v4dk-side--r">
+        <div class="v4dk-rate">
+          <small><i></i>Google rating</small>
+          <span class="v4dk-rate__n"><b>{{ C.GOOGLE.rating }}</b><span>{{ stars() }}<em>{{ C.GOOGLE.count }} reviews</em></span></span>
+        </div>
+        {% for b in C.GOOGLE.branches %}
+        <a class="v4dk-br" href="{{ b.url }}" target="_blank" rel="noopener"><i>{{ i3('pin') }}</i><span><b>{{ b.name }}</b><small>{{ b.rating }} ★ · {{ b.count }} reviews</small></span>{{ OUT|safe }}</a>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>

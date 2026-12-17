@@ -1,0 +1,39 @@
+{% from 'partials/icons.html' import i %}
+{% from 'partials/icons3d.html' import i3 %}
+{# compact footer: brand, links and both clinics in one band; socials in their own brand colours; Nexlyr credit on the base line #}
+<footer class="ev-foot v4-foot v4-ft">
+  <div class="wrap">
+    <div class="v4-ft__row">
+      <a class="v4-ft__brand" href="{{ base }}" aria-label="Evessé home"><b>Evessé</b><small>Skin &amp; Aesthetic · Karachi · 11+ years</small></a>
+      <nav class="v4-ft__links" aria-label="Footer">
+        <a href="{{ base }}treatments.html">Treatments</a><a href="{{ base }}about.html">Dr Faria Khan</a><a href="{{ base }}clinics.html">Locations</a><a href="{{ base }}celebrities.html">Celebrities</a><a href="{{ base }}gallery.html">Gallery</a><a href="{{ base }}media.html">Media</a><a href="{{ base }}book.html">Book</a>
+      </nav>
+      <div class="v4-ft__br">
+        {% for b in C.BRANCHES %}
+        <p><b>{{ b.name }}</b><a href="tel:{{ b.tel }}">{{ b.phones[0] }}</a>
+          <a class="v4-ft__ic v4-ft__ic--wa" href="https://wa.me/{{ b.wa }}" target="_blank" rel="noopener" aria-label="WhatsApp {{ b.name }}">{{ i('wa') }}</a>
+          <a class="v4-ft__ic v4-ft__ic--map" href="{{ b.map }}" target="_blank" rel="noopener" aria-label="Map to {{ b.name }}">{{ i('pin') }}</a></p>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="v4-ft__base">
+      <span>© {{ year }} Evessé Skin &amp; Aesthetic Clinic · Results vary; every treatment starts with a consultation. · <a href="{{ base }}privacy.html">Privacy</a></span>
+      <div class="v4-ft__social">{% for n, h, u in C.SOCIAL %}
+        <a class="v4-ft__so v4-ft__so--{{ {'Instagram':'ig','TikTok':'tt','Facebook':'fb','YouTube':'yt'}[n] }}" href="{{ u }}" target="_blank" rel="noopener" aria-label="{{ n }} {{ h }}">{% if n == 'YouTube' %}<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="#FF0000"/><path d="M10 9v6l5.2-3z" fill="#fff"/></svg>{% elif n == 'Instagram' %}<svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="ft-ig{{ loop.index }}" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset=".35" stop-color="#FA7E1E"/><stop offset=".6" stop-color="#D62976"/><stop offset=".85" stop-color="#962FBF"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="url(#ft-ig{{ loop.index }})" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="url(#ft-ig{{ loop.index }})" stroke-width="1.8"/><circle cx="17.2" cy="6.8" r="1.2" fill="#D62976"/></svg>{% else %}{{ i({'TikTok':'tt','Facebook':'fb'}[n]) }}{% endif %}</a>{% endfor %}
+      </div>
+    </div>
+    <div class="ev-nexlyr"><span>Website by</span><a href="https://nexlyr.solutions" target="_blank" rel="noopener"><img src="/assets/img/nexlyr-logo.svg" alt="" width="16" height="16"><strong>Nexlyr Solutions</strong></a></div>
+  </div>
+</footer>
+<aside class="v4-ck" role="dialog" aria-label="Cookies" aria-describedby="ck-p" hidden>
+  <div class="v4-ck__ic" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path class="hd-draw" pathLength="1" d="M16 4.5a3.6 3.6 0 0 0 4.4 4.4 3.6 3.6 0 0 0 4.4 4.4A11.5 11.5 0 1 1 16 4.5z"/><circle cx="12" cy="14" r="1.1"/><circle cx="17.5" cy="19.5" r="1.1"/><circle cx="11.5" cy="20.5" r=".8"/><circle cx="21" cy="15" r=".8"/></svg></div>
+  <div class="v4-ck__b">
+    <b class="v4-ck__h">Cookies</b>
+    <p id="ck-p">We use a few cookies to keep the site working and remember your choices, and, with your OK, to understand which pages help people most. <a href="{{ base }}privacy.html">Privacy</a></p>
+  </div>
+  <div class="v4-ck__act">
+    <button class="v4-ck__btn v4-ck__btn--ess" type="button" data-ck="essential">Essential only</button>
+    <button class="v4-ck__btn v4-ck__btn--ok" type="button" data-ck="all" data-cue="chime">Accept all</button>
+  </div>
+</aside>
+<div id="v4-icset" hidden aria-hidden="true">{% for k in ['c-skin','c-concerns','c-injectables','c-lift','c-hair','c-body','c-wellness','c-surgical','star','calendar','pin','clinic','chat','doctor','phone','wa'] %}<span data-k="{{ k }}">{{ i3(k) }}</span>{% endfor %}</div>

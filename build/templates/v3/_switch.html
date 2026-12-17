@@ -1,0 +1,48 @@
+{# the two "see Evessé" pages share one switch: TV & Talks | Gallery #}
+{% from 'partials/icons3d.html' import i3 %}
+{% macro switch(active, base) %}
+<nav class="v4x-sw" aria-label="TV & Talks or Gallery" data-active="{{ active }}">
+  <div class="v4x-sw__in">
+    <i class="v4x-sw__thumb" aria-hidden="true"></i>
+    <a class="v4x-sw__a" href="{{ base }}media.html#appearances" {% if active == 'media' %}aria-current="page"{% endif %}><i>{{ i3('tv') }}</i><span>TV &amp; Talks</span><small>{{ C.MEDIA|length }}</small></a>
+    <a class="v4x-sw__a" href="{{ base }}gallery.html#walk" {% if active == 'gallery' %}aria-current="page"{% endif %}><i>{{ i3('camera') }}</i><span>Gallery</span><small>{% set u = [] %}{% for lab, key, items in C.GALLERY %}{% for p, c in items %}{% if p not in u %}{% set _ = u.append(p) %}{% endif %}{% endfor %}{% endfor %}{{ u|length }}</small></a>
+  </div>
+</nav>
+{% endmacro %}
+
+{# promo card pointing to the other page #}
+{% macro promo(to, base) %}
+{% if to == 'gallery' %}
+<section class="v4s v4x-promo" aria-labelledby="px-h">
+  <div class="v4s__in">
+    <a class="v4x-promo__card" href="{{ base }}gallery.html#walk">
+      <span class="v4x-promo__art" aria-hidden="true">
+        <img src="{{ img('lib/nn-glass-reception', True) }}" alt=""><img src="{{ img('lib/green-kurta-moss-wall-dha', True) }}" alt=""><img src="{{ img('img/branch-door', True) }}" alt="">
+      </span>
+      <span class="v4x-promo__b">
+        <span class="v4x-promo__k"><i></i>Also see</span>
+        <h2 id="px-h" class="v4-h v4s__h"><span class="v4-h__script">step inside</span><span class="v4-h__big">The Gallery</span></h2>
+        <span class="v4x-promo__p">Both clinics, the team, launch nights and the familiar faces who visit — walk through Evessé in 3D.</span>
+        <span class="v4x-promo__go"><i>{{ i3('camera') }}</i><em>Open the gallery</em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </span>
+    </a>
+  </div>
+</section>
+{% else %}
+<section class="v4s v4x-promo" aria-labelledby="px-h">
+  <div class="v4s__in">
+    <a class="v4x-promo__card" href="{{ base }}media.html#appearances">
+      <span class="v4x-promo__art" aria-hidden="true">
+        <img src="{{ img('lib/aaj-news-studio', True) }}" alt=""><img src="{{ img('lib/ary-digital-pink-sofa', True) }}" alt=""><img src="{{ img('lib/podcast-laughing', True) }}" alt="">
+      </span>
+      <span class="v4x-promo__b">
+        <span class="v4x-promo__k"><i class="is-live"></i>Also see</span>
+        <h2 id="px-h" class="v4-h v4s__h"><span class="v4-h__script">as seen on</span><span class="v4-h__big">TV &amp; Talks</span></h2>
+        <span class="v4x-promo__p">Dr Faria on ARY Digital, AAJ News, Samaa TV, podcasts and professional panels — {{ C.MEDIA|length }} appearances.</span>
+        <span class="v4x-promo__go"><i>{{ i3('tv') }}</i><em>See every appearance</em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </span>
+    </a>
+  </div>
+</section>
+{% endif %}
+{% endmacro %}

@@ -7,5 +7,5 @@
 </div></section>
 <section class="section"><div class="wrap stack-lg">
   <h2>At <span class="script">Evessé</span></h2>
-  <div class="ev-masonry">{% for p, c in C.GALLERY[3][2] + C.GALLERY[5][2] %}<figure data-src="{{ img(p) }}" data-cap="{{ c }}" data-set="all"><img src="{{ img(p, True) }}" alt="{{ c }}" loading="lazy"><figcaption>{{ c }}</figcaption></figure>{% endfor %}</div>
+  <div class="ev-masonry">{% for p, c in (C.GALLERY|selectattr('1', 'equalto', 'celebs')|first)[2] + (C.GALLERY|selectattr('1', 'equalto', 'events')|first)[2] %}<figure data-src="{{ img(p) }}" data-cap="{{ c }}" data-set="all"><img src="{{ img(p, True) }}" alt="{{ c }}" loading="lazy"><figcaption>{{ c }}</figcaption></figure>{% endfor %}</div>
 </div></section>

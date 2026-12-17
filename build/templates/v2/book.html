@@ -1,9 +1,9 @@
 {% extends 'base.html' %}
-{% from 'pages/_m.html' import phero %}
+{% from 'pages/_m.html' import phero, faq, reviews %}
 {% from 'partials/icons.html' import i %}
 {% from 'v2/_ui.html' import clinic %}
 {% block main %}
-{% call phero(v, 'Book', 'Begin with a <i class="acc-word">consultation</i>.', 'Choose a clinic and a treatment — your request opens in WhatsApp, ready to send. The team confirms your time.', '', '', [(base, 'Home'), (None, 'Book')], base) %}{% endcall %}
+{% call phero(v, 'Book', 'Begin with a <i class="acc-word">consultation</i>.', 'Choose a clinic and a treatment — your request opens in WhatsApp, ready to send. The team confirms your slot by call or WhatsApp.', '', '', [(base, 'Home'), (None, 'Book')], base) %}{% endcall %}
 <section class="sec sec--tight">
   <div class="wrap ev-split" style="align-items:start">
     <form class="ev-book stack ev-book--v2 v2-glass" novalidate data-rv>
@@ -23,5 +23,11 @@
       <div class="v2-clinics__grid v2-clinics__grid--one">{% for b in C.BRANCHES %}{{ clinic(b, base) }}{% endfor %}</div>
     </div>
   </div>
+</section>
+<section class="sec sec--tight" aria-labelledby="rv-h">
+  <div class="wrap stack-lg"><div class="stack-sm"><span class="eyebrow">Patient reviews</span><h2 id="rv-h" class="h-lg v2-title">In their own <i class="acc-word">words</i></h2></div>{{ reviews(C) }}</div>
+</section>
+<section class="sec sec--tight">
+  <div class="wrap ev-split" style="align-items:start"><div class="stack-sm"><span class="eyebrow">Questions</span><h2 class="h-lg v2-title">Before you <i class="acc-word">book</i></h2></div>{{ faq(C.FAQS) }}</div>
 </section>
 {% endblock %}

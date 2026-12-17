@@ -220,13 +220,15 @@
   const BOOK = b => `Hello Evessé, I'd like to book a consultation at the ${b === 'dha' ? 'DHA' : 'North Nazimabad'} clinic.`;
   const QA = [
     { q: 'Book a consultation', a: `Pick your clinic — WhatsApp opens with your message ready to send.<br>${btnWA('dha', 'DHA Phase 6', BOOK('dha'))} ${btnWA('north', 'North Nazimabad', BOOK('north'))}` },
-    { q: 'Where are the clinics?', a: `<b>DHA</b> — Building 38C, 1st Floor, Lane 11, Main Bukhari Commercial, Phase 6.<br><b>North Nazimabad</b> — B-122, 2nd Floor, Block H, Main Five Star Roundabout (new, opened 24 Oct).<br><a href="clinics.html">Maps and phone numbers →</a>` },
-    { q: 'Hair fall — where do I start?', a: `With bloodwork. Dr. Faria checks <b>ferritin, vitamin D, B12, zinc and TSH</b> first, then plans treatment — PRP, QR678®, Dutexome or microneedling. <a href="index.html#markers">See the five markers →</a>` },
-    { q: 'Bridal skin plan', a: `Start about six months out if you can — that leaves time to treat acne or pigmentation before the glow work. <a href="treatments.html#bridal">The bridal timeline →</a>` },
+    { q: 'Where are the clinics?', a: `<b>DHA Flagship</b> — 1st Floor, 38-C, Lane 11, Main Bukhari Commercial, Phase 6. Opposite Defence Gold Souq.<br><b>North Nazimabad Flagship</b> — 2nd Floor, B-122, Block H, Five Star Roundabout. Above Ahbab Sweets.<br><a href="clinics.html">Maps and phone numbers →</a>` },
+    { q: 'Hair fall — where do I start?', a: `With bloodwork. Dr. Faria checks <b>ferritin, vitamin D, B12, zinc and TSH</b> first, then plans treatment — Regenera Activa, exosomes or a hair transplant. <a href="index.html#markers">See the five markers →</a>` },
+    { q: 'Bridal skin plan', a: `Dr. Faria starts most plans three to six months ahead, with nothing new or aggressive in the final fortnight. <a href="treatments.html#bridal">The bridal timeline →</a>` },
     { q: 'Botox & fillers', a: `Injectables are done after a face assessment with Dr. Faria — the aim is to look rested, not changed. <a href="treatments.html#injectables">Injectables at Evessé →</a>` },
-    { q: 'Weight management', a: `It begins with a body composition assessment — BMI, body fat %, visceral fat, muscle mass and a metabolic health score — then a medical plan. <a href="treatments.html#body">Body &amp; weight →</a>` },
-    { q: 'Prices?', a: `Fees depend on the plan your skin actually needs, so treatment prices are shared after consultation. The front desk can tell you today’s consultation fee.<br>${btnWA('dha', 'Ask DHA', 'Hello Evessé, what is the consultation fee?')} ${btnWA('north', 'Ask North', 'Hello Evessé, what is the consultation fee?')}` },
-    { q: 'Timings', a: `For today’s timings call the front desk — DHA <a href="tel:+923001172177">0300-1172177</a> · North <a href="tel:+923335974283">0333-5974283</a>.` },
+    { q: 'Weight management', a: `A once-weekly prescription injection inside a supervised programme with nutrition and lifestyle support, after a medical assessment. <a href="treatments.html#body">Body &amp; weight →</a>` },
+    { q: 'Prices?', a: `The price depends on your skin, the area and the number of sessions, so the team sends a personalised quote after a short chat or consultation.<br>${btnWA('dha', 'Ask DHA', 'Hello Evessé, what is the consultation fee?')} ${btnWA('north', 'Ask North', 'Hello Evessé, what is the consultation fee?')}` },
+    { q: 'Aftercare', a: `Every treatment comes with <b>24-hour aftercare</b> — our team supervises you on WhatsApp for 24 hours after your visit, then follows up.` },
+    { q: 'Who will treat me?', a: `One founder and 17 specialists, all under <b>Dr. Faria Khan</b>. Every plan is set by her. <a href="about.html">Meet Dr. Faria →</a>` },
+    { q: 'Timings', a: `Slots are confirmed by our team via call or WhatsApp — DHA <a href="tel:+923001172177">0300-1172177</a> · North <a href="tel:+923335974283">0333-5974283</a>.` },
   ];
   let greeted = false;
   const add = (html, who = 'bot') => { const d = document.createElement('div'); d.className = `msg msg--${who}`; d.innerHTML = html; log.appendChild(d); log.scrollTop = log.scrollHeight; return d; };

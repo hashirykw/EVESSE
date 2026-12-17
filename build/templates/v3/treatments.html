@@ -1,0 +1,112 @@
+{% extends 'base.html' %}
+{% from 'partials/icons.html' import i %}
+{% from 'partials/icons3d.html' import i3 %}
+{% from 'v3/_tx.html' import card, tpl, modal, arrow, AREAS %}
+{% block main %}
+{# which areas each treatment belongs to (for the area filter) #}
+{% set AREA_OF = {} %}{% for k, n, ic, slugs in AREAS %}{% for s in slugs %}{% set _ = AREA_OF.update({s: (AREA_OF.get(s, '') ~ ' ' ~ k)|trim}) %}{% endfor %}{% endfor %}
+
+{# hero #}
+<section class="v4s v4g-hero v4t-hero" aria-labelledby="t-h">
+  <div class="v4s__in v4g-hero__in">
+    <div class="v4g-hero__txt">
+      <nav class="v4g-crumb" aria-label="Breadcrumb"><a href="{{ base }}">Home</a><i aria-hidden="true"></i><span aria-current="page">Treatments</span></nav>
+      <h1 id="t-h" class="v4-h v4s__h"><span class="v4-h__script">every treatment</span><span class="v4-h__big">Planned for you</span></h1>
+      <p class="v4s__lede">Skin, injectables, lifting, lasers, hair, body and wellness — {{ C.TREATMENT_TOTAL }} treatments, from non-surgical to surgical, across both clinics. Each one starts with a consultation with Dr Faria Khan, a Consultant Dermatologist with {{ C.DOCTOR.years }} years of practice.</p>
+      <div class="v4-vis__cta v4g-hero__cta">
+        <a class="v4-mbook v4-mbook--nav v4-mbook--hero" href="#catalogue"><i class="v4-mbook__cal">{{ i3('steth') }}</i><span class="v4-mbook__t"><b>Browse treatments</b></span>{{ arrow() }}</a>
+        <button class="v4-mbook v4-mbook--nav v4-mbook--hero v4-mbook--glass" type="button" data-chat><i class="v4-mbook__cal">{{ i3('chat') }}</i><span class="v4-mbook__t"><b>Not sure? Ask us</b></span>{{ arrow() }}</button>
+      </div>
+      <ul class="v4g-stats">
+        <li><b>{{ C.TREATMENT_TOTAL }}</b><span>Treatments</span></li>
+        <li><b>{{ C.CATEGORIES|length }}</b><span>Specialities</span></li>
+        <li><b>{{ C.DOCTOR.years }}</b><span>Years in dermatology</span></li>
+      </ul>
+    </div>
+    <div class="v4g-hero__art" aria-hidden="true">
+      <figure class="v4g-pr v4g-pr--a"><img src="{{ img('lib/q-switch-laser-close-c') }}" alt=""></figure>
+      <figure class="v4g-pr v4g-pr--b"><img src="{{ img('lib/hifu-with-patient-c') }}" alt=""></figure>
+      <figure class="v4g-pr v4g-pr--c"><img src="{{ img('img/dr-injector') }}" alt=""></figure>
+      <span class="v4g-hero__tag"><i></i>Dermatologist-led · Consultation first</span>
+    </div>
+  </div>
+</section>
+
+{# browse by area #}
+<section class="v4s v4t-areas" aria-labelledby="ar-h">
+  <span class="v4s-clinics__dr v4t-dr" aria-hidden="true">Treatments</span>
+  <div class="v4s__in">
+    <header class="v4s__head v4s__head--row">
+      <div><h2 id="ar-h" class="v4-h v4s__h"><span class="v4-h__script">start with</span><span class="v4-h__big">Your concern</span></h2>
+      <p class="v4s__lede">Pick the area you'd like to change — we'll show the treatments Dr Faria uses for it.</p></div>
+    </header>
+    <div class="v4t-areas__grid">
+      {% for k, n, ic, slugs in AREAS %}<button class="v4t-area" type="button" data-area="{{ k }}"><i class="v4t-area__ic">{{ i3(ic) }}</i><b>{{ n }}</b><small>{{ slugs|length }} treatments</small><svg class="v4t-area__go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>{% endfor %}
+    </div>
+  </div>
+</section>
+
+{# catalogue: filters + search + cards grouped by speciality #}
+<section class="v4s v4t-cat" id="catalogue" aria-labelledby="cat-h">
+  <div class="v4s__in">
+    <header class="v4s__head v4s__head--row">
+      <h2 id="cat-h" class="v4-h v4s__h"><span class="v4-h__script">all</span><span class="v4-h__big">Treatments</span></h2>
+      <p class="v4g-count"><b data-tcount>{{ TX|length }}</b><span data-tlabel>treatments</span></p>
+    </header>
+    <div class="v4t-bar">
+      <label class="v4t-q"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><input type="search" placeholder="Search a treatment or concern — typos are fine" aria-label="Search treatments" autocomplete="off" spellcheck="false"><button class="v4t-q__x" type="button" aria-label="Clear search" hidden>{{ i('close') }}</button></label>
+      <p class="v4t-dym" hidden></p>
+      <div class="v4t-filter" role="group" aria-label="Filter by speciality">
+        <button type="button" data-tcat="all" aria-pressed="true"><i class="v4g-filter__ic">{{ i3('steth') }}</i><span>All</span><small>{{ TX|length }}</small></button>
+        {% for k, n, d in C.CATEGORIES %}<button type="button" data-tcat="{{ k }}" aria-pressed="false"><i class="v4g-filter__ic">{{ i3('c-' ~ k) }}</i><span>{{ n }}</span><small>{{ TX|selectattr('cat', 'equalto', k)|list|length }}</small></button>{% endfor %}
+      </div>
+      <p class="v4t-areaon" hidden><span>Showing treatments for <b></b></span><button type="button" data-area-clear>Show all</button></p>
+    </div>
+    {% for k, n, d in C.CATEGORIES %}
+    <div class="v4t-group" data-group="{{ k }}">
+      <header class="v4t-group__h"><i class="v4t-group__ic">{{ i3('c-' ~ k) }}</i><div><h3>{{ n }}</h3><p>{{ d }}</p></div><small>{{ TX|selectattr('cat', 'equalto', k)|list|length }}</small></header>
+      <div class="v4t-grid">
+        {% for t in TX if t.cat == k %}{{ card(t, CAT, AREA_OF.get(t.slug, '')) }}{% endfor %}
+      </div>
+    </div>
+    {% endfor %}
+    <div class="v4t-empty" hidden>
+      <b>Nothing close to that.</b><span>Tell us what you'd like to change and Dr Faria's team will suggest the right plan.</span>
+      <button class="v4-mbook v4-mbook--nav v4-mbook--hero v4-mbook--glass" type="button" data-chat><i class="v4-mbook__cal">{{ i3('chat') }}</i><span class="v4-mbook__t"><b>Ask the concierge</b></span>{{ arrow() }}</button>
+    </div>
+  </div>
+</section>
+
+{# how a plan is made #}
+<section class="v4s v4t-how" aria-labelledby="how-h">
+  <div class="v4s__in">
+    <header class="v4s__head"><h2 id="how-h" class="v4-h v4s__h"><span class="v4-h__script">how a plan</span><span class="v4-h__big">Is made</span></h2></header>
+    <ol class="v4t-steps">
+      <li><i>01</i><b>Consultation</b><span>Your history, goals and a close look at your skin with Dr Faria.</span></li>
+      <li><i>02</i><b>Written plan</b><span>What we'll do, how many sessions, the cost — and why.</span></li>
+      <li><i>03</i><b>Prepare</b><span>Clear instructions for the days before your session.</span></li>
+      <li><i>04</i><b>Treatment</b><span>Carried out by Dr Faria or her trained team, under her supervision.</span></li>
+      <li><i>05</i><b>24-hour aftercare</b><span>Aftercare supervision on WhatsApp for 24 hours after treatment, then follow-up.</span></li>
+    </ol>
+  </div>
+</section>
+
+{# closing card #}
+<section class="v4s v4g-end" aria-labelledby="end-h">
+  <div class="v4s__in">
+    <div class="v4g-end__card">
+      <div>
+        <h2 id="end-h" class="v4-h v4s__h"><span class="v4-h__script">not sure where to start?</span><span class="v4-h__big">Book a consultation</span></h2>
+        <p class="v4s__lede">Dr Faria will look at your skin first, then recommend only what you need — at DHA Phase 6 or North Nazimabad.</p>
+      </div>
+      <div class="v4-vis__cta">
+        <a class="v4-mbook v4-mbook--nav v4-mbook--hero" href="{{ base }}book.html" data-cue="plip"><i class="v4-mbook__cal">{{ i3('calendar') }}</i><span class="v4-mbook__t"><b>Book a consultation</b></span>{{ arrow() }}</a>
+        <button class="v4-mbook v4-mbook--nav v4-mbook--hero v4-mbook--glass" type="button" data-chat><i class="v4-mbook__cal">{{ i3('chat') }}</i><span class="v4-mbook__t"><b>Get a personalised quote</b></span>{{ arrow() }}</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% for t in TX %}{{ tpl(t, CAT, base) }}{% endfor %}
+{{ modal() }}
+{% endblock %}

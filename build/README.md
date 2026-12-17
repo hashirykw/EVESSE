@@ -2,9 +2,9 @@
 
 | Variant | Where | Look |
 |---|---|---|
-| 1 · Current | `/` | The original build, unchanged apart from three new menu links, the variant switcher and the new pages |
+| 1 · Current | `/` | The original wine-and-gold design. Its pages are templates in `templates/v1/src`, so its facts come from `content.py` too |
 | 2 · Blush Bloom | `/v2/` | Blush glass, 3D flowers, extruded headline, falling petals |
-| 3 · Sage Glass | `/v3/` | Frozen snapshot (commit 37a92eb): sage petal paper, glass, Bodoni. Not rebuilt; uses `ev-core-v3.js` and `v4-v3.js` |
+| 3 · Sage Glass | `/v3/` | Sage petal paper, glass, Bodoni. Design kept as it was on 14 Dec (`templates/v3`, `ev-core-v3.js`, `v4-v3.js`); its facts and wording follow variant 4 |
 | 4 · Olive & Charcoal | `/v4/` | Built from the sage-glass templates (`templates/v4`): Cream + Olive and Marble-grey + Charcoal colourways (`build/tones.py`), Dr Faria's 18 Dec changes |
 
 Every variant has: Home, Treatments (filter + search), 41 treatment pages, Dr Faria, Clinics, Celebrities, Gallery (VERZISH fanned deck + full masonry), Media, Book, Privacy, 404.
@@ -34,4 +34,6 @@ Sound is off by default (speaker in the nav). Cues are synthesised with WebAudio
 - Opening hours for both clinics, exact map pins (current coordinates are area-level, used only to compare distance)
 - Google rating, if she wants it shown (V3 "wall of seals" is ready for it)
 - Surgeons for the surgical pages
-- `about.html` (variant 1) says she trained in aesthetic medicine in the USA — her own post says Dow → PNS Shifa → Aga Khan University
+- 323 treatments are quoted everywhere, but only 41 are listed on the site — add the rest to `content.py` when she sends the list
+- "FDA-approved devices" — which devices, and which clearance each one has
+- "American Board Certified" — the name of the board

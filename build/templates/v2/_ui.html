@@ -28,7 +28,7 @@
     <img src="{{ img(b.home_img or b.img) }}" alt="Evessé {{ b.name }}" loading="lazy">
     <span class="v2-tag"><i aria-hidden="true"></i>{{ b.label }}</span>
     <figcaption class="v2-glass v2-ph__cap">
-      <small>Evessé</small><b>{{ b.name }}</b><span>{{ b.short }}</span>
+      <small>Evessé</small><b>{{ b.name }}</b><span>{{ b.short }}</span><span class="v2-lm">{{ b.landmark }}</span>
     </figcaption>
   </figure>
   <p class="v2-clinic__tel">{% for p in b.phones %}<a href="tel:{{ p|tel }}">{{ p }}</a>{% endfor %}</p>
