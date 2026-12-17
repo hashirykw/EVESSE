@@ -3,13 +3,15 @@
 
 // zones in displayed (mirrored) image coordinates, calibrated against the photo
 const ZONES = [
-  { t: 'Sebaceous pores', d: 'Densest around the nose — where blackheads and enlarged pores begin.', test: (x, y) => x > 0.8 && y < 0.36 },
-  { t: 'Vermilion border', d: 'The line where lip meets skin. It softens with age; fillers redefine it.', test: (x, y) => x > 0.7 && y > 0.44 && y < 0.6 },
-  { t: 'Lip mucosa', d: 'No oil glands of its own — the reason lips are first to dehydrate.', test: (x, y) => x > 0.72 && y >= 0.6 },
-  { t: 'Hair follicle', d: 'Every hair grows from a follicle rooted in the dermis, a few millimetres down.', test: (x) => x < 0.36 },
-  { t: 'Melanocytes', d: 'Pigment cells at the base of the epidermis — the source of freckles and dark spots.', test: (x, y) => x > 0.56 && x <= 0.8 && y < 0.32 },
-  { t: 'Stratum corneum', d: 'The outer 15–20 layers of flattened cells — your moisture barrier.', test: (x, y) => x < 0.5 },
-  { t: 'Microrelief', d: 'The fine criss-cross texture of skin. Peels and microneedling refine it.', test: () => true },
+  { t: 'Hair follicle', d: 'Every hair grows from a follicle rooted in the dermis, a few millimetres down.', test: (x, y) => (x > 0.8 && y < 0.36) || (x > 0.885 && y < 0.7) || (x > 0.74 && y < 0.21) },
+  { t: 'Frown & forehead lines', d: 'Formed by the muscles underneath. Botox softens them, and your expression stays.', test: (x, y) => y < 0.33 },
+  { t: 'Eyelid & under-eye', d: 'The thinnest skin on the body, so it is the first to show tiredness and fine lines.', test: (x, y) => x > 0.71 && y < 0.395 },
+  { t: 'Sebaceous pores', d: 'Densest around the nose — where blackheads and enlarged pores begin.', test: (x, y) => x < 0.715 && y < 0.465 },
+  { t: 'Vermilion border', d: 'The line where lip meets skin. It softens with age; fillers redefine it.', test: (x, y) => x < 0.725 && y < 0.55 },
+  { t: 'Melanocytes', d: 'Pigment cells at the base of the epidermis — the source of freckles and dark spots.', test: (x, y) => y < 0.49 },
+  { t: 'Jawline', d: 'Firmness here depends on collagen. HIFU and threads lift it without surgery.', test: (x, y) => y < 0.645 },
+  { t: 'Neck', d: 'Thinner than the face and often forgotten. It shows sun and laxity early.', test: (x, y) => y < 0.82 },
+  { t: 'Stratum corneum', d: 'The outer 15–20 layers of flattened cells — your moisture barrier.', test: () => true },
 ];
 
 const VS = `attribute vec2 a; varying vec2 vUv; void main(){ vUv = a*0.5+0.5; gl_Position = vec4(a,0.,1.); }`;
@@ -37,9 +39,9 @@ void main(){
   vec2 p = vec2(vUv.x, 1.0 - vUv.y) * uRes;
   vec2 iu = imgUv(p);
   vec3 base = tx(iu);
-  vec3 col = pow(base * vec3(0.68, 0.61, 0.56), vec3(1.06));
+  vec3 col = base * vec3(0.97, 0.955, 0.95);
   float sweep = exp(-pow((vUv.x*0.85 + (1.0-vUv.y)*0.3 - fract(uT*0.03)*2.4 + 0.5)*3.0, 2.0));
-  col += vec3(0.11,0.075,0.04) * sweep;
+  col += vec3(0.03,0.022,0.016) * sweep;
   float d = distance(p, uLens);
   float f = d / uR;
   if (f < 1.0) {
@@ -56,7 +58,7 @@ void main(){
     float pores = smoothstep(0.08, 0.0, cell(ip)) ;
     float lines = smoothstep(0.03, 0.0, abs(fract((ip.x*0.7+ip.y*0.45)*0.18) - 0.5) - 0.47) * 0.5 + smoothstep(0.03, 0.0, abs(fract((ip.x*0.5-ip.y*0.8)*0.15) - 0.5) - 0.47) * 0.5;
     float skinMask = smoothstep(0.18, 0.4, luma(c));
-    s *= 1.0 - (pores*0.07 + lines*0.025) * skinMask;
+    s *= 1.0 - (pores*0.045 + lines*0.02) * skinMask;
     vec3 gilt = vec3(0.88, 0.74, 0.47);
     s = mix(s, gilt, smoothstep(0.015, 0.06, abs(hp)) * 0.1 * skinMask);
     vec2 g = abs(fract((p - uLens) / (uR*0.25)) - 0.5);
@@ -68,7 +70,7 @@ void main(){
   }
   float ring = smoothstep(1.4, 1.0, f) * step(1.0, f);
   col *= 1.0 - 0.28 * ring * uIn;
-  vec2 v = vUv - 0.5; col *= 1.0 - 0.5 * dot(v, v);
+  vec2 v = vUv - 0.5; col *= 1.0 - 0.22 * dot(v, v);
   gl_FragColor = vec4(col, 1.0);
 }`;
 
@@ -109,16 +111,20 @@ export function init(hero) {
     R = mobile ? (innerWidth < 640 ? Math.min(78, W * 0.19) : 92) : Math.min(150, Math.max(110, W * 0.085));
     if (mobile && ro) contentTop = ro.getBoundingClientRect().top - r.top;
     lens.style.setProperty('--r', R + 'px');
+    // where the headline ends, so the lens never sits on the words
+    headRight = 0;
+    if (!mobile && title) for (const el of title.children) { const g = document.createRange(); g.selectNodeContents(el); headRight = Math.max(headRight, g.getBoundingClientRect().right - r.left); }
   };
 
   // pointer + idle drift
   let tx = 0, ty = 0, x = 0, y = 0, lastMove = -1e9, inten = 0, tIn = 1;
-  let contentTop = H * 0.5;
+  let contentTop = H * 0.5, headRight = 0;
+  const title = hero.querySelector('#hero-title');
   const bounds = () => mobile
     ? (W >= 640
       ? { x0: Math.max(W * 0.62, 430 + R), x1: W - R - 14, y0: 96 + R, y1: H - R - 170 }
       : { x0: R + 6, x1: W - R - 6, y0: 74 + R, y1: Math.max(74 + R, contentTop - R - 10) })
-    : { x0: W * 0.58, x1: W - R * 0.8, y0: R + 90, y1: H - R - 120 };
+    : { x0: Math.min(W - R - 40, Math.max(W * 0.7, headRight + R + 34)), x1: Math.min(W - R - 26, W * 0.85), y0: Math.max(R + 100, H * 0.3), y1: Math.min(H - R - 120, H * 0.66) };
   const clampT = () => { const b = bounds(); tx = Math.min(b.x1, Math.max(b.x0, tx)); ty = Math.min(b.y1, Math.max(b.y0, ty)); };
   const onMove = e => {
     const r = hero.getBoundingClientRect();
@@ -142,9 +148,9 @@ export function init(hero) {
         if (ro) { roT.textContent = ZONES[z].t; roD.textContent = ZONES[z].d; ro.classList.remove('is-swapping'); }
       }, 180);
     }
-    lens.classList.toggle('flip', mobile ? x > W * 0.5 : x > W * 0.74);
+    lens.classList.toggle('above', y + R + 150 > Math.min(H, innerHeight) - 80);
   };
-  const focal = () => mobile ? [0.62, 0.42] : [0.5, 0.42];
+  const focal = () => mobile ? [0.865, 0.3] : [0.86, 0.5];
 
   let visible = true, raf = 0, lastT = 0, t0 = performance.now();
   new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible && !raf) raf = requestAnimationFrame(frame); }).observe(hero);

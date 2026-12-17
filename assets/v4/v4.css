@@ -2758,3 +2758,13 @@ body.pg-book::before { content: none; }
   html.ev-chat-lock, html.ev-chat-lock body { overflow: hidden; }
   html.ev-chat-lock .ev-dock { opacity: 0; pointer-events: none; transition: opacity .25s; }
 }
+
+/* stat boxes: every number on one line, every label starting on the line below it, whatever the label's length */
+.v4g-stats { width: min(100%, 540px); }
+.v4g-stats li { align-content: start; grid-template-rows: auto auto; gap: .7rem; padding: 1.15rem .5rem 1.05rem; }
+.v4g-stats b { line-height: 1; white-space: nowrap; font-variant-numeric: lining-nums; }
+.v4g-stats span { max-width: 100%; line-height: 1.45; letter-spacing: .12em; text-wrap: balance; }
+.v4g-stats span small { display: block; margin-top: .3rem; font: 500 .68rem/1.35 "Jost", system-ui, sans-serif; letter-spacing: .01em; text-transform: none; color: rgba(241, 244, 242, .74); }
+.v4-meet__glance .v4-data li { align-content: start; }
+@media (max-width: 760px) { .v4g-stats { width: 100%; } .v4g-stats li { padding: .95rem .25rem .9rem; } .v4g-stats span { font-size: .5rem; letter-spacing: .07em; } .v4g-stats span small { font-size: .64rem; } }
+html body .v4g-stats span em { display: block; font: inherit; letter-spacing: inherit; color: inherit; } @media (max-width: 760px) { .v4g-stats span em { min-height: 2.9em; } }

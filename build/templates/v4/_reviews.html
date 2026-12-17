@@ -4,7 +4,7 @@
 {% macro stars() -%}<span class="v4r-stars" role="img" aria-label="5 out of 5 stars">{% for _ in range(5) %}<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.8l2.5 5.3 5.8.7-4.3 4 1.1 5.7L10 14.7l-5.1 2.8 1.1-5.7-4.3-4 5.8-.7z"/></svg>{% endfor %}</span>{%- endmacro %}
 {% set CH = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>' %}
 {% set OUT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>' %}
-<section class="v4s v4dk" id="reviews" aria-labelledby="rv-h">
+<section class="v4s v4dk{% if lt %} v4lt{% endif %}" id="reviews" aria-labelledby="rv-h">
   <span class="v4s-clinics__dr v4dk-dr" aria-hidden="true">Reviews</span>
   <div class="v4s__in">
     <div class="v4dk__head">

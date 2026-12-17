@@ -12,7 +12,7 @@
 {% set counts = {'tv': 0, 'pod': 0, 'talk': 0, 'cause': 0} %}{% for outlet, kind, line, im in C.MEDIA %}{% set g = KIND.get(outlet, ('talk', ''))[0] %}{% set _ = counts.update({g: counts[g] + 1}) %}{% endfor %}
 
 {# hero #}
-<section class="v4s v4g-hero v4m-hero" aria-labelledby="m-h">
+<section class="v4s v4g-hero v4m-hero v4lt" aria-labelledby="m-h">
   <div class="v4s__in v4g-hero__in">
     <div class="v4g-hero__txt">
       <nav class="v4g-crumb" aria-label="Breadcrumb"><a href="{{ base }}">Home</a><i aria-hidden="true"></i><span aria-current="page">Media</span></nav>
@@ -41,7 +41,7 @@
 
 {# featured: the national-TV appearance, large #}
 {% set f = C.MEDIA[0] %}
-<section class="v4s v4m-feat v4lt" aria-labelledby="ft-h">
+<section class="v4s v4m-feat" aria-labelledby="ft-h">
   <span class="v4s-clinics__dr v4m-dr" aria-hidden="true">On air</span>
   <div class="v4s__in">
     <article class="v4m-feat__card">
@@ -62,7 +62,7 @@
 </section>
 
 {# every appearance: filters + cards #}
-<section class="v4s v4m-all" id="appearances" aria-labelledby="ap-h">
+<section class="v4s v4m-all v4lt" id="appearances" aria-labelledby="ap-h">
   <div class="v4s__in">
     <header class="v4s__head v4s__head--row">
       <h2 id="ap-h" class="v4-h v4s__h"><span class="v4-h__script">every</span><span class="v4-h__big">Appearance</span></h2>
@@ -88,7 +88,7 @@
 </section>
 
 {# what she talks about #}
-<section class="v4s v4m-topics v4lt" aria-labelledby="tp-h">
+<section class="v4s v4m-topics" aria-labelledby="tp-h">
   <div class="v4s__in">
     <header class="v4s__head"><h2 id="tp-h" class="v4-h v4s__h"><span class="v4-h__script">what she</span><span class="v4-h__big">Talks about</span></h2>
       <p class="v4s__lede">The subjects Dr Faria returns to on air — practical, evidence-led and made for Pakistani skin.</p></header>
@@ -100,7 +100,7 @@
 </section>
 
 {# follow her channels #}
-<section class="v4s v4m-follow" aria-labelledby="fl-h">
+<section class="v4s v4m-follow v4lt" aria-labelledby="fl-h">
   <div class="v4s__in">
     <div class="v4g-end__card v4m-follow__card">
       <div>
@@ -114,7 +114,7 @@
   </div>
 </section>
 
-{{ promo('gallery', base) }}
+{{ promo('gallery', base, false) }}
 
 {# closing card #}
 <section class="v4s v4g-end v4lt" aria-labelledby="end-h">

@@ -11,9 +11,9 @@
 {% endmacro %}
 
 {# promo card pointing to the other page #}
-{% macro promo(to, base) %}
+{% macro promo(to, base, lt=false) %}
 {% if to == 'gallery' %}
-<section class="v4s v4x-promo" aria-labelledby="px-h">
+<section class="v4s v4x-promo{% if lt %} v4lt{% endif %}" aria-labelledby="px-h">
   <div class="v4s__in">
     <a class="v4x-promo__card" href="{{ base }}gallery.html#walk">
       <span class="v4x-promo__art" aria-hidden="true">
@@ -29,7 +29,7 @@
   </div>
 </section>
 {% else %}
-<section class="v4s v4x-promo" aria-labelledby="px-h">
+<section class="v4s v4x-promo{% if lt %} v4lt{% endif %}" aria-labelledby="px-h">
   <div class="v4s__in">
     <a class="v4x-promo__card" href="{{ base }}media.html#appearances">
       <span class="v4x-promo__art" aria-hidden="true">

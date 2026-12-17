@@ -164,7 +164,7 @@
   /* ── hero lens ── */
   const hero = $('#hero');
   if (hero && $('.hero__canvas', hero)) {
-    import('./hero-lens.js?v=3e4e9dba').then(m => m.init(hero)).catch(err => console.warn(err));
+    import('./hero-lens.js?v=6446aa0c').then(m => m.init(hero)).catch(err => console.warn(err));
   }
 
   /* ── five markers ── */

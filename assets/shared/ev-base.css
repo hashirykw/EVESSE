@@ -487,3 +487,13 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .ev-rv__c figcaption b { font-weight: 600; font-size: 1rem; }
 .ev-rv__c figcaption span { color: var(--ink2, inherit); }
 @media (max-width: 900px) { .ev-rv { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(82vw, 340px); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: .6rem; } .ev-rv__c { scroll-snap-align: start; } }
+
+/* variant button: a small square of four dots; its name slides out on hover */
+.ev-switch__tog { width: 38px; padding: 0; justify-content: center; gap: 0; transition: width .35s cubic-bezier(.2, .8, .2, 1), gap .35s; overflow: hidden; white-space: nowrap; }
+.ev-switch__tog i { display: grid; grid-template-columns: 7px 7px; gap: 4px; flex: none; }
+.ev-switch__tog span { width: 0; opacity: 0; overflow: hidden; transition: width .35s cubic-bezier(.2, .8, .2, 1), opacity .25s; }
+@media (hover: hover) { .ev-switch__tog:hover { width: 130px; gap: .6rem; } .ev-switch__tog:hover span { display: inline; width: 78px; opacity: 1; } }
+.ev-switch.is-open .ev-switch__tog { width: 130px; gap: .6rem; } .ev-switch.is-open .ev-switch__tog span { display: inline; width: 78px; opacity: 1; }
+/* phones: a slim tab on the screen edge, inside the page margin, so it covers nothing */
+@media (max-width: 760px) { .ev-switch { left: 0; bottom: auto; top: 46%; } .ev-switch__tog { width: 16px; height: 58px; border-radius: 0 8px 8px 0; border-left: 0; } .ev-switch__tog i { grid-template-columns: 6px; gap: 5px; } .ev-switch__tog i b { width: 6px; height: 6px; }
+  .ev-switch.is-open .ev-switch__tog { width: 16px; gap: 0; } .ev-switch.is-open .ev-switch__tog span { display: none; } .ev-switch__list { left: 24px; bottom: auto; top: 50%; translate: 0 -50%; } }

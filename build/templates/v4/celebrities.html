@@ -12,7 +12,7 @@
 ] %}
 
 {# hero #}
-<section class="v4s v4g-hero v4c-hero" aria-labelledby="c-h">
+<section class="v4s v4g-hero v4c-hero v4lt" aria-labelledby="c-h">
   <div class="v4s__in v4g-hero__in">
     <div class="v4g-hero__txt">
       <nav class="v4g-crumb" aria-label="Breadcrumb"><a href="{{ base }}">Home</a><i aria-hidden="true"></i><span aria-current="page">Celebrities</span></nav>
@@ -38,7 +38,7 @@
 </section>
 
 {# signature: the wall of trust — two rows of framed faces drifting in opposite directions, a glass seal in the middle #}
-<section class="v4s v4c-wall v4lt" aria-labelledby="w-h">
+<section class="v4s v4c-wall" aria-labelledby="w-h">
   <span class="v4s-clinics__dr v4c-dr" aria-hidden="true">Trusted</span>
   <div class="v4c-wall__rows" aria-hidden="true">
     {% for r in [0, 1] %}<div class="v4c-wall__row{% if r %} v4c-wall__row--rev{% endif %}"><div class="v4c-wall__track">{% for k in range(2) %}{% for p in (WALL if not r else WALL|reverse) %}<figure><img src="{{ img(p, True) }}" alt="" loading="lazy"></figure>{% endfor %}{% endfor %}</div></div>{% endfor %}
@@ -52,7 +52,7 @@
 </section>
 
 {# their stories #}
-<section class="v4s v4c-stories" id="stories" aria-labelledby="st-h">
+<section class="v4s v4c-stories v4lt" id="stories" aria-labelledby="st-h">
   <div class="v4s__in">
     <header class="v4s__head"><h2 id="st-h" class="v4-h v4s__h"><span class="v4-h__script">in their</span><span class="v4-h__big">Own words</span></h2>
       <p class="v4s__lede">What each guest came in for — never more than they chose to share.</p></header>
@@ -83,7 +83,7 @@
 
 {# moments, in the 3D walk-through #}
 {% set WALK = [] %}{% for p in WALL %}{% set _ = WALK.append((p, 'Moments', '')) %}{% endfor %}
-<section class="v4s v4g-walk v4c-walk v4lt" id="walk" aria-labelledby="walk-h">
+<section class="v4s v4g-walk v4c-walk" id="walk" aria-labelledby="walk-h">
   <div class="v4s__in">
     <header class="v4s__head v4s__head--row">
       <h2 id="walk-h" class="v4-h v4s__h"><span class="v4-h__script">the</span><span class="v4-h__big">Moments</span></h2>
@@ -103,10 +103,10 @@
   <p class="v4g-walk__hint">Hover, swipe or tap a panel to open it</p>
 </section>
 
-{{ promo('media', base) }}
+{{ promo('media', base, true) }}
 
 {# closing card #}
-<section class="v4s v4g-end v4lt" aria-labelledby="end-h">
+<section class="v4s v4g-end" aria-labelledby="end-h">
   <div class="v4s__in">
     <div class="v4g-end__card">
       <div>

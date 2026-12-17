@@ -4,7 +4,7 @@
 {% from 'partials/icons3d.html' import i3 %}
 {% block main %}
 {# hero: the clinic footage full screen, words and buttons over it #}
-<section class="v4-hero" aria-label="Evessé by Dr. Faria">
+<section class="v4-hero v4lt" aria-label="Evessé by Dr. Faria">
   <div class="v4-box">
     <video class="v4-box__vid" src="/assets/video/v4-hero-broll.mp4?v=3" poster="/assets/video/v4-hero-broll.jpg?v=3" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video>
     <div class="v4-box__txt">
@@ -22,7 +22,7 @@
   </div>
 </section>
 
-<section class="v4-meet" aria-labelledby="meet-h">
+<section class="v4-meet v4lt" aria-labelledby="meet-h">
   <div class="v4-meet__in">
     <div class="v4-meet__media" data-rv>
       <figure class="v4-meet__img"><img src="{{ img('lib/dr-faria-pink-suit') }}" alt="Dr Faria Khan, Consultant Dermatologist and founder of Evessé" width="1684" height="2184" loading="lazy"></figure>
@@ -115,7 +115,7 @@
   'wellness': ('Renew', 'Private care, led by women doctors.', 'lib/dha-procedure-corridor', '50% 50%'),
   'surgical': ('Reshape', 'Surgical refinement, planned with care.', 'img/dr-desk', '50% 28%'),
 } %}
-<section class="v4s tw" aria-labelledby="tw-h">
+<section class="v4s tw v4lt" aria-labelledby="tw-h">
   <div class="v4s__in">
     <header class="v4s__head v4s__head--row">
       <h2 id="tw-h" class="v4-h v4s__h"><span class="v4-h__script">everything we do,</span><span class="v4-h__big">In eight words.</span></h2>
@@ -139,7 +139,7 @@
 </section>
 
 {# her journey #}
-<section class="v4s v4s-path v4lt" aria-labelledby="path-h">
+<section class="v4s v4s-path" aria-labelledby="path-h">
   <div class="v4s__in v4s-jr">
     <div class="v4s-jr__media" data-rv>
       <figure class="v4s-jr__ph"><img src="{{ img('lib/green-sweater-portrait') }}" alt="Dr Faria Khan at Evessé" loading="lazy"></figure>
@@ -162,7 +162,7 @@
 </section>
 
 {# celebrities #}
-<section class="v4s v4s-celebs" aria-labelledby="cel-h">
+<section class="v4s v4s-celebs v4lt" aria-labelledby="cel-h">
   <div class="v4s__in">
     <header class="v4s__head v4s__head--row">
       <div>
@@ -195,7 +195,7 @@
 </section>
 
 {# as seen on #}
-<section class="v4s v4s-media v4lt" aria-labelledby="med-h">
+<section class="v4s v4s-media" aria-labelledby="med-h">
   <div class="v4s__in">
     <header class="v4s__head v4s__head--row">
       <h2 id="med-h" class="v4-h v4s__h"><span class="v4-h__script">as seen on</span><span class="v4-h__big">TV &amp; Talks</span></h2>
@@ -210,8 +210,8 @@
 {# gallery #}
 <div class="v4s v4s-gal v4lt">{{ fan('Inside <em>Evessé</em>', 'Gallery', base) }}</div>
 
-{% include 'v4/_clinics.html' %}
-{% include 'v4/_reviews.html' %}
+{% set lt = true %}{% include 'v4/_clinics.html' %}
+{% set lt = false %}{% include 'v4/_reviews.html' %}
 
 {# questions + contact form #}
 <section class="v4s v4s-contact v4lt" id="contact" aria-labelledby="ct-h">

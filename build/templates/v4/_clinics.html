@@ -1,7 +1,7 @@
 {% from 'partials/icons.html' import i %}
 {% from 'partials/icons3d.html' import i3 %}
 {# the two clinics #}
-<section class="v4s v4s-clinics v4lt" aria-labelledby="cl-h">
+<section class="v4s v4s-clinics{% if lt %} v4lt{% endif %}" aria-labelledby="cl-h">
   <span class="v4s-clinics__dr" aria-hidden="true">Dr Faria</span>
   <div class="v4s__in">
     <header class="v4s__head v4s__head--row">

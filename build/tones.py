@@ -22,15 +22,27 @@ def tone_paper(src, dst, rgb, detail=1.0, size=None, seamless=False):
         k = out.shape[0] // 6
         w = np.linspace(0, 1, k, dtype=np.float32)[:, None, None]
         out[-k:] = out[-k:] * (1 - w) + out[:k] * w
-        out = np.concatenate([out[k // 2:], out[:k // 2]], axis=0)
+        out = out[k:]                                                        # the end now runs on into the new first row
     Image.fromarray((out * 255).astype(np.uint8)).save(dst, 'WEBP', quality=86, method=6)
 
 PAPERS = {  # name: (rgb, relief)
     'olive':    ((92, 97, 74), .72),    # NN entrance wall, keeps the roses
-    'cream':    ((233, 224, 205), .55),   # corridor walls, roses faint
+    'cream':    ((244, 242, 235), .34),   # near-white, the faintest olive warmth; roses just visible
     'graphite': ((72, 70, 67), .8),      # DHA entrance, lifted a little
-    'marble':   ((216, 214, 209), .55),   # marble arch
+    'marble':   ((241, 241, 239), .34),   # near-white marble
 }
+
+def edge_mask(w=1600, h=400):
+    """The join between a dark and a light band: one long, soft fade along a slow curve, with no edge anywhere in it.
+    Dithered, so it never shows steps. Both strips tile sideways."""
+    x = np.arange(w, dtype=np.float32)[None] / w * 2 * np.pi; y = (np.arange(h, dtype=np.float32)[:, None] + .5) / h
+    env = np.sin(np.pi * y) ** 1.2                                               # flat at both ends, so it meets plain stone
+    t = np.clip(y + env * (.075 * np.sin(x + .6) + .03 * np.sin(2 * x + 2.1)), 0, 1)
+    a = t * t * t * (t * (t * 6 - 15) + 10)
+    a = a + np.random.default_rng(2).uniform(-.5, .5, (h, w)).astype(np.float32) / 255 * (a > .004) * (a < .996)
+    for name, al in (('band-edge-top.webp', a), ('band-edge-bot.webp', np.roll(a[::-1, ::-1], w // 3, axis=1))):
+        o = np.zeros((h, w, 4), np.uint8); o[..., 3] = np.round(np.clip(al, 0, 1) * 255).astype(np.uint8)
+        Image.fromarray(o, 'RGBA').save(A('gen', name), 'WEBP', quality=50, alpha_quality=90, method=6)
 
 # ── stylesheet re-tone ──
 def hx(c): return tuple(int(c[i:i + 2], 16) for i in (1, 3, 5))
@@ -73,6 +85,7 @@ if __name__ == '__main__':
         sl = name in ('cream', 'marble')
         tone_paper(src, A('gen', 'tone-%s.webp' % name), rgb, rel, seamless=sl)
         tone_paper(src, A('gen', 'tone-%s-sm.webp' % name), rgb, rel, 627, seamless=sl)
+    edge_mask()
     for t in ('olive', 'charcoal'):
         open(A('v4', 'v4-%s.css' % t), 'w', encoding='utf-8').write(css_for(t))
     print('tones written')

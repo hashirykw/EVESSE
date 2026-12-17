@@ -29,10 +29,10 @@
 <link rel="preload" href="assets/fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/allura.woff2" as="font" type="font/woff2" crossorigin>
 <script type="importmap">{"imports":{"three":"./assets/vendor/three.module.min.js"}}</script>
-<link rel="modulepreload" href="assets/js/hero-lens.js?v=3e4e9dba">
-<link rel="preload" as="image" href="assets/img/skin-macro.webp" fetchpriority="high">
+<link rel="modulepreload" href="assets/js/hero-lens.js?v={{ ver('/assets/js/hero-lens.js').split('=')[1] }}">
+<link rel="preload" as="image" href="assets/img/hero-model.webp" imagesrcset="assets/img/hero-model-sm.webp 1200w, assets/img/hero-model.webp 2400w" imagesizes="(max-width: 900px) 190vh, 100vw" fetchpriority="high">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"MedicalClinic","name":"Evessé by Dr. Faria — Skin & Aesthetic Clinic","alternateName":"Evesse Aesthetic Clinic","medicalSpecialty":["Dermatology","PlasticSurgery"],"image":"https://evesse.nexlyr.solutions/assets/og/og-v1.jpg?v=1","url":"https://evesse.nexlyr.solutions/","sameAs":["https://www.instagram.com/evesse.clinic/","https://www.instagram.com/docfariakhan/","https://www.facebook.com/docfariakhan/"],"founder":{"@type":"Physician","name":"Dr. Faria Khan","jobTitle":"Consultant Dermatologist & Aesthetic Physician"},"department":[{"@type":"MedicalClinic","name":"Evessé — DHA Flagship","telephone":"+92-300-1172177","address":{"@type":"PostalAddress","streetAddress":"1st Floor, 38-C, Lane 11, Main Bukhari Commercial, Phase 6, DHA (opposite Defence Gold Souq)","addressLocality":"Karachi","addressCountry":"PK"}},{"@type":"MedicalClinic","name":"Evessé — North Nazimabad Flagship","telephone":"+92-333-5974283","address":{"@type":"PostalAddress","streetAddress":"2nd Floor, B-122, Block H, Five Star Roundabout, North Nazimabad (above Ahbab Sweets)","addressLocality":"Karachi","addressCountry":"PK"}}]}</script>
-<link rel="stylesheet" href="assets/css/site.css?v=4c064211">
+<link rel="stylesheet" href="assets/css/site.css?v={{ ver('/assets/css/site.css').split('=')[1] }}">
 <script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('ev-seen'))document.documentElement.classList.add('seen')}catch(e){}</script>
 </head>
 <body data-page="index.html">
@@ -70,7 +70,7 @@
 
 <main id="main">
   <section class="hero" id="hero" aria-labelledby="hero-title">
-    <img class="hero__fallback" src="assets/img/skin-macro.webp" alt="" fetchpriority="high" width="1122" height="552">
+    <img class="hero__fallback" src="assets/img/hero-model.webp" srcset="assets/img/hero-model-sm.webp 1200w, assets/img/hero-model.webp 2400w" sizes="(max-width: 900px) 190vh, 100vw" alt="" fetchpriority="high" width="2400" height="1300">
     <canvas class="hero__canvas" aria-hidden="true"></canvas>
     <div class="lens" aria-hidden="true"><div class="lens__ring"></div><div class="lens__tag"><span class="lens__term">Stratum corneum</span><span class="lens__def">The outer 15–20 layers of flattened cells — your moisture barrier.</span></div></div>
     <div class="wrap hero__content">

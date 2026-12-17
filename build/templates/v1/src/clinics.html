@@ -29,7 +29,7 @@
 <link rel="preload" href="assets/fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/allura.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"MedicalClinic","name":"Evessé by Dr. Faria — Skin & Aesthetic Clinic","alternateName":"Evesse Aesthetic Clinic","medicalSpecialty":["Dermatology","PlasticSurgery"],"image":"https://evesse.nexlyr.solutions/assets/og/og-v1.jpg?v=1","url":"https://evesse.nexlyr.solutions/","sameAs":["https://www.instagram.com/evesse.clinic/","https://www.instagram.com/docfariakhan/","https://www.facebook.com/docfariakhan/"],"founder":{"@type":"Physician","name":"Dr. Faria Khan","jobTitle":"Consultant Dermatologist & Aesthetic Physician"},"department":[{"@type":"MedicalClinic","name":"Evessé — DHA Flagship","telephone":"+92-300-1172177","address":{"@type":"PostalAddress","streetAddress":"1st Floor, 38-C, Lane 11, Main Bukhari Commercial, Phase 6, DHA (opposite Defence Gold Souq)","addressLocality":"Karachi","addressCountry":"PK"}},{"@type":"MedicalClinic","name":"Evessé — North Nazimabad Flagship","telephone":"+92-333-5974283","address":{"@type":"PostalAddress","streetAddress":"2nd Floor, B-122, Block H, Five Star Roundabout, North Nazimabad (above Ahbab Sweets)","addressLocality":"Karachi","addressCountry":"PK"}}]}</script>
-<link rel="stylesheet" href="assets/css/site.css?v=4c064211">
+<link rel="stylesheet" href="assets/css/site.css?v={{ ver('/assets/css/site.css').split('=')[1] }}">
 <script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('ev-seen'))document.documentElement.classList.add('seen')}catch(e){}</script>
 </head>
 <body data-page="clinics.html">
@@ -72,7 +72,7 @@
         <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span>Locations</span></nav>
         <h1>Two locations. <span class="script">One standard</span></h1>
         <p class="lede">DHA Phase 6 and North Nazimabad — the same doctor, the same protocols and the same care, closer to home.</p>
-        <ul class="v1-stats"><li><b>2</b><span>Locations in Karachi</span></li><li><b>{{ C.TREATMENT_TOTAL }}</b><span>Treatments</span></li><li><b>1 + {{ C.SPECIALISTS }}</b><span>Founder &amp; specialists, under Dr. Faria Khan</span></li></ul>
+        <ul class="v1-stats"><li><b>2</b><span><em>Locations</em><small>in Karachi</small></span></li><li><b>{{ C.TREATMENT_TOTAL }}</b><span><em>Treatments</em><small>non-surgical to surgical</small></span></li><li><b>1 + {{ C.SPECIALISTS }}</b><span><em>Founder + specialists</em><small>under Dr. Faria Khan</small></span></li></ul>
       </div>
       <figure class="page-hero__img" data-tilt><img src="assets/img/branch-night.webp" srcset="assets/img/branch-night-sm.webp 720w, assets/img/branch-night.webp 1400w" sizes="(max-width: 900px) 100vw, 40vw" alt="The lit Evessé signage on the North Nazimabad building at night" fetchpriority="high"></figure>
     </div>

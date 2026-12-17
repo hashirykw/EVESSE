@@ -7,7 +7,7 @@
 {% from 'v4/_switch.html' import switch, promo %}
 {% block main %}
 {# page hero: heading, two keys and glass stats on the left; a framed photo collage on the right #}
-<section class="v4s v4g-hero" aria-labelledby="g-h">
+<section class="v4s v4g-hero v4lt" aria-labelledby="g-h">
   <div class="v4s__in v4g-hero__in">
     <div class="v4g-hero__txt">
       <nav class="v4g-crumb" aria-label="Breadcrumb"><a href="{{ base }}">Home</a><i aria-hidden="true"></i><span aria-current="page">Gallery</span></nav>
@@ -60,12 +60,12 @@
 <div class="v4s v4s-gal v4g-deck v4lt">{{ fan('Browse by <em>collection</em>', 'The deck', base, False) }}</div>
 
 {# the two campuses, same cards and photo popup as the home page #}
-{% include 'v4/_clinics.html' %}
+{% set lt = false %}{% include 'v4/_clinics.html' %}
 
-{{ promo('media', base) }}
+{{ promo('media', base, true) }}
 
 {# closing call to action #}
-<section class="v4s v4g-end v4lt" aria-labelledby="end-h">
+<section class="v4s v4g-end" aria-labelledby="end-h">
   <div class="v4s__in">
     <div class="v4g-end__card">
       <div>

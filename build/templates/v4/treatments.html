@@ -7,7 +7,7 @@
 {% set AREA_OF = {} %}{% for k, n, ic, slugs in AREAS %}{% for s in slugs %}{% set _ = AREA_OF.update({s: (AREA_OF.get(s, '') ~ ' ' ~ k)|trim}) %}{% endfor %}{% endfor %}
 
 {# hero #}
-<section class="v4s v4g-hero v4t-hero" aria-labelledby="t-h">
+<section class="v4s v4g-hero v4t-hero v4lt" aria-labelledby="t-h">
   <div class="v4s__in v4g-hero__in">
     <div class="v4g-hero__txt">
       <nav class="v4g-crumb" aria-label="Breadcrumb"><a href="{{ base }}">Home</a><i aria-hidden="true"></i><span aria-current="page">Treatments</span></nav>
@@ -33,7 +33,7 @@
 </section>
 
 {# browse by area #}
-<section class="v4s v4t-areas v4lt" aria-labelledby="ar-h">
+<section class="v4s v4t-areas" aria-labelledby="ar-h">
   <span class="v4s-clinics__dr v4t-dr" aria-hidden="true">Treatments</span>
   <div class="v4s__in">
     <header class="v4s__head v4s__head--row">
@@ -47,7 +47,7 @@
 </section>
 
 {# catalogue: filters + search + cards grouped by speciality #}
-<section class="v4s v4t-cat" id="catalogue" aria-labelledby="cat-h">
+<section class="v4s v4t-cat v4lt" id="catalogue" aria-labelledby="cat-h">
   <div class="v4s__in">
     <header class="v4s__head v4s__head--row">
       <h2 id="cat-h" class="v4-h v4s__h"><span class="v4-h__script">all</span><span class="v4-h__big">Treatments</span></h2>
@@ -78,7 +78,7 @@
 </section>
 
 {# how a plan is made #}
-<section class="v4s v4t-how v4lt" aria-labelledby="how-h">
+<section class="v4s v4t-how" aria-labelledby="how-h">
   <div class="v4s__in">
     <header class="v4s__head"><h2 id="how-h" class="v4-h v4s__h"><span class="v4-h__script">how a plan</span><span class="v4-h__big">Is made</span></h2></header>
     <ol class="v4t-steps">
@@ -92,7 +92,7 @@
 </section>
 
 {# closing card #}
-<section class="v4s v4g-end" aria-labelledby="end-h">
+<section class="v4s v4g-end v4lt" aria-labelledby="end-h">
   <div class="v4s__in">
     <div class="v4g-end__card">
       <div>

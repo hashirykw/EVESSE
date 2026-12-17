@@ -5,7 +5,7 @@
 {% block main %}
 {% set pic = CATPIC[t.cat] %}
 {# hero: name, script line, intro, quick facts and keys | two framed photos #}
-<section class="v4s v4g-hero v4t1-hero" aria-labelledby="t1-h">
+<section class="v4s v4g-hero v4t1-hero v4lt" aria-labelledby="t1-h">
   <div class="v4s__in v4g-hero__in">
     <div class="v4g-hero__txt">
       <nav class="v4g-crumb" aria-label="Breadcrumb"><a href="{{ base }}">Home</a><i aria-hidden="true"></i><a href="{{ base }}treatments.html">Treatments</a><i aria-hidden="true"></i><span aria-current="page">{{ CAT[t.cat][0] }}</span></nav>
@@ -28,7 +28,7 @@
 </section>
 
 {# the details, as glass cards #}
-<section class="v4s v4t1-facts v4lt" aria-labelledby="f-h">
+<section class="v4s v4t1-facts" aria-labelledby="f-h">
   <span class="v4s-clinics__dr v4t-dr" aria-hidden="true">{{ t.name.split(' ')[0] if t.name|length > 12 else t.name }}</span>
   <div class="v4s__in">
     <header class="v4s__head"><h2 id="f-h" class="v4-h v4s__h"><span class="v4-h__script">what to know</span><span class="v4-h__big">The details</span></h2></header>
@@ -45,7 +45,7 @@
 </section>
 
 {# your visit #}
-<section class="v4s v4t-how" aria-labelledby="how-h">
+<section class="v4s v4t-how v4lt" aria-labelledby="how-h">
   <div class="v4s__in">
     <header class="v4s__head"><h2 id="how-h" class="v4-h v4s__h"><span class="v4-h__script">your visit</span><span class="v4-h__big">Step by step</span></h2></header>
     <ol class="v4t-steps">
@@ -59,7 +59,7 @@
 </section>
 
 {# related #}
-<section class="v4s v4t1-rel v4lt" aria-labelledby="rel-h">
+<section class="v4s v4t1-rel" aria-labelledby="rel-h">
   <div class="v4s__in">
     <header class="v4s__head v4s__head--row">
       <h2 id="rel-h" class="v4-h v4s__h"><span class="v4-h__script">often paired with</span><span class="v4-h__big">Related</span></h2>
@@ -74,7 +74,7 @@
 </section>
 
 {# closing card #}
-<section class="v4s v4g-end" aria-labelledby="end-h">
+<section class="v4s v4g-end v4lt" aria-labelledby="end-h">
   <div class="v4s__in">
     <div class="v4g-end__card">
       <div>

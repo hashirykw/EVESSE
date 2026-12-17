@@ -49,7 +49,7 @@
 <a class="skip" href="#main">Skip to content</a>
 {% include tset ~ '/preloader.html' ignore missing %}
 {% include [tset ~ '/nav.html', 'partials/nav.html'] %}
-<main id="main">
+<main id="main"{% if vpub == '4' and page in ('404', 'privacy') %} class="v4lt"{% endif %}>
 {% block main %}{% endblock %}
 </main>
 {% include tset ~ '/footer.html' %}

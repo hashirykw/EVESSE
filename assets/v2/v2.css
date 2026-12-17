@@ -605,3 +605,12 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: 
 .v2p-dl .v2-lm { margin-top: .3rem; }
 .v2-cred { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .7rem; font: 600 .66rem/1.5 var(--f-sans); letter-spacing: .14em; text-transform: uppercase; color: var(--ink2); }
 .v2-cred i { width: 4px; height: 4px; border-radius: 50%; background: var(--mauve); }
+
+/* stat boxes: numbers on one line, labels on one line below */
+.v2p-glance li, .v2p-mini li { align-content: start; gap: .5rem; }
+.v2p-mini { max-width: 560px; }
+.v2p-mini b { white-space: nowrap; font-variant-numeric: lining-nums; }
+.v2p-mini li span { letter-spacing: .1em; }
+.v2p-mini li span small { display: block; margin-top: .25rem; font: 500 .7rem/1.35 var(--f-sans); letter-spacing: 0; text-transform: none; color: var(--ink2); }
+@media (max-width: 760px) { .v2p-mini li span { font-size: .48rem; letter-spacing: .04em; } .v2p-mini li span small { font-size: .64rem; } }
+.v2p-mini span em { display: block; font-style: normal; } @media (max-width: 760px) { .v2p-mini span em { min-height: 2.7em; } }

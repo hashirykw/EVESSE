@@ -4,7 +4,7 @@
 {% from 'v4/_tx.html' import arrow %}
 {% block main %}
 {# hero: the promise on the left, the booking card on the right — the form is above the fold on every screen #}
-<section class="v4s v4b-hero" aria-labelledby="b-h">
+<section class="v4s v4b-hero v4lt" aria-labelledby="b-h">
   <div class="v4s__in v4b-hero__in">
     <div class="v4b-hero__txt">
       <nav class="v4g-crumb" aria-label="Breadcrumb"><a href="{{ base }}">Home</a><i aria-hidden="true"></i><span aria-current="page">Book</span></nav>
@@ -62,7 +62,7 @@
 </section>
 
 {# reach a clinic directly — two quick cards #}
-<section class="v4s v4b-direct v4lt" aria-labelledby="bd-h">
+<section class="v4s v4b-direct" aria-labelledby="bd-h">
   <div class="v4s__in">
     <h2 id="bd-h" class="v4-h v4s__h v4b-direct__h"><span class="v4-h__script">or reach a clinic</span><span class="v4-h__big">Directly</span></h2>
     <div class="v4b-direct__grid">
@@ -85,10 +85,10 @@
   </div>
 </section>
 
-{% include 'v4/_reviews.html' %}
+{% set lt = true %}{% include 'v4/_reviews.html' %}
 
 {# questions people ask before booking #}
-<section class="v4s v4b-faq v4lt" aria-labelledby="bq-h">
+<section class="v4s v4b-faq" aria-labelledby="bq-h">
   <div class="v4s__in v4b-faq__in">
     <h2 id="bq-h" class="v4-h v4s__h"><span class="v4-h__script">before you</span><span class="v4-h__big">Book</span></h2>
     <div class="v4s-faq">

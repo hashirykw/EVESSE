@@ -37,3 +37,11 @@ Sound is off by default (speaker in the nav). Cues are synthesised with WebAudio
 - 323 treatments are quoted everywhere, but only 41 are listed on the site — add the rest to `content.py` when she sends the list
 - "FDA-approved devices" — which devices, and which clearance each one has
 - "American Board Certified" — the name of the board
+
+## Variant 4: light and dark bands
+
+Every page opens light (navbar, hero and first band are one near-white sheet), then strictly alternates. A section is light when it has the class `v4lt`; `_clinics.html`, `_reviews.html` and `promo()` take it from `lt`. The joins are long soft fades (`assets/gen/band-edge-*.webp`, made by `build/tones.py`); their length is `--feather` in `assets/v4/tone-extra.css`. After editing `v4.css` or `tone-extra.css`, run `python3 build/tones.py`, then `python3 build/build.py`.
+
+## Variant 1: hero model
+
+`build/art/hero_v1.py` writes `assets/img/hero-model.webp`. To change the model, replace that file and its `-sm` copy, then re-map `ZONES` in `assets/js/hero-lens.js`.
