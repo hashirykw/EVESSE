@@ -4,8 +4,8 @@
 |---|---|---|
 | 1 · Current | `/` | The original build, unchanged apart from three new menu links, the variant switcher and the new pages |
 | 2 · Blush Bloom | `/v2/` | Blush glass, 3D flowers, extruded headline, falling petals |
-| 3 · Silk & Apothecary | `/v3/` | Petal paper, brush-written loader, river stones, apothecary cabinet, silk plan, wax seals |
-| 4 · Amber Serum | `/v4/` | Cocoa and rust studio, serum bottle on a walnut plinth, splash, dive into the drop |
+| 3 · Sage Glass | `/v3/` | Frozen snapshot (commit 37a92eb): sage petal paper, glass, Bodoni. Not rebuilt; uses `ev-core-v3.js` and `v4-v3.js` |
+| 4 · Olive & Charcoal | `/v4/` | Built from the sage-glass templates (`templates/v4`): Cream + Olive and Marble-grey + Charcoal colourways (`build/tones.py`), Dr Faria's 18 Dec changes |
 
 Every variant has: Home, Treatments (filter + search), 41 treatment pages, Dr Faria, Clinics, Celebrities, Gallery (VERZISH fanned deck + full masonry), Media, Book, Privacy, 404.
 The switcher (bottom-left) keeps you on the same page when you change variant.

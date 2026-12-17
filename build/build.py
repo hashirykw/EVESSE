@@ -49,11 +49,14 @@ BY = {t['slug']: t for t in TX}
 # the old variant 3 (Silk & Apothecary) was removed on 14 Dec 2026. PUB maps the public number to the template set.
 VARIANTS = {
     '2': dict(name='Blush Bloom', sub='Pink · 3D flowers', swatch='linear-gradient(135deg,#f6d3d6,#e98aa6)'),
-    '4': dict(name='Sage Glass', sub='Sage paper · glass · Bodoni', swatch='linear-gradient(135deg,#9aa9a3,#3c4542)'),
+    '4': dict(name='Olive & Charcoal', sub='Cream + olive · marble + charcoal', swatch='linear-gradient(135deg,#e9e0cd,#5c614a)'),
 }
-PUB = {'2': '2', '4': '3'}   # template set -> public variant number / folder
-ALLV = [('1', 'Current site', 'The original build', 'linear-gradient(135deg,#2c3b2f,#c9a86a)')] + \
-       [(PUB[k], v['name'], v['sub'], v['swatch']) for k, v in VARIANTS.items()]
+PUB = {'2': '2', '4': '4'}   # template set -> public variant number / folder
+# /v3/ (Sage Glass) is frozen as static pages from commit 37a92eb, with its own copies of the scripts
+# (assets/shared/ev-core-v3.js, assets/v4/v4-v3.js). The sage-glass templates now build /v4/ (Olive & Charcoal).
+FROZEN = [('3', 'Sage Glass', 'Sage paper · glass · Bodoni', 'linear-gradient(135deg,#9aa9a3,#3c4542)')]
+ALLV = sorted([('1', 'Current site', 'The original build', 'linear-gradient(135deg,#2c3b2f,#c9a86a)')] + FROZEN +
+              [(PUB[k], v['name'], v['sub'], v['swatch']) for k, v in VARIANTS.items()])
 
 def ev_data(v, base):
     return {
@@ -191,10 +194,9 @@ def wrap_v1(head, foot, body, title, key, path, ctx, depth=0):
     return h + '<main id="main" class="ev1">' + body + f
 
 if __name__ == '__main__':
-    # template sets: '1' (original), '2', '4' (published as /v3/). '3' on the command line means the sage-glass set.
+    # template sets: '1' (original), '2', '4' (published as /v4/). /v3/ is frozen and not rebuilt.
     only = sys.argv[1:] or ['1', '2', '4']
     for v in only:
-        if v == '3': v = '4'
         CUR['v'] = None
         if v == '1':
             patch_v1()
