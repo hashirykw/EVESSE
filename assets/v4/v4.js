@@ -531,22 +531,45 @@ $$('[data-campus-open]').forEach(f => f.addEventListener('click', () => { const 
   chat.addEventListener('click', e => { if (e.target === chat && chat.classList.contains('is-open')) { const x = $('.ev-chat__close', chat); x && x.click(); } });
 })();
 
+/* light stone bands: anchor the texture to the page, so neighbouring bands read as one wall */
+(() => {
+  const L = [...document.querySelectorAll('.v4lt')]; if (!L.length) return;
+  const f = () => L.forEach(s => s.style.setProperty('--bgy', -Math.round(s.getBoundingClientRect().top + scrollY) + 'px'));
+  f(); addEventListener('load', f); let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(f, 200); }, { passive: true });
+  if (window.ResizeObserver) new ResizeObserver(() => { clearTimeout(t); t = setTimeout(f, 200); }).observe(document.body);
+})();
+
 /* colourway switch: Olive (cream + olive stone) / Charcoal (marble + graphite stone) */
 (() => {
-  const link = document.getElementById('ev-tone-css'); if (!link) return;
+  let link = document.getElementById('ev-tone-css'); if (!link) return;
   const d = document.documentElement;
-  const sync = () => document.querySelectorAll('[data-tone-toggle]').forEach(b => b.setAttribute('aria-pressed', d.dataset.tone === 'charcoal' ? 'true' : 'false'));
-  // warm the other sheet so the switch is instant
-  const pre = document.createElement('link'); pre.rel = 'prefetch'; pre.as = 'style';
-  pre.href = d.dataset.tone === 'charcoal' ? link.dataset.olive : link.dataset.charcoal; document.head.appendChild(pre);
-  const set = (t) => {
-    if (d.dataset.tone === t) return;
-    const next = link.cloneNode(); next.removeAttribute('id'); next.href = link.dataset[t];
-    d.classList.add('is-toning');
-    next.onload = () => { link.href = next.href; requestAnimationFrame(() => { next.remove(); d.dataset.tone = t; sync(); setTimeout(() => d.classList.remove('is-toning'), 700); }); };
-    link.after(next);
+  const sync = () => document.querySelectorAll('[data-tone-toggle]').forEach(b => { b.setAttribute('aria-pressed', d.dataset.tone === 'charcoal' ? 'true' : 'false'); if (b.dataset.tip) b.dataset.tip = d.dataset.tone === 'charcoal' ? 'Olive' : 'Charcoal'; });
+  /* the switch is a plain cross-fade of the whole page: the other sheet and its stone textures load first
+     (not applied), then one swap inside a view transition — no flash, no half-styled page in between */
+  const TEX = { olive: ['olive', 'cream'], charcoal: ['graphite', 'marble'] };
+  const img = (u) => new Promise(r => { const i = new Image(); i.onload = i.onerror = r; i.src = u; (i.decode ? i.decode().then(r, r) : 0); });
+  const ready = {};
+  const prep = (t) => ready[t] || (ready[t] = new Promise(res => {
+    const next = link.cloneNode(); next.removeAttribute('id'); next.href = link.dataset[t]; next.media = 'print';
+    const sheet = new Promise(r => { next.onload = next.onerror = r; }); link.after(next);
+    const tex = TEX[t].flatMap(n => ['/assets/gen/tone-' + n + '.webp', '/assets/gen/tone-' + n + '-sm.webp']).map(img);
+    Promise.race([Promise.all([sheet, ...tex]), new Promise(r => setTimeout(r, 2500))]).then(() => res(next));
+  }));
+  let busy = false;
+  const set = async (t) => {
+    if (d.dataset.tone === t || busy) return; busy = true;
+    const next = await prep(t);
+    const swap = () => { next.media = 'all'; next.id = 'ev-tone-css'; link.remove(); link = next; d.dataset.tone = t; sync(); };
     try { localStorage.setItem('ev-tone', t); } catch (e) {}
+    const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (document.startViewTransition && !RM) {
+      d.classList.add('is-toning');
+      const vt = document.startViewTransition(swap);
+      vt.finished.finally(() => { d.classList.remove('is-toning'); busy = false; delete ready[t]; });
+    } else { swap(); busy = false; delete ready[t]; }
   };
+  /* warm the other colourway as soon as the page is idle, so the first switch is instant */
+  setTimeout(() => (window.requestIdleCallback || setTimeout)(() => prep(d.dataset.tone === 'charcoal' ? 'olive' : 'charcoal')), 2500);
   sync();
   document.addEventListener('click', (e) => {
     const b = e.target.closest('[data-tone-toggle]'); if (!b) return;

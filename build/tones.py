@@ -10,7 +10,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 A = lambda *p: os.path.join(ROOT, 'assets', *p)
 
 # ── textures: keep the petal-paper relief, change the colour ──
-def tone_paper(src, dst, rgb, detail=1.0, size=None):
+def tone_paper(src, dst, rgb, detail=1.0, size=None, seamless=False):
     im = Image.open(src).convert('RGB')
     if size: im = im.resize((size, size), Image.LANCZOS)
     a = np.asarray(im).astype(np.float32) / 255
@@ -18,6 +18,11 @@ def tone_paper(src, dst, rgb, detail=1.0, size=None):
     d = (lum - lum.mean()) / (lum.std() + 1e-6) * .085 * detail          # relief, mean 0
     base = np.array(rgb, np.float32)[None, None, :] / 255
     out = np.clip(base * (1 + d[..., None] * 1.15), 0, 1)
+    if seamless:   # light bands run taller than one tile: blend the bottom into the top so it repeats without a line
+        k = out.shape[0] // 6
+        w = np.linspace(0, 1, k, dtype=np.float32)[:, None, None]
+        out[-k:] = out[-k:] * (1 - w) + out[:k] * w
+        out = np.concatenate([out[k // 2:], out[:k // 2]], axis=0)
     Image.fromarray((out * 255).astype(np.uint8)).save(dst, 'WEBP', quality=86, method=6)
 
 PAPERS = {  # name: (rgb, relief)
@@ -65,8 +70,9 @@ def css_for(tone):
 if __name__ == '__main__':
     src = A('gen', 'v4-sage-paper.webp')
     for name, (rgb, rel) in PAPERS.items():
-        tone_paper(src, A('gen', 'tone-%s.webp' % name), rgb, rel)
-        tone_paper(src, A('gen', 'tone-%s-sm.webp' % name), rgb, rel, 627)
+        sl = name in ('cream', 'marble')
+        tone_paper(src, A('gen', 'tone-%s.webp' % name), rgb, rel, seamless=sl)
+        tone_paper(src, A('gen', 'tone-%s-sm.webp' % name), rgb, rel, 627, seamless=sl)
     for t in ('olive', 'charcoal'):
         open(A('v4', 'v4-%s.css' % t), 'w', encoding='utf-8').write(css_for(t))
     print('tones written')

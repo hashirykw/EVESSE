@@ -30,7 +30,13 @@
       <a class="b3d" href="{{ base }}treatments.html" aria-label="All treatments and procedures" data-tip="All treatments" {% if page == 'treatments' %}aria-current="page"{% endif %}>{{ i3('steth') }}</a>
       <a class="b3d b3d--tilt" href="{{ base }}gallery.html" aria-label="Gallery" data-tip="Gallery" {% if page == 'gallery' %}aria-current="page"{% endif %}>{{ i3('camera') }}</a>
       <button class="b3d" type="button" data-find-branch aria-label="Find my nearest clinic" data-tip="Nearest clinic">{{ i3('pin') }}</button>
-      <button class="v4-tone" type="button" data-tone-toggle aria-label="Colourway: switch between Olive and Charcoal" aria-pressed="false"><span class="v4-tone__o">Olive</span><i class="v4-tone__sw" aria-hidden="true"><b></b></i><span class="v4-tone__c">Charcoal</span></button>
+      <button class="b3d v4-tone3" type="button" data-tone-toggle aria-label="Colourway: switch between Olive and Charcoal" aria-pressed="false" data-tip="Charcoal"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+  <g class="v4-tone3__c v4-tone3__c--3"><rect x="11.2" y="4.6" width="7.6" height="20.4" rx="1.8"/></g>
+  <g class="v4-tone3__c v4-tone3__c--2"><rect x="11.2" y="4.6" width="7.6" height="20.4" rx="1.8"/></g>
+  <g class="v4-tone3__c v4-tone3__c--1"><rect class="hd-draw" pathLength="1" x="11.2" y="4.6" width="7.6" height="20.4" rx="1.8"/><path d="M11.2 9.4h7.6" opacity=".55"/></g>
+  <circle cx="15" cy="21.6" r="1.25"/>
+  <ellipse cx="15.6" cy="28" rx="6.4" ry="1.1" opacity=".5"/>
+</svg></button>
       <button class="b3d ev-snd3" type="button" data-sound aria-label="Sound" data-tip="Sound">{{ i3('sound') }}</button>
       <a class="v4-mbook v4-mbook--nav" href="{{ base }}book.html" data-cue="chime"><i class="v4-mbook__cal">{{ i3('calendar') }}</i><span class="v4-mbook__t"><b>Book a consultation</b></span><i class="v4-mbook__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
       <button class="ev-ico ev-burger" type="button" data-menu aria-expanded="false" aria-label="Menu"><span></span></button>

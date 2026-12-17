@@ -35,7 +35,7 @@
 
 {# each clinic in detail: photos, address, numbers, map #}
 {% for b in C.BRANCHES %}{% set set_ = (C.GALLERY|selectattr('1', 'equalto', b.id)|first)[2] %}
-<section class="v4s v4k-detail{% if loop.index is even %} v4k-detail--rev{% endif %}" id="{{ b.id }}-detail" aria-labelledby="{{ b.id }}-dh">
+<section class="v4s v4k-detail{% if loop.index is even %} v4k-detail--rev v4lt{% endif %}" id="{{ b.id }}-detail" aria-labelledby="{{ b.id }}-dh">
   <div class="v4s__in">
     <div class="v4k-detail__grid">
       <div class="v4k-mosaic">
@@ -74,7 +74,7 @@
 </section>
 
 {# inside both clinics — the deck #}
-<div class="v4s v4s-gal">{{ fan('Inside <em>Evessé</em>', 'Gallery', base, False) }}</div>
+<div class="v4s v4s-gal v4lt">{{ fan('Inside <em>Evessé</em>', 'Gallery', base, False) }}</div>
 
 {# closing card #}
 <section class="v4s v4g-end" aria-labelledby="end-h">
