@@ -12,13 +12,13 @@
     <div class="v4g-hero__txt">
       <nav class="v4g-crumb" aria-label="Breadcrumb"><a href="{{ base }}">Home</a><i aria-hidden="true"></i><span aria-current="page">Treatments</span></nav>
       <h1 id="t-h" class="v4-h v4s__h"><span class="v4-h__script">every treatment</span><span class="v4-h__big">Planned for you</span></h1>
-      <p class="v4s__lede">Skin, injectables, lifting, lasers, hair, body and wellness — {{ TX|length }} treatments across both clinics. Each one starts with a consultation with Dr Faria Khan, a Consultant Dermatologist with {{ C.DOCTOR.years }} years of practice.</p>
+      <p class="v4s__lede">Skin, injectables, lifting, lasers, hair, body and wellness — {{ C.TREATMENT_TOTAL }} treatments, from non-surgical to surgical, across both clinics. Each one starts with a consultation with Dr Faria Khan, a Consultant Dermatologist with {{ C.DOCTOR.years }} years of practice.</p>
       <div class="v4-vis__cta v4g-hero__cta">
         <a class="v4-mbook v4-mbook--nav v4-mbook--hero" href="#catalogue"><i class="v4-mbook__cal">{{ i3('steth') }}</i><span class="v4-mbook__t"><b>Browse treatments</b></span>{{ arrow() }}</a>
         <button class="v4-mbook v4-mbook--nav v4-mbook--hero v4-mbook--glass" type="button" data-chat><i class="v4-mbook__cal">{{ i3('chat') }}</i><span class="v4-mbook__t"><b>Not sure? Ask us</b></span>{{ arrow() }}</button>
       </div>
       <ul class="v4g-stats">
-        <li><b>{{ TX|length }}</b><span>Treatments</span></li>
+        <li><b>{{ C.TREATMENT_TOTAL }}</b><span>Treatments</span></li>
         <li><b>{{ C.CATEGORIES|length }}</b><span>Specialities</span></li>
         <li><b>{{ C.DOCTOR.years }}</b><span>Years in dermatology</span></li>
       </ul>
@@ -86,7 +86,7 @@
       <li><i>02</i><b>Written plan</b><span>What we'll do, how many sessions, the cost — and why.</span></li>
       <li><i>03</i><b>Prepare</b><span>Clear instructions for the days before your session.</span></li>
       <li><i>04</i><b>Treatment</b><span>Carried out by Dr Faria or her trained team, under her supervision.</span></li>
-      <li><i>05</i><b>Aftercare</b><span>Follow-up and a direct line to the clinic on WhatsApp.</span></li>
+      <li><i>05</i><b>24-hour aftercare</b><span>Aftercare supervision on WhatsApp for 24 hours after treatment, then follow-up.</span></li>
     </ol>
   </div>
 </section>

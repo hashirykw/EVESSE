@@ -37,6 +37,47 @@
   </div>
 </section>
 
+
+{# showcase: one face full-screen, the next ones waiting as cards; the next card grows into the stage #}
+{% set SHOW = [
+  ('Bushra Ansari', 'Actress', 'Consultation & testimonial', 'One of Pakistan’s most loved actresses came to Evessé for a consultation with Dr Faria — and shared her experience on camera.', 'lib/with-bushra-ansari-procedure-arch', '50% 22%'),
+  ('Saba Hamid', 'Actress', 'Q-switch laser session', 'A Q-switch laser session at Evessé — the laser Dr Faria uses for pigmentation and a carbon-facial glow.', 'lib/q-switch-laser-saba-hamid', '50% 30%'),
+  ('Neha Yousuf', 'Guest', 'Microneedling at Evessé', 'Collagen-boosting microneedling with Dr Faria’s team, for smoother texture and a lasting glow.', 'lib/neha-yousuf-at-evesse', '50% 26%'),
+  ('Neha Yousuf', 'Bridal look', 'Wedding-ready skin', 'Her bridal look, shared from the clinic — skin prepared in good time with a dated plan.', 'lib/bridal-makeup-neha-yousuf-video', '50% 24%'),
+  ('Launch Night', 'Event', 'North Nazimabad · October 2026', 'Familiar faces, flowers and the red carpet as Evessé opened its North Nazimabad flagship.', 'lib/launch-backdrop-red-carpet', '50% 40%'),
+] %}
+<section class="v4c-show" aria-roledescription="carousel" aria-label="Celebrities at Evessé" data-show>
+  <div class="v4c-show__bg" aria-hidden="true">{% for n, r, w, d, im, pos in SHOW %}<img src="{{ img(im) }}" alt="" {% if not loop.first %}loading="lazy"{% endif %} class="{% if loop.first %}is-on{% endif %}" style="object-position:{{ pos }}">{% endfor %}</div>
+  <div class="v4c-show__in">
+    <div class="v4c-show__txt">
+      <p class="v4c-show__no"><b data-show-n>01</b><i></i><span>{{ '%02d'|format(SHOW|length) }}</span></p>
+      <div class="v4c-show__slides">
+        {% for n, r, w, d, im, pos in SHOW %}
+        <article class="v4c-show__slide{% if loop.first %} is-on{% endif %}" role="group" aria-roledescription="slide" aria-label="{{ loop.index }} of {{ SHOW|length }}: {{ n }}"{% if not loop.first %} aria-hidden="true"{% endif %}>
+          <span class="v4c-show__role"><i aria-hidden="true"></i>{{ r }}</span>
+          <h2 class="v4c-show__name">{% for word in n.split(' ') %}<span>{{ word }}</span>{% endfor %}</h2>
+          <p class="v4c-show__what">{{ w }}</p>
+          <p class="v4c-show__d">{{ d }}</p>
+        </article>
+        {% endfor %}
+      </div>
+      <a class="v4-mbook v4-mbook--nav v4-mbook--hero v4c-show__cta" href="{{ base }}book.html" data-cue="plip"><i class="v4-mbook__cal">{{ i3('calendar') }}</i><span class="v4-mbook__t"><b>Book like they did</b></span>{{ arrow() }}</a>
+    </div>
+    <div class="v4c-show__stage">
+      <figure class="v4c-show__hero"><img src="{{ img(SHOW[0][4]) }}" alt="{{ SHOW[0][0] }} at Evessé" style="object-position:{{ SHOW[0][5] }}"></figure>
+      <div class="v4c-show__q">
+        {% for n, r, w, d, im, pos in SHOW %}<button type="button" class="v4c-show__card" data-i="{{ loop.index0 }}" aria-label="Show {{ n }} — {{ w }}"><img src="{{ img(im, True) }}" alt="" loading="lazy" style="object-position:{{ pos }}"><span><b>{{ n }}</b><small>{{ w }}</small></span></button>{% endfor %}
+      </div>
+    </div>
+    <div class="v4c-show__ctl">
+      <button type="button" class="v4c-show__arr" data-show-go="-1" aria-label="Previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="v4c-show__arr" data-show-go="1" aria-label="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <span class="v4c-show__bar" aria-hidden="true"><i></i></span>
+      <b class="v4c-show__big" aria-hidden="true" data-show-big>01</b>
+    </div>
+  </div>
+</section>
+
 {# signature: the wall of trust — two rows of framed faces drifting in opposite directions, a glass seal in the middle #}
 <section class="v4s v4c-wall" aria-labelledby="w-h">
   <span class="v4s-clinics__dr v4c-dr" aria-hidden="true">Trusted</span>

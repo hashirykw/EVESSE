@@ -530,3 +530,67 @@ $$('[data-campus-open]').forEach(f => f.addEventListener('click', () => { const 
   new MutationObserver(sync).observe(chat, { attributes: true, attributeFilter: ['class'] });
   chat.addEventListener('click', e => { if (e.target === chat && chat.classList.contains('is-open')) { const x = $('.ev-chat__close', chat); x && x.click(); } });
 })();
+
+/* colourway switch: Olive (cream + olive stone) / Charcoal (marble + graphite stone) */
+(() => {
+  const link = document.getElementById('ev-tone-css'); if (!link) return;
+  const d = document.documentElement;
+  const sync = () => document.querySelectorAll('[data-tone-toggle]').forEach(b => b.setAttribute('aria-pressed', d.dataset.tone === 'charcoal' ? 'true' : 'false'));
+  // warm the other sheet so the switch is instant
+  const pre = document.createElement('link'); pre.rel = 'prefetch'; pre.as = 'style';
+  pre.href = d.dataset.tone === 'charcoal' ? link.dataset.olive : link.dataset.charcoal; document.head.appendChild(pre);
+  const set = (t) => {
+    if (d.dataset.tone === t) return;
+    const next = link.cloneNode(); next.removeAttribute('id'); next.href = link.dataset[t];
+    d.classList.add('is-toning');
+    next.onload = () => { link.href = next.href; requestAnimationFrame(() => { next.remove(); d.dataset.tone = t; sync(); setTimeout(() => d.classList.remove('is-toning'), 700); }); };
+    link.after(next);
+    try { localStorage.setItem('ev-tone', t); } catch (e) {}
+  };
+  sync();
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-tone-toggle]'); if (!b) return;
+    set(d.dataset.tone === 'charcoal' ? 'olive' : 'charcoal');
+  });
+})();
+
+/* celebrities showcase: the next card grows into the stage, the name fills, autoplay with a progress line, swipe on phones */
+(() => {
+  const S = document.querySelector('[data-show]'); if (!S) return;
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches, G = window.gsap;
+  const slides = [...S.querySelectorAll('.v4c-show__slide')], bgs = [...S.querySelectorAll('.v4c-show__bg img')], cards = [...S.querySelectorAll('.v4c-show__card')];
+  const hero = S.querySelector('.v4c-show__hero'), heroImg = hero.querySelector('img'), nEl = S.querySelector('[data-show-n]'), big = S.querySelector('[data-show-big]'), bar = S.querySelector('.v4c-show__bar i');
+  const N = slides.length, DUR = 6.5; let cur = 0, busy = false, prog = null, inView = false;
+  const pad = n => String(n + 1).padStart(2, '0');
+  const queue = () => cards.forEach((c, k) => { const order = (k - cur + N) % N; c.style.order = order; c.classList.toggle('is-gone', order === 0 || order > 3); });
+  function text(i) {
+    slides.forEach((s, k) => { const on = k === i; s.classList.toggle('is-on', on); s.setAttribute('aria-hidden', on ? 'false' : 'true'); });
+    if (G && !RM) { const s = slides[i]; G.fromTo(s.querySelectorAll('.v4c-show__role, .v4c-show__name span, .v4c-show__what, .v4c-show__d'), { y: 38, opacity: 0 }, { y: 0, opacity: 1, duration: .9, ease: 'expo.out', stagger: .07 }); }
+    nEl.textContent = pad(i); big.textContent = pad(i);
+    bgs.forEach((b, k) => b.classList.toggle('is-on', k === i));
+  }
+  function run() { if (!G || RM || !inView) return; prog && prog.kill(); prog = G.fromTo(bar, { scaleX: 0 }, { scaleX: 1, duration: DUR, ease: 'none', onComplete: () => go(cur + 1) }); }
+  function go(i) {
+    if (busy) return; i = (i + N) % N; if (i === cur) return;
+    const card = cards[i], to = hero.getBoundingClientRect();
+    const swap = () => { heroImg.src = card.querySelector('img').src.replace('-sm.webp', '.webp'); heroImg.style.objectPosition = card.querySelector('img').style.objectPosition; heroImg.alt = card.querySelector('b').textContent + ' at Evessé'; };
+    cur = i; text(i);
+    if (!G || RM || card.classList.contains('is-gone')) { swap(); queue(); run(); return; }
+    busy = true; const from = card.getBoundingClientRect();
+    const fly = document.createElement('figure'); fly.className = 'v4c-show__fly'; fly.innerHTML = '<img alt="">'; fly.querySelector('img').src = card.querySelector('img').src; fly.querySelector('img').style.objectPosition = card.querySelector('img').style.objectPosition;
+    Object.assign(fly.style, { left: from.left + 'px', top: from.top + 'px', width: from.width + 'px', height: from.height + 'px' }); document.body.appendChild(fly);
+    card.style.opacity = 0;
+    G.timeline({ onComplete: () => { swap(); fly.remove(); card.style.opacity = ''; queue(); G.fromTo(cards.filter(c => !c.classList.contains('is-gone')), { x: 40, opacity: 0 }, { x: 0, opacity: 1, duration: .6, ease: 'power3.out', stagger: .06 }); busy = false; run(); } })
+      .to(heroImg, { scale: 1.06, opacity: .35, duration: .7, ease: 'power2.inOut' }, 0)
+      .to(fly, { left: to.left, top: to.top, width: to.width, height: to.height, borderRadius: 10, duration: .95, ease: 'expo.inOut' }, 0)
+      .set(heroImg, { scale: 1, opacity: 1 });
+  }
+  S.querySelectorAll('[data-show-go]').forEach(b => b.addEventListener('click', () => go(cur + +b.dataset.showGo)));
+  cards.forEach((c, k) => c.addEventListener('click', () => go(k)));
+  S.addEventListener('keydown', e => { if (e.key === 'ArrowRight') go(cur + 1); if (e.key === 'ArrowLeft') go(cur - 1); });
+  let tx = null; S.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
+  S.addEventListener('touchend', e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 45) go(cur + (dx < 0 ? 1 : -1)); tx = null; });
+  S.addEventListener('pointerenter', () => prog && prog.pause()); S.addEventListener('pointerleave', () => prog && prog.resume());
+  new IntersectionObserver(es => { inView = es[0].isIntersecting; if (inView) { if (!prog) run(); else prog.resume(); } else prog && prog.pause(); }, { threshold: .35 }).observe(S);
+  queue(); text(0);
+})();

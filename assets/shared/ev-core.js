@@ -394,7 +394,7 @@
     const PER = 9; let pg = 0, pager = null;
     function pagerUI(n) {
       if (!pager) { pager = d.createElement('div'); pager.className = 'ev-fan__pg'; pager.innerHTML = '<button type="button" data-pg="-1" aria-label="Previous photos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span></span><button type="button" data-pg="1" aria-label="More photos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>'; fan.after(pager);
-        $$('[data-pg]', pager).forEach(b => b.addEventListener('click', () => { const pages = Math.ceil(list.length / PER); pg = (pg + +b.dataset.pg + pages) % pages; const ins = $$('.ev-fcard__in', fan); const go = () => { render(cur); deal(); }; if (window.gsap && !RM && ins.length) gsap.to(ins, { y: 90, opacity: 0, duration: .28, ease: 'power2.in', stagger: .02, onComplete: go }); else go(); })); }
+        $$('[data-pg]', pager).forEach(b => b.addEventListener('click', () => { const pages = Math.ceil(list.length / PER); pg = (pg + +b.dataset.pg + pages) % pages; const ins = $$('.ev-fcard__in', fan); const go = () => { render(cur); deal(); }; if (V4 && window.gsap && !RM) swap4(() => render(cur), +b.dataset.pg); else if (window.gsap && !RM && ins.length) gsap.to(ins, { y: 90, opacity: 0, duration: .28, ease: 'power2.in', stagger: .02, onComplete: go }); else go(); })); }
       const on = !touch() && n > PER; pager.hidden = !on;
       if (on) $('span', pager).innerHTML = '<b>' + (pg * PER + 1) + '–' + Math.min(n, pg * PER + PER) + '</b> of ' + n;
     }
@@ -415,9 +415,47 @@
       if (liveIO) liveIO.disconnect();
       if (touch()) { liveIO = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('is-live', e.intersectionRatio > .6)), { root: fan, threshold: [.6] }); $$('.ev-fcard', fan).forEach(c => liveIO.observe(c)); }
     }
-    function deal() { if (!window.gsap || RM) return; const ins = $$('.ev-fcard__in', fan), w = fan.clientWidth, deck = !touch(); gsap.fromTo(ins, { y: deck ? 170 : 0, x: (k, el) => deck ? (50 - parseFloat(el.parentNode.style.getPropertyValue('--x'))) / 100 * w : 0, rotation: k => deck ? -ROT[k % 7] * 2 : 0, opacity: 0 }, { y: 0, x: 0, rotation: 0, opacity: 1, duration: 1.15, ease: 'expo.out', stagger: .07, overwrite: true }); }
+    const V4 = d.documentElement.dataset.variant === '4';
+    // V3 (sage set): floating labels over the deck
+    let tagA = null, tagB = null;
+    if (V4) { tagA = d.createElement('span'); tagA.className = 'ev-fan__float ev-fan__float--a'; tagB = d.createElement('span'); tagB.className = 'ev-fan__float ev-fan__float--b'; tagA.setAttribute('aria-hidden', 'true'); tagB.setAttribute('aria-hidden', 'true'); fan.parentNode.insertBefore(tagA, fan); fan.parentNode.insertBefore(tagB, fan); }
+    const floatTags = (i) => { if (!tagA) return; fan.parentNode.style.setProperty('--fan-top', fan.offsetTop + 'px'); const s = SETS[i]; tagA.textContent = s.label; tagB.textContent = s.items.length + ' photos'; };
+    const centreX = (el, w) => (50 - parseFloat(el.parentNode.style.getPropertyValue('--x'))) / 100 * w;
+    // V3 intro: one card rises, the photos flip through the stack, then the deck fans out
+    function deal4() {
+      const ins = $$('.ev-fcard__in', fan), w = fan.clientWidth, n = ins.length, top = n - 1;
+      if (touch()) { gsap.fromTo(ins, { y: 120, opacity: 0, rotation: k => (k % 2 ? 6 : -6) }, { y: 0, opacity: 1, rotation: 0, duration: 1, ease: 'expo.out', stagger: .08, overwrite: true }); tagA && gsap.fromTo([tagA, tagB], { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: .8, delay: .5, stagger: .12 }); return; }
+      const jit = k => ((k * 37) % 9) - 4;
+      gsap.killTweensOf(ins); const tl = gsap.timeline();
+      gsap.set(ins, { x: (k, el) => centreX(el, w), y: 0, rotation: (k, el) => -parseFloat(el.parentNode.style.getPropertyValue('--r')) + jit(k) * .6, scale: .62, opacity: 0, transformOrigin: '50% 60%' });
+      gsap.set(tagA ? [tagA, tagB] : [], { opacity: 0, y: 18, scale: .9 });
+      // 1 · the first card rises from below
+      tl.fromTo(ins[0], { y: Math.max(260, fan.clientHeight * .7), opacity: 1 }, { y: 0, duration: .85, ease: 'expo.out' });
+      // 2 · the rest of the stack drops onto it, one photo at a time
+      for (let k = 1; k < n; k++) tl.fromTo(ins[k], { y: -26, opacity: 0, scale: .66 }, { y: 0, opacity: 1, scale: .62, duration: .2, ease: 'power2.out' }, k === 1 ? '-=.15' : '>-0.08');
+      // 3 · the deck fans out from the centre
+      tl.to(ins, { x: 0, y: 0, rotation: 0, scale: 1, duration: 1.05, ease: 'expo.inOut', stagger: { each: .045, from: 'center' } }, '+=.12');
+      if (tagA) tl.to([tagA, tagB], { opacity: 1, y: 0, scale: 1, duration: .8, ease: 'back.out(1.6)', stagger: .12 }, '-=.55');
+    }
+    // V3 between sets / pages: the deck straightens into a row and slides away, the next row slides in and fans
+    function swap4(go, dir) {
+      const ins = $$('.ev-fcard__in', fan), w = fan.clientWidth;
+      if (touch() || !ins.length) { gsap.to(ins, { opacity: 0, y: 30, duration: .25, onComplete: () => { go(); deal4(); } }); return; }
+      const s = dir < 0 ? 1 : -1;
+      gsap.timeline({ onComplete: () => {
+        go(); const nx = $$('.ev-fcard__in', fan);
+        gsap.fromTo(nx, { x: -s * w * .55, rotation: (k, el) => -parseFloat(el.parentNode.style.getPropertyValue('--r')), y: (k, el) => -parseFloat(el.parentNode.style.getPropertyValue('--y')), opacity: 0 },
+          { keyframes: [{ x: 0, opacity: 1, duration: .6, ease: 'power3.out' }, { rotation: 0, y: 0, duration: .7, ease: 'back.out(1.5)' }], stagger: { each: .04, from: s < 0 ? 'end' : 'start' }, overwrite: true });
+        floatTags(cur); tagA && gsap.fromTo([tagA, tagB], { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .6, delay: .5, stagger: .1 });
+      } })
+        .to(tagA ? [tagA, tagB] : [], { opacity: 0, y: -10, duration: .25 }, 0)
+        .to(ins, { rotation: (k, el) => -parseFloat(el.parentNode.style.getPropertyValue('--r')), y: (k, el) => -parseFloat(el.parentNode.style.getPropertyValue('--y')), duration: .35, ease: 'power2.out', stagger: .015 }, 0)
+        .to(ins, { x: s * w * .6, opacity: 0, duration: .5, ease: 'power3.in', stagger: { each: .03, from: s < 0 ? 'start' : 'end' } }, .25);
+    }
+    function deal() { if (!window.gsap || RM) return; if (V4) return deal4(); const ins = $$('.ev-fcard__in', fan), w = fan.clientWidth, deck = !touch(); gsap.fromTo(ins, { y: deck ? 170 : 0, x: (k, el) => deck ? (50 - parseFloat(el.parentNode.style.getPropertyValue('--x'))) / 100 * w : 0, rotation: k => deck ? -ROT[k % 7] * 2 : 0, opacity: 0 }, { y: 0, x: 0, rotation: 0, opacity: 1, duration: 1.15, ease: 'expo.out', stagger: .07, overwrite: true }); }
     function show(i, anim) {
-      if (i === cur) return; const go = () => { cur = i; pg = 0; render(i); if (anim) deal(); };
+      if (i === cur) return; const go = () => { cur = i; pg = 0; render(i); floatTags(i); if (anim) deal(); };
+      if (V4 && anim && window.gsap && !RM && cur > -1) { const from = cur; return swap4(() => { cur = i; pg = 0; render(i); }, i < from ? -1 : 1); }
       const ins = $$('.ev-fcard__in', fan);
       if (anim && window.gsap && !RM && ins.length) gsap.to(ins, { y: touch() ? 0 : 90, opacity: 0, duration: .3, ease: 'power2.in', stagger: .025, onComplete: go }); else go();
     }
@@ -425,7 +463,7 @@
     fan.addEventListener('pointerover', e => { if (!touch()) fan.classList.toggle('is-hovering', !!e.target.closest('.ev-fcard')); });
     fan.addEventListener('pointerleave', () => fan.classList.remove('is-hovering'));
     let dealt = false; new IntersectionObserver((es, o) => { if (es[0].isIntersecting && !dealt) { dealt = true; deal(); o.disconnect(); } }, { threshold: .25 }).observe(fan);
-    if (window.gsap && !RM) gsap.set($$('.ev-fcard__in', fan), { opacity: 0, y: touch() ? 0 : 170 });
+    if (window.gsap && !RM) { gsap.set($$('.ev-fcard__in', fan), { opacity: 0, y: touch() ? 0 : 170 }); tagA && gsap.set([tagA, tagB], { opacity: 0 }); }
     function lbShow(i) { gi = (i + list.length) % list.length; const [p, cap] = list[gi]; lbImg.src = src(p); lbImg.alt = cap; lbCap.textContent = cap; lbNum.textContent = (gi + 1) + ' / ' + list.length; }
     function openLB(i, from) { lastFocus = from; lb.hidden = false; requestAnimationFrame(() => lb.classList.add('is-open')); lenis && lenis.stop(); lbShow(i); $('.ev-lb-view__close', lb).focus(); }
     function closeLB() { lb.classList.remove('is-open'); setTimeout(() => lb.hidden = true, 320); lenis && lenis.start(); lastFocus && lastFocus.focus({ preventScroll: true }); }

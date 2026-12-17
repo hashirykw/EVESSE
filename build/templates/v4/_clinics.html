@@ -16,7 +16,7 @@
           <button class="v4s-clinic__view" type="button" data-campus="{{ b.id }}" aria-label="See inside Evessé {{ b.name }}"><i>{{ i3('camera') }}</i><span>View campus</span></button>
           <figcaption class="v4s-clinic__b">
             <h3><small>Evessé</small>{{ b.name }}</h3>
-            <p class="v4s-clinic__area">{{ b.area }}</p>
+            <p class="v4s-clinic__area">{{ b.area }}</p>{% if b.landmark %}<p class="v4s-clinic__lm">{{ b.floor }} · {{ b.landmark }}</p>{% endif %}
           </figcaption>
         </figure>
         <div class="v4s-clinic__act">

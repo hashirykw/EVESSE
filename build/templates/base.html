@@ -34,7 +34,12 @@
 {% if v == '4' %}<link rel="preload" href="/assets/fonts/bodoni-moda.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/raleway.woff2" as="font" type="font/woff2" crossorigin>{% endif %}
 {% if v == '2' %}<link rel="preload" href="/assets/fonts/playfair.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/playfair-italic.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/allura.woff2" as="font" type="font/woff2" crossorigin>{% else %}<link rel="preload" href="/assets/fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>{% endif %}
 <link rel="stylesheet" href="{{ ver('/assets/shared/ev-base.css') }}">
+{% if v == '4' %}
+<link rel="stylesheet" id="ev-tone-css" href="{{ ver('/assets/v4/v4-olive.css') }}" data-olive="{{ ver('/assets/v4/v4-olive.css') }}" data-charcoal="{{ ver('/assets/v4/v4-charcoal.css') }}">
+<script>(function(){var d=document.documentElement,t='olive';try{t=localStorage.getItem('ev-tone')==='charcoal'?'charcoal':'olive'}catch(e){}d.dataset.tone=t;if(t==='charcoal'){var l=document.getElementById('ev-tone-css');l.href=l.dataset.charcoal}})()</script>
+{% else %}
 <link rel="stylesheet" href="{{ ver('/assets/v' ~ v ~ '/v' ~ v ~ '.css') }}">
+{% endif %}
 <script>document.documentElement.classList.replace('no-js','js')</script>
 {% block head %}{% endblock %}
 </head>

@@ -12,7 +12,7 @@
             <div class="v4-dd__list">
               <h5>Treatments by concern</h5>
               {% for k, n, d in C.CATEGORIES %}<a href="{{ base }}treatments.html#{{ k }}"><i class="v4-menu__ic">{{ i3('c-' ~ k) }}</i><span>{{ n }}</span><small>{{ TX|selectattr('cat','equalto',k)|list|length }}</small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>{% endfor %}
-              <a class="v4-dd__all" href="{{ base }}treatments.html">All {{ TX|length }} treatments</a>
+              <a class="v4-dd__all" href="{{ base }}treatments.html">All treatments</a>
             </div>
             <a class="v4-dd__card" href="{{ base }}book.html">
               <img src="{{ img('lib/pink-scrubs-consultation', True) }}" alt="Dr Faria Khan in consultation" loading="lazy">
@@ -30,6 +30,7 @@
       <a class="b3d" href="{{ base }}treatments.html" aria-label="All treatments and procedures" data-tip="All treatments" {% if page == 'treatments' %}aria-current="page"{% endif %}>{{ i3('steth') }}</a>
       <a class="b3d b3d--tilt" href="{{ base }}gallery.html" aria-label="Gallery" data-tip="Gallery" {% if page == 'gallery' %}aria-current="page"{% endif %}>{{ i3('camera') }}</a>
       <button class="b3d" type="button" data-find-branch aria-label="Find my nearest clinic" data-tip="Nearest clinic">{{ i3('pin') }}</button>
+      <button class="v4-tone" type="button" data-tone-toggle aria-label="Colourway: switch between Olive and Charcoal" aria-pressed="false"><span class="v4-tone__o">Olive</span><i class="v4-tone__sw" aria-hidden="true"><b></b></i><span class="v4-tone__c">Charcoal</span></button>
       <button class="b3d ev-snd3" type="button" data-sound aria-label="Sound" data-tip="Sound">{{ i3('sound') }}</button>
       <a class="v4-mbook v4-mbook--nav" href="{{ base }}book.html" data-cue="chime"><i class="v4-mbook__cal">{{ i3('calendar') }}</i><span class="v4-mbook__t"><b>Book a consultation</b></span><i class="v4-mbook__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
       <button class="ev-ico ev-burger" type="button" data-menu aria-expanded="false" aria-label="Menu"><span></span></button>
@@ -45,6 +46,7 @@
   <a class="ev-menu__l" href="{{ base }}celebrities.html"><i class="v4-menu__ic">{{ i3('star') }}</i><span>Celebrities</span><small>Portfolio</small></a>
   <a class="ev-menu__l" href="{{ base }}gallery.html"><i class="v4-menu__ic">{{ i3('camera') }}</i><span>Gallery</span><small>Inside</small></a>
   <a class="ev-menu__l" href="{{ base }}media.html"><i class="v4-menu__ic">{{ i3('tv') }}</i><span>Media</span><small>TV</small></a>
+  <div class="v4-menu__tone"><small>Colourway</small><button class="v4-tone v4-tone--menu" type="button" data-tone-toggle aria-label="Colourway: switch between Olive and Charcoal" aria-pressed="false"><span class="v4-tone__o">Olive</span><i class="v4-tone__sw" aria-hidden="true"><b></b></i><span class="v4-tone__c">Charcoal</span></button></div>
   <div class="ev-menu__foot v4-menu__foot">
     <a class="v4-mbook" href="{{ base }}book.html" data-cue="chime"><i class="v4-mbook__cal">{{ i3('calendar') }}</i><span class="v4-mbook__t"><b>Book a consultation</b><small>With Dr Faria · DHA or North</small></span><i class="v4-mbook__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
     <button class="v4-ghost v4-ghost--menu" type="button" data-find-branch><i class="v4-menu__ic">{{ i3('pin') }}</i><span class="v4-btn__l"><span>Nearest clinic</span><span aria-hidden="true">Nearest clinic</span></span></button>

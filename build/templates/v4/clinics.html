@@ -17,8 +17,8 @@
       </div>
       <ul class="v4g-stats">
         <li><b>2</b><span>Clinics in Karachi</span></li>
-        <li><b>{{ TX|length }}</b><span>Treatments</span></li>
-        <li><b>1</b><span>Doctor: Dr Faria Khan</span></li>
+        <li><b>{{ C.TREATMENT_TOTAL }}</b><span>Treatments</span></li>
+        <li><b>1 + {{ C.SPECIALISTS }}</b><span>Founder &amp; specialists, under Dr Faria Khan</span></li>
       </ul>
     </div>
     <div class="v4g-hero__art" aria-hidden="true">
@@ -46,9 +46,9 @@
         <h2 id="{{ b.id }}-dh" class="v4k-info__h"><small>Evessé</small>{{ b.name }}</h2>
         <p class="v4s__lede">{{ b.note }}</p>
         <dl class="v4k-dl">
-          <div><dt><i>{{ i3('pin') }}</i>Address</dt><dd>{{ b.addr }}</dd></div>
+          <div><dt><i>{{ i3('pin') }}</i>Address</dt><dd>{{ b.addr }}{% if b.landmark %}<em class="v4k-lm">{{ b.landmark }} · {{ b.floor }}</em>{% endif %}</dd></div>
           <div><dt><i>{{ i3('phone') }}</i>Phone</dt><dd>{% for p in b.phones %}<a href="tel:{{ p|tel }}">{{ p }}</a>{% endfor %}</dd></div>
-          <div><dt><i>{{ i3('calendar') }}</i>Appointments</dt><dd>Times confirmed by the team on WhatsApp</dd></div>
+          <div><dt><i>{{ i3('calendar') }}</i>Appointments</dt><dd>Slots confirmed by our team via call / WhatsApp</dd></div>
         </dl>
         <div class="v4s-clinic__act v4k-act">
           <a class="v4s-key v4s-key--on" href="https://wa.me/{{ b.wa }}?text={{ ('Hello Evessé, I would like to book a consultation at the ' ~ b.name ~ ' clinic.')|urlencode }}" target="_blank" rel="noopener"><i>{{ i3('wa') }}</i><span>WhatsApp</span></a>
@@ -65,16 +65,16 @@
 {# the same at both #}
 <section class="v4s v4k-same" aria-labelledby="same-h">
   <div class="v4s__in">
-    <header class="v4s__head"><h2 id="same-h" class="v4-h v4s__h"><span class="v4-h__script">the same at</span><span class="v4-h__big">Both clinics</span></h2></header>
+    <header class="v4s__head"><h2 id="same-h" class="v4-h v4s__h"><span class="v4-h__script">a legacy of excellence</span><span class="v4-h__big">At both clinics</span></h2></header>
     <ul class="v4m-topics__grid">
-      {% for ic, t, s in [('doctor', 'Dr Faria Khan', 'Every plan is set by her, at either clinic'), ('steth', 'All ' ~ TX|length ~ ' treatments', 'From HydraFacial to surgical procedures'), ('c-concerns', 'One protocol', 'The same consultation, notes and aftercare'), ('calendar', 'Easy to book', 'WhatsApp either clinic — the team confirms your time'), ('c-lift', 'Modern devices', 'Lasers, HIFU, Morpheus8 and more'), ('chat', 'Aftercare on WhatsApp', 'A direct line to the clinic after your visit')] %}
+      {% for ic, t, s in [('doctor', 'One founder, ' ~ C.SPECIALISTS ~ ' specialists', 'A legacy of excellence, led by Dr Faria Khan'), ('steth', C.TREATMENT_TOTAL ~ ' treatments', 'From non-surgical to surgical procedures'), ('c-concerns', 'One protocol', 'The same consultation, notes and care at both'), ('calendar', 'Easy to book', 'Call or WhatsApp either clinic — our team confirms your slot'), ('c-lift', 'World-class technology', 'High-end, FDA-approved devices'), ('chat', '24-hour aftercare', 'Aftercare supervision on WhatsApp for 24 hours after your treatment')] %}
       <li><i class="v4t-area__ic">{{ i3(ic) }}</i><b>{{ t }}</b><span>{{ s }}</span></li>{% endfor %}
     </ul>
   </div>
 </section>
 
 {# inside both clinics — the deck #}
-<div class="v4s v4s-gal">{{ fan('Inside both <em>clinics</em>', 'Interiors', base, False) }}</div>
+<div class="v4s v4s-gal">{{ fan('Inside <em>Evessé</em>', 'Gallery', base, False) }}</div>
 
 {# closing card #}
 <section class="v4s v4g-end" aria-labelledby="end-h">
