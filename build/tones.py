@@ -76,7 +76,8 @@ def css_for(tone):
     out = re.sub(r'(rgba?)\(\s*(\d+),\s*(\d+),\s*(\d+)(\s*[,)])', rep_rgba, out)
     dark, light = ('olive', 'cream') if tone == 'olive' else ('graphite', 'marble')
     out = out.replace('/assets/gen/v4-sage-paper-sm.webp', '/assets/gen/tone-%s-sm.webp' % dark).replace('/assets/gen/v4-sage-paper.webp', '/assets/gen/tone-%s.webp' % dark)
-    out += '\n' + open(A('v4', 'tone-extra.css'), encoding='utf-8').read().replace('{{dark}}', dark).replace('{{light}}', light)
+    for part in ('tone-extra.css', 'glass.css'):
+        out += '\n' + open(A('v4', part), encoding='utf-8').read().replace('{{dark}}', dark).replace('{{light}}', light)
     return out
 
 if __name__ == '__main__':

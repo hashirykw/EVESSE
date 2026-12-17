@@ -40,7 +40,7 @@ Sound is off by default (speaker in the nav). Cues are synthesised with WebAudio
 
 ## Variant 4: light and dark bands
 
-Every page opens light (navbar, hero and first band are one near-white sheet), then strictly alternates. A section is light when it has the class `v4lt`; `_clinics.html`, `_reviews.html` and `promo()` take it from `lt`. The joins are long soft fades (`assets/gen/band-edge-*.webp`, made by `build/tones.py`); their length is `--feather` in `assets/v4/tone-extra.css`. After editing `v4.css` or `tone-extra.css`, run `python3 build/tones.py`, then `python3 build/build.py`.
+Every page opens light (navbar, hero and first band are one near-white sheet), then strictly alternates. A section is light when it has the class `v4lt`; `_clinics.html`, `_reviews.html` and `promo()` take it from `lt`. The joins are long soft fades (`assets/gen/band-edge-*.webp`, made by `build/tones.py`); their length is `--feather` in `assets/v4/tone-extra.css`. The glass finish (cards, photo frames, captions, keys, navbar) and the dark shading in the heroes live in `assets/v4/glass.css`; computers get a live blur, phones a denser fill without it. After editing `v4.css`, `tone-extra.css` or `glass.css`, run `python3 build/tones.py`, then `python3 build/build.py`.
 
 ## Variant 1: hero model
 

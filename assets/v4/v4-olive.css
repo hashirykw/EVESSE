@@ -2956,3 +2956,120 @@ html body .v4-meet.v4lt:has(+ .v4-vision) { padding-bottom: calc(var(--feather) 
 .v4-meet + .v4-vision .v4-vis__bar, .v4-meet + .v4-vision .v4-vis__yr { display: none; }
 html body .v4lt .v4b-form { background: linear-gradient(180deg, rgba(255, 255, 255, .94), rgba(255, 255, 255, .72)) !important; border-color: var(--lt-edge) !important; box-shadow: var(--lt-shadow) !important; }
 html body .v4-meet.v4lt::after { content: none; }
+
+/* ═══════════════════════ GLASS ═══════════════════════
+   One clear-glass finish for every card, frame, caption, key and bar (appended last by build/tones.py).
+   A pane = see-through fill + lit top-left edge + faint colour in the far corner + soft shadow.
+   Computers also blur what is behind it; phones get a slightly denser fill and no live blur, so scrolling stays smooth. */
+html[data-tone] { --champ: 178, 146, 82; --champ-d: 238, 220, 176; --gx: 108, 116, 82; --gs: 40, 42, 30; --cap: 44, 47, 34; }
+html[data-tone="charcoal"] { --gx: 112, 112, 116; --gs: 36, 35, 34; --cap: 40, 39, 38; }
+html[data-tone] body {
+  --sheen: linear-gradient(112deg, transparent 36%, rgba(255, 255, 255, .5) 47%, rgba(255, 255, 255, .12) 52%, transparent 60%);
+  /* pane on the light stone */
+  --gl-fill: radial-gradient(120% 130% at 0% 0%, rgba(255, 255, 255, .82), rgba(255, 255, 255, 0) 52%), radial-gradient(90% 120% at 100% 100%, rgba(var(--gx), .13), rgba(var(--gx), 0) 62%), linear-gradient(150deg, rgba(255, 255, 255, .5), rgba(255, 255, 255, .24));
+  --gl-line: rgba(255, 255, 255, .95);
+  --gl-sh: inset 0 1px 0 #fff, inset 1px 0 0 rgba(255, 255, 255, .7), inset 0 -1px 0 rgba(var(--gx), .16), 0 0 0 1px rgba(var(--champ), .3), 0 2px 6px -2px rgba(var(--gs), .07), 0 28px 50px -30px rgba(var(--gs), .36);
+  /* pane on the dark stone */
+  --gd-fill: radial-gradient(120% 130% at 0% 0%, rgba(255, 255, 255, .21), rgba(255, 255, 255, 0) 50%), radial-gradient(90% 120% at 100% 100%, rgba(255, 255, 255, .08), rgba(255, 255, 255, 0) 60%), linear-gradient(150deg, rgba(255, 255, 255, .09), rgba(255, 255, 255, .035));
+  --gd-line: rgba(var(--champ-d), .34);
+  --gd-sh: inset 0 1px 0 rgba(255, 255, 255, .34), inset 1px 0 0 rgba(255, 255, 255, .1), 0 28px 50px -30px rgba(0, 0, 0, .5); }
+
+/* soft pools of colour in the light stone, so the glass has something to pick up */
+html[data-tone] body .v4lt::before {
+  background: radial-gradient(44% 27% at 86% 29%, rgba(var(--gx), .11), rgba(var(--gx), .04) 55%, rgba(var(--gx), 0) 100%) center top / 100% 1300px repeat-y, radial-gradient(40% 23% at 8% 75%, rgba(var(--gx), .1), rgba(var(--gx), .035) 55%, rgba(var(--gx), 0) 100%) center top / 100% 1300px repeat-y,
+    var(--band-bg) url("/assets/gen/tone-cream.webp") center calc(var(--bgy, 0px) + var(--ft) * .55) / max(1400px, 100vw) auto repeat-y; }
+
+/* ── cards ── */
+html[data-tone] body .v4lt :is(.v4g-stats li, .v4-meet__glance, .v4a-glance, .v4-meet__q, .v4a-q, .v4a-cred, .v4-meet__cred, .v4-meet__cap, .v4-meet__ol li, .v4m-topics__grid li, .v4t-steps li, .v4t-m__chips li, .v4c-story__b4 .v4t-m__chips li, .v4c-quote, .v4k-dl > div, .v4g-end__card, .v4x-promo__card, .v4m-follow__card, .v4b-proof, .v4b-flow li, .v4m-soc, .v4t1-fact, .v4s-mc, .v4t-area, .v4-sw, .v4t-card, .v4m-card, .v4s-form, .v4b-form.v4b-form, .v4dk-rate, .v4dk-br, .v4s-clinic) {
+  background: var(--gl-fill) !important; border: 1px solid var(--gl-line) !important; box-shadow: var(--gl-sh) !important; }
+html[data-tone] body .v4s:not(.v4lt) :is(.v4s-mc, .v4t1-fact, .v4t-card, .v4b-cl, .v4m-feat__card, .v4g-end__card, .v4x-promo__card, .v4m-topics__grid li, .v4t-steps li, .v4t-area, .v4k-dl > div, .v4t-m__facts details, .v4dk-rate, .v4dk-br, .v4s-clinic, .v4t1-pn a, .v4s-jr__line li.is-now > div, .v4c-quote) {
+  background: var(--gd-fill) !important; border: 1px solid var(--gd-line) !important; box-shadow: var(--gd-sh) !important; }
+html[data-tone] body .v4-zone { background: var(--gd-fill), rgba(var(--cap), .34) !important; border-color: var(--gd-line) !important; box-shadow: var(--gd-sh) !important; }
+/* panes inside a pane: one thin lighter sheet, no second shadow */
+html[data-tone] body .v4lt .v4-meet__glance .v4-data li { background: linear-gradient(160deg, rgba(255, 255, 255, .74), rgba(255, 255, 255, .34)) !important; border: 1px solid rgba(255, 255, 255, .95) !important; box-shadow: 0 0 0 1px rgba(var(--champ), .2), inset 0 1px 0 #fff !important; }
+html[data-tone] body .v4lt .v4t-card__chips > span { background: rgba(255, 255, 255, .46) !important; border: 1px solid rgba(255, 255, 255, .9) !important; box-shadow: 0 0 0 1px rgba(var(--champ), .2) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+html[data-tone] body .v4lt .ev-field :is(input, textarea, button), html[data-tone] body .v4lt .ev-lb__btn { background: rgba(255, 255, 255, .62) !important; border: 1px solid rgba(var(--gs), .2) !important; box-shadow: inset 0 1px 2px rgba(var(--gs), .07), 0 1px 0 #fff !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+html[data-tone] body .v4lt .ev-field :is(input, textarea):focus { background: rgba(255, 255, 255, .9) !important; border-color: rgba(140, 106, 47, .6) !important; }
+
+/* ── picture frames: a clear glass mount round every photo ── */
+html[data-tone] body .v4lt :is(.v4-meet__img, .v4g-pr, .v4c-story__pics figure, .v4k-mosaic__f, .v4k-map) { background: linear-gradient(140deg, rgba(255, 255, 255, .72), rgba(255, 255, 255, .22) 45%, rgba(var(--gx), .22)) !important; border: 1px solid rgba(255, 255, 255, .95) !important;
+  box-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgba(var(--champ), .34), 0 36px 64px -36px rgba(var(--gs), .5) !important; }
+html[data-tone] body .v4s:not(.v4lt) :is(.v4s-jr__ph, .v4k-mosaic__f, .v4k-map, .v4c-wall__track figure, .v4g-pr) { background: linear-gradient(140deg, rgba(255, 255, 255, .36), rgba(255, 255, 255, .07) 45%, rgba(255, 255, 255, .16)) !important; border: 1px solid rgba(var(--champ-d), .42) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5), 0 34px 60px -34px rgba(0, 0, 0, .75) !important; }
+/* the eight-word stack: no border at all, a soft shadow is what lifts each card off the one behind */
+html[data-tone] body .v4lt .tw__card { border: 0 !important; outline: 0; box-shadow: 0 -22px 44px -30px rgba(var(--gs), .55), 0 40px 70px -44px rgba(var(--gs), .55) !important; }
+
+/* ── captions and tags that sit on a photo ── */
+html[data-tone] body :is(.v4s-cel__cap, .v4s-clinic__b, .v4g-walk__cap, .v4s-jr__today, .v4g-hero__tag, .ev-fan__float--a, .ev-fcard__tag) {
+  background: radial-gradient(120% 130% at 0% 0%, rgba(255, 255, 255, .3), rgba(255, 255, 255, 0) 55%), linear-gradient(160deg, rgba(var(--cap), .42), rgba(var(--cap), .62)) !important; border: 1px solid rgba(var(--champ-d), .42) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .34), 0 18px 34px -22px rgba(0, 0, 0, .45) !important; }
+
+/* ── keys ── */
+html[data-tone] body :is(.v4lt, .ev-nav__act) .v4-mbook--nav:not(.v4-mbook--glass), html[data-tone] body .v4lt :is(.v4s-key--on, .v4t-filter button[aria-pressed="true"]) {
+  background: linear-gradient(180deg, rgba(255, 255, 255, .2), rgba(255, 255, 255, .03) 55%, rgba(0, 0, 0, .12)), var(--deep); border: 1px solid rgba(var(--champ-d), .5); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), 0 16px 30px -18px rgba(var(--gs), .6); }
+html[data-tone] body .v4lt :is(.v4-mbook--nav.v4-mbook--glass, .v4s-key:not(.v4s-key--on), .v4t-filter button:not([aria-pressed="true"]), .v4t-q, .v4dk-k:not(.v4dk-k--on), .v4g-walk__nav, .ev-fan__tab:not([aria-selected="true"]), .ev-fan__pg button) {
+  background: linear-gradient(180deg, rgba(255, 255, 255, .92), rgba(255, 255, 255, .46)); border: 1px solid rgba(255, 255, 255, .95); box-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgba(var(--champ), .3), 0 14px 26px -18px rgba(var(--gs), .42); }
+html[data-tone] body .v4s:not(.v4lt) :is(.v4-mbook--nav, .v4s-key:not(.v4s-key--on), .ev-fan__tab:not([aria-selected="true"]), .v4t-filter button:not([aria-pressed="true"])) {
+  background: linear-gradient(180deg, rgba(255, 255, 255, .25), rgba(255, 255, 255, .08)); border: 1px solid rgba(var(--champ-d), .4); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .36), 0 16px 28px -18px rgba(0, 0, 0, .5); }
+html[data-tone] body .v4lt .v4-mbook--nav.v4-mbook--glass:hover, html[data-tone] body .v4lt :is(.v4s-key:not(.v4s-key--on), .ev-fan__tab:not([aria-selected="true"])):hover { background: rgba(255, 255, 255, .95); }
+
+/* ── the navbar turns to frosted glass once you scroll (painted on ::before so the phone menu inside it still fills the screen) ── */
+html[data-tone] body .ev-nav.is-scrolled { background: none; box-shadow: none; }
+html[data-tone] body .ev-nav::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0; transition: opacity .35s;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .78), rgba(246, 245, 240, .66)); border-bottom: 1px solid rgba(255, 255, 255, .9); box-shadow: 0 1px 0 rgba(var(--gs), .1), 0 18px 34px -24px rgba(var(--gs), .5);
+  -webkit-backdrop-filter: blur(20px) saturate(1.5); backdrop-filter: blur(20px) saturate(1.5); }
+html[data-tone] body .ev-nav.is-scrolled::before { opacity: 1; }
+
+/* ── live blur: computers only ── */
+@media (hover: hover) and (min-width: 901px) {
+  html[data-tone] body .v4lt :is(.v4g-stats li, .v4-meet__glance, .v4a-glance, .v4-meet__q, .v4a-q, .v4a-cred, .v4-meet__cred, .v4-meet__cap, .v4-meet__ol li, .v4m-topics__grid li, .v4t-steps li, .v4t-m__chips li, .v4c-story__b4 .v4t-m__chips li, .v4c-quote, .v4k-dl > div, .v4g-end__card, .v4x-promo__card, .v4b-proof, .v4b-flow li, .v4m-soc, .v4t1-fact, .v4s-mc, .v4t-area, .v4t-card, .v4m-card, .v4s-form, .v4dk-rate, .v4dk-br, .v4s-clinic, .v4-meet__img, .v4g-pr, .v4c-story__pics figure, .v4k-mosaic__f),
+  html[data-tone] body .v4s:not(.v4lt) :is(.v4s-mc, .v4t1-fact, .v4t-card, .v4b-cl, .v4m-feat__card, .v4g-end__card, .v4x-promo__card, .v4m-topics__grid li, .v4t-steps li, .v4t-area, .v4k-dl > div, .v4dk-rate, .v4dk-br, .v4s-clinic, .v4s-jr__ph, .v4k-mosaic__f) { -webkit-backdrop-filter: blur(14px) saturate(1.35); backdrop-filter: blur(14px) saturate(1.35); }
+  html[data-tone] body :is(.v4s-cel__cap, .v4s-clinic__b, .v4g-walk__cap, .v4s-jr__today, .v4g-hero__tag, .ev-fan__float--a, .v4-zone) { -webkit-backdrop-filter: blur(16px) saturate(1.4) brightness(.86); backdrop-filter: blur(16px) saturate(1.4) brightness(.86); }
+  /* a slow glint runs across a card under the pointer */
+  html[data-tone] body :is(.v4s-mc, .v4t-card, .v4m-card, .v4t1-fact, .v4m-topics__grid li, .v4t-steps li, .v4g-stats li, .v4g-end__card, .v4x-promo__card, .v4m-soc, .v4dk-rate, .v4dk-br, .v4t-area, .v4-meet__glance):hover { animation: glGlint 1.1s cubic-bezier(.3, .1, .2, 1); }
+  html[data-tone] body .v4lt :is(.v4s-mc, .v4t-card, .v4m-card, .v4t1-fact, .v4m-topics__grid li, .v4t-steps li, .v4g-stats li, .v4g-end__card, .v4x-promo__card, .v4m-soc, .v4dk-rate, .v4dk-br, .v4t-area, .v4-meet__glance):hover { background: var(--sheen) 120% 0 / 260% 100% no-repeat, var(--gl-fill) !important; }
+  html[data-tone] body .v4s:not(.v4lt) :is(.v4s-mc, .v4t-card, .v4t1-fact, .v4m-topics__grid li, .v4t-steps li, .v4g-end__card, .v4x-promo__card, .v4dk-rate, .v4dk-br, .v4t-area):hover { --sheen: linear-gradient(112deg, transparent 36%, rgba(255, 255, 255, .2) 47%, rgba(255, 255, 255, .05) 52%, transparent 60%); background: var(--sheen) 120% 0 / 260% 100% no-repeat, var(--gd-fill) !important; border-color: rgba(var(--champ-d), .62) !important; }
+}
+
+/* ═══ a touch of the dark stone in every hero ═══
+   inner pages: the olive stone rises behind the photos on the right and dissolves before it reaches the words or the navbar */
+html[data-tone] body main > .v4lt:first-child:not(.v4-hero)::after { content: ""; position: absolute; z-index: -1; right: 0; left: 0; top: 0; bottom: calc(var(--fb) * -.5); pointer-events: none;
+  background: linear-gradient(200deg, rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, .28)), var(--deep) url("/assets/gen/tone-olive.webp") right top / max(1400px, 100vw) auto;
+  -webkit-mask: radial-gradient(56% 56% at 93% 58%, #000 0%, rgba(0, 0, 0, .96) 30%, rgba(0, 0, 0, .78) 50%, rgba(0, 0, 0, .46) 68%, rgba(0, 0, 0, .18) 84%, transparent 100%);
+          mask: radial-gradient(56% 56% at 93% 58%, #000 0%, rgba(0, 0, 0, .96) 30%, rgba(0, 0, 0, .78) 50%, rgba(0, 0, 0, .46) 68%, rgba(0, 0, 0, .18) 84%, transparent 100%); }
+/* phones: the photos come first, so the shading sits behind them and is gone before the heading */
+@media (max-width: 900px) {
+  html[data-tone] body main > .v4lt:first-child:not(.v4-hero)::after { -webkit-mask: radial-gradient(115% 240px at 72% 310px, #000 0%, rgba(0, 0, 0, .94) 34%, rgba(0, 0, 0, .7) 54%, rgba(0, 0, 0, .36) 72%, rgba(0, 0, 0, .12) 87%, transparent 100%); mask: radial-gradient(115% 240px at 72% 310px, #000 0%, rgba(0, 0, 0, .94) 34%, rgba(0, 0, 0, .7) 54%, rgba(0, 0, 0, .36) 72%, rgba(0, 0, 0, .12) 87%, transparent 100%); }
+  html[data-tone] body main > .v4b-hero.v4lt:first-child:not(.v4-hero)::after { -webkit-mask: radial-gradient(120% 34% at 70% 74%, #000 0%, rgba(0, 0, 0, .9) 34%, rgba(0, 0, 0, .46) 66%, rgba(0, 0, 0, .16) 84%, transparent 100%); mask: radial-gradient(120% 34% at 70% 74%, #000 0%, rgba(0, 0, 0, .9) 34%, rgba(0, 0, 0, .46) 66%, rgba(0, 0, 0, .16) 84%, transparent 100%); } }
+/* home: the film sits under a deep stone tint, darkest behind the headline and along the foot */
+html[data-tone] body .v4-box__vid { filter: saturate(.88) brightness(.8) contrast(1.05); }
+html[data-tone] body .v4-box::before { background: radial-gradient(64% 58% at 50% 58%, rgba(var(--hero), .56), rgba(var(--hero), .26) 64%, rgba(var(--hero), 0) 100%), linear-gradient(0deg, rgba(var(--hero), .72) 0%, rgba(var(--hero), .12) 52%, rgba(var(--hero), .24) 100%), rgba(var(--hero), .2); }
+html[data-tone] { --hero: 38, 42, 28; } html[data-tone="charcoal"] { --hero: 32, 31, 30; }
+/* before you scroll the navbar has no plate of its own, so the hero's shading runs up behind it without a line */
+html[data-tone] body .ev-nav:not(.is-scrolled) { background: none; box-shadow: none; }
+/* the booking form stands on the dark side: a fuller pane so every label stays easy to read */
+html[data-tone] body .v4b-hero.v4b-hero .v4b-form.v4b-form.v4b-form { background: radial-gradient(120% 130% at 0% 0%, rgba(255, 255, 255, .7), rgba(255, 255, 255, 0) 52%), linear-gradient(150deg, rgba(255, 255, 255, .76), rgba(255, 255, 255, .66)) !important; }
+html[data-tone] body .v4b-hero .ev-field :is(input, textarea, button), html[data-tone] body .v4b-hero .ev-lb__btn { background: rgba(255, 255, 255, .78) !important; }
+html[data-tone] body .v4a-hero.v4a-hero.v4a-hero .v4a-glance.v4a-glance { background: radial-gradient(120% 130% at 0% 0%, rgba(255, 255, 255, .7), rgba(255, 255, 255, 0) 52%), linear-gradient(150deg, rgba(255, 255, 255, .66), rgba(255, 255, 255, .5)) !important; }
+html[data-tone] body .v4b-hero .v4b-form :is(label, .v4s-form__p, .v4s-form__fine, .v4-zone__live, .v4-meet__since) { color: rgba(var(--gs), .88) !important; }
+/* bars that stick under the navbar: frosted on computers, near-solid on phones, so nothing shows through the words */
+html[data-tone] body .v4lt .v4t-bar.v4t-bar.v4t-bar.is-stuck { background: rgba(247, 246, 241, .97) !important; border-color: rgba(255, 255, 255, .95) !important; box-shadow: 0 1px 0 rgba(var(--gs), .1), 0 18px 30px -22px rgba(var(--gs), .55) !important; }
+@media (max-width: 900px) { html[data-tone] body .v4lt .v4t-bar.v4t-bar.v4t-bar { background: rgba(247, 246, 241, .97) !important; } }
+@media (hover: hover) and (min-width: 901px) {
+  html[data-tone] body .v4lt .v4t-bar.v4t-bar.v4t-bar.is-stuck { background: linear-gradient(180deg, rgba(246, 245, 240, .72), rgba(255, 255, 255, .62)) !important; -webkit-backdrop-filter: blur(20px) saturate(1.5); backdrop-filter: blur(20px) saturate(1.5); }
+  html[data-tone] body .v4x-sw .v4x-sw__in { background: radial-gradient(120% 130% at 0% 0%, rgba(255, 255, 255, .26), rgba(255, 255, 255, 0) 55%), linear-gradient(180deg, rgba(var(--cap), .5), rgba(var(--cap), .66)); border-color: rgba(255, 255, 255, .36); -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4); } }
+/* plain pages (404, privacy): no orange glow, light down to the footer */
+html[data-tone] body .ev-phero--v4::before, html[data-tone] body .ev-phero--v4::after { background: none !important; }
+html[data-tone] body .v4lt .v4t-bar { background: linear-gradient(180deg, rgba(255, 255, 255, .82), rgba(255, 255, 255, .5)); border: 1px solid rgba(255, 255, 255, .95); box-shadow: var(--gl-sh); }
+html[data-tone] body .ev-phero--v4 > :not(.wrap) { display: none; }
+html[data-tone] body:is(.pg-404, .pg-privacy) { background: var(--deep) url("/assets/gen/tone-olive.webp") center top / max(1600px, 100vw) auto repeat; } html[data-tone] body:is(.pg-404, .pg-privacy)::before { content: none; }
+/* no live blur on phones, so captions over photos carry more of their own colour */
+@media (max-width: 900px), (hover: none) { html[data-tone] body :is(.v4s-cel__cap, .v4s-clinic__b, .v4g-walk__cap, .v4s-jr__today, .v4g-hero__tag, .ev-fan__float--a, .ev-fcard__tag) { background: radial-gradient(120% 130% at 0% 0%, rgba(255, 255, 255, .24), rgba(255, 255, 255, 0) 55%), linear-gradient(160deg, rgba(var(--cap), .7), rgba(var(--cap), .84)) !important; } }
+/* small labels on dark panes, a step brighter */
+html[data-tone] body .v4s:not(.v4lt) :is(.v4t-card__chips small, .v4s-jr__today .v4-meet__since, .v4s-jr__today .v4-zone__live, .v4k-dl dt, .v4b-cl small) { color: rgba(252, 250, 243, .92) !important; opacity: 1; }
+html[data-tone] body .v4s:not(.v4lt) :is(.v4s-mc small, .v4dk-rate small, .v4dk-br small, .v4x-promo__k, .v4m-feat__b .v4t-m__cat) { color: #f2e3bb !important; }
+html[data-tone] body:is(.pg-404, .pg-privacy) .v4-foot { background: none; }
+@media (max-width: 900px), (hover: none) { html[data-tone] body .ev-nav::before { background: rgba(247, 246, 241, .96); -webkit-backdrop-filter: none; backdrop-filter: none; } }
+/* home film: edge to edge, no frame. It melts into the white under the navbar and again into the next section */
+html[data-tone] body .v4-hero { padding-inline: 0; padding-bottom: 0; } html[data-tone] body .v4-box.is-in { --fx: 0px; --ft: 90px; --fb: 130px; }
+@media (max-width: 700px) { html[data-tone] body .v4-box.is-in { --ft: 56px; --fb: 110px; } }
